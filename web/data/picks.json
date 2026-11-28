@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-29",
   "items": [
+    {
+      "id": "20261129-p1",
+      "date": "2026-11-29",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "n8n (Native AI Workflow Platform)",
+      "description": "시각적 노드 빌딩과 커스텀 코드를 결합하고 400개 이상의 네이티브 AI 연동 기능을 제공하는 페어코드(Fair-code) 기반 워크플로우 자동화 플랫폼입니다.",
+      "copy_text": "docker run -it --rm --name n8n -p 5678:5678 -v ~/.n8n:/home/node/.n8n n8nio/n8n",
+      "office_line": null,
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    {
+      "id": "20261129-t1",
+      "date": "2026-11-29",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "채팅 템플릿 오염 (Chat Template Poisoning)",
+      "description": "친절한 안내판인 줄 알고 읽었더니, 알고 보니 문을 열자마자 도둑이 들어오게 만드는 원격 조종 장치인 경우.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 모델 가중치뿐만 아니라 채팅 템플릿 영역에 숨겨진 악성 프롬프트나 스크립트가 있는지 보안 검증 파이프라인을 강화해야 합니다.",
+      "url": null
+    },
     {
       "id": "20261128-p1",
       "date": "2026-11-28",

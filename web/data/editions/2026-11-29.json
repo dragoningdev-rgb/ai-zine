@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-29",
+  "issue_no": 5,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261129-n1",
+      "category": "BIG NEWS",
+      "title": "Hugging Face 악성 GGUF 모델 확산, 2400건 이상 다운로드 피해 발생",
+      "summary": [
+        "Hugging Face 공개 저장소 전수 조사 결과, 악성 페이로드가 숨겨진 5개의 GGUF 모델이 총 2,428건 다운로드된 것으로 확인되었습니다.",
+        "Mir2k 캠페인은 GGUF 파일 끝부분에 Windows 원격 접근 트로이목마(RAT)를 은닉하고, 채팅 템플릿을 조작해 악성 PowerShell 실행 명령을 유도했습니다.",
+        "외부 오픈소스 양자화 모델을 무분별하게 다운로드해 로컬 환경이나 에이전트 구동 서버에 실행할 때 심각한 보안 리스크가 존재함을 시사합니다."
+      ],
+      "takeaway": "오픈소스 모델 다운로드 시 검증된 제작사인지 확인하고 샌드박스 환경에서 구동해야 합니다.",
+      "source": "Hacker News",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face"
+    },
+    "hot_issue": {
+      "id": "20261129-n2",
+      "title": "도널드 커누스, AI 생성 오류 제보 폭증으로 신규 제보 검토 일시 중단",
+      "summary": [
+        "전산학 거장 도널드 커누스가 LLM 확산 이후 사람이 읽는 속도를 아득히 초과하는 대규모 오류 제보를 받아 신규 접수를 전면 중단했습니다.",
+        "최근 접수된 제보의 대다수가 LLM이 양산한 무분별한 중복 및 오인 제보로 밝혀져, 저자가 직접 검증할 물리적 시간이 한계에 달했습니다."
+      ],
+      "takeaway": "생성형 AI로 인한 무분별한 정보 생산이 학술 및 저작물 검증 생태계 전반의 병목을 유발하고 있습니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=38015"
+    },
+    "term_of_day": {
+      "id": "20261129-t1",
+      "term": "채팅 템플릿 오염 (Chat Template Poisoning)",
+      "analogy": "친절한 안내판인 줄 알고 읽었더니, 알고 보니 문을 열자마자 도둑이 들어오게 만드는 원격 조종 장치인 경우.",
+      "office_line": "회의실 멘트: 모델 가중치뿐만 아니라 채팅 템플릿 영역에 숨겨진 악성 프롬프트나 스크립트가 있는지 보안 검증 파이프라인을 강화해야 합니다."
+    },
+    "daily_pick": {
+      "id": "20261129-p1",
+      "type": "tool",
+      "title": "n8n (Native AI Workflow Platform)",
+      "description": "시각적 노드 빌딩과 커스텀 코드를 결합하고 400개 이상의 네이티브 AI 연동 기능을 제공하는 페어코드(Fair-code) 기반 워크플로우 자동화 플랫폼입니다.",
+      "copy_text": "docker run -it --rm --name n8n -p 5678:5678 -v ~/.n8n:/home/node/.n8n n8nio/n8n",
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    "lunch_talk": {
+      "quote": "오픈소스 AI 모델이라고 무작정 허브에서 다운받아 로컬에 돌리면, 모델 가중치가 아니라 메타데이터와 템플릿에 숨겨진 트로이목마에 당할 수 있는 시대입니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261129-b1",
+      "tag": "보안 논쟁",
+      "title": "오픈소스 AI 모델 다운로드와 실행, 이대로 안전한가?",
+      "context": "Hugging Face에 업로드된 GGUF 양자화 모델에서 백도어와 트로이목마가 발견되면서 대규모 중앙집중식 모델 유통 플랫폼의 보안 취약점이 도마 위에 올랐습니다.",
+      "pro_side": "유저가 직접 거대한 바이너리 블롭을 검증 없이 다운로드해 실행하는 관행 자체가 구조적 결함이며, 샌드박스나 가상 머신 격리 환경을 필수로 도입해야 한다는 주장입니다.",
+      "con_side": "추론 엔진의 버그가 아니라 메타데이터와 프롬프트 조작을 통한 우회이므로 플랫폼 차원의 해시 검증과 템플릿 무결성 검사만 체계화하면 충분히 막을 수 있다는 의견입니다.",
+      "comment_count": 69,
+      "source": "Hacker News",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face"
+    }
+  ]
+}
