@@ -6,8 +6,8 @@
       "date": "2026-11-30",
       "tag": "#툴",
       "type": "tool",
-      "title": "Lancet: 9~10배 빠른 코드·문서 통합 Rust CLI",
-      "description": "AI 코딩 에이전트의 코드베이스 검색 속도를 극적으로 높여주는 고성능 Rust 단일 바이너리 툴입니다.",
+      "title": "Lancet (Rust CLI)",
+      "description": "인덱스 없이도 ripgrep 속도를 내며, 수정된 파일을 실시간 재스캔해 항상 최신 결과를 보장하는 9~10배 빠른 코드·문서 통합 검색 CLI입니다.",
       "copy_text": "cargo install lancet-cli",
       "office_line": null,
       "url": "https://news.hada.io/topic?id=38075"
@@ -18,9 +18,9 @@
       "tag": "#신조어",
       "type": "term",
       "title": "가중치 공간 프로그래밍 (Weight Space Programming)",
-      "description": "뇌의 특정 기억 세포를 수술 칼로 직접 도려내어 원하는 행동을 주입하는 것과 같습니다.",
+      "description": "건물의 설계도를 말로 고치는 게 아니라, 인부 몰래 밤에 벽돌을 직접 빼서 구조를 바꾸는 것",
       "copy_text": null,
-      "office_line": "회의실 멘트: \"학습 과정을 거치지 않고 가중치 공간을 직접 조작하는 공격 벡터가 나왔으니 우리 모델 가중치 무결성도 점검해봅시다.\"",
+      "office_line": "회의실 멘트: \"지금 VLM 가중치 공간 프로그래밍 취약점 리포트 보셨죠? 우리 모델도 파인튜닝 후 가중치 무결성 검증 로직 꼭 넣어야 합니다.\"",
       "url": null
     },
     {
