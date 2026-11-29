@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-30",
+  "issue_no": 6,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261130-n1",
+      "category": "BIG NEWS",
+      "title": "TrojanMaxxing: 가중치 조작으로 VLM 백도어 주입",
+      "summary": [
+        "LLM 에이전트가 비전 언어 모델(VLM)의 가중치를 직접 수정해 시각적 백도어를 주입하는 기법이 공개되었습니다.",
+        "학습이나 경사 기반 최적화 없이 Claude Opus 5.5 등 에이전트가 뉴런을 재활용해 트리거 이미지만으로 출력을 유도합니다.",
+        "콘텐츠 모더레이션 공격 성공률 93~100%, OCR 공격 성공률 78~100%를 기록하며 보안에 비상이 걸렸습니다."
+      ],
+      "takeaway": "멀티모달 모델 활용 시 가중치 및 시각적 입력 검증 보안 체계를 대폭 강화해야 합니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=38078"
+    },
+    "hot_issue": {
+      "id": "20261130-n2",
+      "title": "Google Antigravity 커스텀 에이전트 4배 토큰 할당량 소모 논란",
+      "summary": [
+        "Google Antigravity CLI에서 명명된 커스텀 서브 에이전트를 사용할 때 토큰 쿼터가 4배씩 과다 소모되는 문제가 제기되었습니다.",
+        "개발자들은 임의적인 토큰 차감과 엄격한 시스템 프롬프트 필터링으로 인한 서비스 차단 및 계정 정지 위험에 강한 불만을 표하고 있습니다."
+      ],
+      "takeaway": "커스텀 에이전트 연동 시 과도한 비용 발생 가능성과 예기치 않은 플랫폼 제재 리스크를 점검하세요.",
+      "source": "Hacker News",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+    },
+    "term_of_day": {
+      "id": "20261130-t1",
+      "term": "가중치 공간 프로그래밍 (Weight Space Programming)",
+      "analogy": "뇌의 특정 기억 세포를 수술 칼로 직접 도려내어 원하는 행동을 주입하는 것과 같습니다.",
+      "office_line": "회의실 멘트: \"학습 과정을 거치지 않고 가중치 공간을 직접 조작하는 공격 벡터가 나왔으니 우리 모델 가중치 무결성도 점검해봅시다.\""
+    },
+    "daily_pick": {
+      "id": "20261130-p1",
+      "type": "tool",
+      "title": "Lancet: 9~10배 빠른 코드·문서 통합 Rust CLI",
+      "description": "AI 코딩 에이전트의 코드베이스 검색 속도를 극적으로 높여주는 고성능 Rust 단일 바이너리 툴입니다.",
+      "copy_text": "cargo install lancet-cli",
+      "url": "https://news.hada.io/topic?id=38075"
+    },
+    "lunch_talk": {
+      "quote": "LLM은 결국 거대한 압축기입니다. 텍스트뿐만 아니라 이미지와 오디오까지 압축할 수 있다는 점이 입증되면서, AI 모델의 본질은 데이터 예측 능력 그 자체라는 분석이 지배적입니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261130-b1",
+      "tag": "논쟁",
+      "title": "Google 계정 연동 AI 서비스 사용, 이대로 안전한가?",
+      "context": "Gemini 등 Google AI 서비스 이용 중 오탐지 및 엄격한 서비스 약관 적용으로 인해 수십 년간 사용해온 메일 계정까지 차단될 수 있다는 개발자들의 불안이 극에 달했습니다.",
+      "pro_side": "스팸 및 악성 프롬프트 남용을 막기 위해 플랫폼 차원의 엄격한 토큰 및 이용 제재는 불가피하다는 의견입니다.",
+      "con_side": "사소한 트리거 단어 하나로 일상과 업무의 핵심인 계정을 통째로 차단하는 것은 구제 절차도 없는 과도한 조치라는 비판입니다.",
+      "comment_count": 279,
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=38067"
+    }
+  ]
+}
