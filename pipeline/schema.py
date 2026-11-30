@@ -173,3 +173,47 @@ class RadarData(BaseModel):
     github_trending_top5: List[GithubTrendingRepo] = Field(default_factory=list)
     major_models: List[MajorModelEntry] = Field(default_factory=list)
     onprem_models: List[OnPremModelEntry] = Field(default_factory=list)
+
+
+# ==================== 5번째 탭: 독학 (Study) 스키마 ====================
+
+StudyCategory = Literal["장애실화", "AI원리", "바이브코딩", "CS잡학"]
+
+
+class StudySection(BaseModel):
+    heading: str = Field(..., min_length=1)
+    body: str = Field(..., min_length=1)
+
+
+class StudyQuiz(BaseModel):
+    question: str = Field(..., min_length=1)
+    options: List[str] = Field(..., min_length=3, max_length=3)
+    answer_index: int = Field(..., ge=0, le=2)
+    explanation: str = Field(..., min_length=1)
+
+
+class StudyArticle(BaseModel):
+    id: str = Field(..., min_length=1)
+    topic_id: str = Field(..., min_length=1)
+    date: str
+    category: StudyCategory
+    read_time_min: int = Field(default=4, ge=3, le=5)
+    title: str = Field(..., min_length=1)
+    hook: str = Field(..., min_length=1)
+    analogy_summary: str = Field(..., min_length=1)
+    sections: List[StudySection] = Field(..., min_length=2, max_length=3)
+    takeaway: str = Field(..., min_length=1)
+    quiz: StudyQuiz
+    source_hint: Optional[str] = None
+
+    @field_validator("date")
+    @classmethod
+    def validate_study_date(cls, value: str) -> str:
+        if not is_valid_date(value):
+            raise ValueError(f"date must match YYYY-MM-DD, got: {value}")
+        return value
+
+
+class StudyArchive(BaseModel):
+    updated_at: str
+    items: List[StudyArticle] = Field(default_factory=list)

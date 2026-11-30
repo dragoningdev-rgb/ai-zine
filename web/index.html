@@ -145,36 +145,56 @@
 
         <div id="radar-content" class="radar-content"></div>
       </section>
+
+      <!-- Tab 5: 독학 (Study) -->
+      <section class="tab-panel" id="panel-study" data-tab="study" aria-label="출근길 5분 독학" hidden>
+        <div class="section-intro">
+          <div class="radar-head-row">
+            <h1 class="section-title">출근길 5분 독학</h1>
+            <span class="radar-updated" id="study-progress">0편 중 0편 완독</span>
+          </div>
+          <p class="section-sub">커피 한 잔과 함께 읽는 IT 장애실화 · AI 원리 · 바이브코딩 · CS 잡학</p>
+        </div>
+
+        <div id="study-content" class="study-content"></div>
+      </section>
     </main>
 
-    <!-- Bottom Navigation (Strictly 4 Tabs) -->
+    <!-- Bottom Navigation (5 Tabs) -->
     <nav class="bottom-nav" role="navigation" aria-label="메인 탭">
       <button type="button" class="nav-item active" data-tab="today" aria-current="page">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
         </svg>
         <span>오늘</span>
       </button>
       <button type="button" class="nav-item" data-tab="buzz">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
         </svg>
         <span>불판</span>
       </button>
       <button type="button" class="nav-item" data-tab="picks">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
         </svg>
         <span>줍줍</span>
       </button>
       <button type="button" class="nav-item" data-tab="radar">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="20" x2="18" y2="10"></line>
           <line x1="12" y1="20" x2="12" y2="4"></line>
           <line x1="6" y1="20" x2="6" y2="14"></line>
         </svg>
         <span>판도</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="study">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+          <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path>
+        </svg>
+        <span>독학</span>
       </button>
     </nav>
   </div>

@@ -19,6 +19,7 @@
     SCRAPS: "ai_zine_scraps_v1",
     READ_CARDS: "ai_zine_read_cards_v1",
     COMPLETED_DATES: "ai_zine_completed_dates_v1",
+    STUDY_STATE: "ai_zine_study_state_v1",
   };
 
   // 한 번 불러온 날짜별 에디션을 메모리에 저장해 과월호 전환 속도를 높입니다.
@@ -38,6 +39,11 @@
     onpremFilter: "ALL",
     radarExpanded: { major: false, onprem: false },
     expandedRepos: new Set(),
+    studyItems: [],
+    studyCategory: "ALL",
+    studyCurrentId: null,
+    studyListOpen: false,
+    studyState: loadJSON(STORAGE_KEYS.STUDY_STATE, { readIds: [], quizAnswers: {} }),
     scraps: loadJSON(STORAGE_KEYS.SCRAPS, []),
     readCardsByDate: loadJSON(STORAGE_KEYS.READ_CARDS, {}),
     completedDates: loadJSON(STORAGE_KEYS.COMPLETED_DATES, []),
@@ -902,6 +908,229 @@
     `;
   }
 
+  /* ---------------- 5번 탭: 독학 (Study — 5분 IT·AI 교양) ---------------- */
+
+  const STUDY_CAT_META = {
+    장애실화: "🔥 장애실화",
+    AI원리: "🧠 AI원리",
+    바이브코딩: "🛠️ 바이브코딩",
+    CS잡학: "💡 CS잡학",
+  };
+
+  function getStudyReadSet() {
+    return new Set(state.studyState?.readIds || []);
+  }
+
+  function saveStudyState() {
+    saveJSON(STORAGE_KEYS.STUDY_STATE, state.studyState);
+  }
+
+  function getFilteredStudyItems() {
+    if (state.studyCategory === "ALL") return state.studyItems;
+    return state.studyItems.filter((item) => item.category === state.studyCategory);
+  }
+
+  // 현재 카테고리 내에서 미독 에피소드를 랜덤으로 뽑아 즉시 전환합니다.
+  function shuffleStudyEpisode(scrollTop = false) {
+    const pool = getFilteredStudyItems();
+    if (pool.length === 0) return;
+
+    const readSet = getStudyReadSet();
+    const unread = pool.filter((it) => !readSet.has(it.id) && it.id !== state.studyCurrentId);
+    const unreadFallback = pool.filter((it) => !readSet.has(it.id));
+
+    let candidates = unread;
+    if (candidates.length === 0 && unreadFallback.length > 0) {
+      candidates = unreadFallback;
+    } else if (candidates.length === 0) {
+      showToast("이 카테고리 완독! 다시 섞어서 보여드려요");
+      candidates = pool.filter((it) => it.id !== state.studyCurrentId);
+      if (candidates.length === 0) candidates = pool;
+    }
+
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    state.studyCurrentId = picked.id;
+    renderStudy();
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function renderStudy() {
+    const container = document.getElementById("study-content");
+    const progressEl = document.getElementById("study-progress");
+    if (!container) return;
+
+    const totalCount = state.studyItems.length;
+    const readSet = getStudyReadSet();
+    const totalRead = state.studyItems.filter((it) => readSet.has(it.id)).length;
+    if (progressEl) {
+      progressEl.textContent = `${totalCount}편 중 ${totalRead}편 완독`;
+    }
+
+    if (totalCount === 0) {
+      container.innerHTML = `<div class="empty-state">등록된 독학 에피소드가 없습니다.</div>`;
+      return;
+    }
+
+    const pool = getFilteredStudyItems();
+    let current = pool.find((it) => it.id === state.studyCurrentId);
+    if (!current && pool.length > 0) {
+      // 기본값: 현재 카테고리의 첫 미독 글, 모두 읽었으면 최신 글
+      current = pool.find((it) => !readSet.has(it.id)) || pool[0];
+      state.studyCurrentId = current.id;
+    }
+
+    const latestDate = state.studyItems[0]?.date || "";
+    const toolbarHTML = `
+      <div class="study-toolbar">
+        <div class="chip-row" role="tablist" aria-label="독학 카테고리">
+          <button type="button" class="chip ${state.studyCategory === "ALL" ? "active" : ""}" data-study-cat="ALL">전체</button>
+          <button type="button" class="chip ${state.studyCategory === "장애실화" ? "active" : ""}" data-study-cat="장애실화">🔥 장애실화</button>
+          <button type="button" class="chip ${state.studyCategory === "AI원리" ? "active" : ""}" data-study-cat="AI원리">🧠 AI원리</button>
+          <button type="button" class="chip ${state.studyCategory === "바이브코딩" ? "active" : ""}" data-study-cat="바이브코딩">🛠️ 바이브코딩</button>
+          <button type="button" class="chip ${state.studyCategory === "CS잡학" ? "active" : ""}" data-study-cat="CS잡학">💡 CS잡학</button>
+        </div>
+        <button type="button" class="study-shuffle-btn" data-study-shuffle="top">
+          🎲 다른 썰 뽑기
+        </button>
+      </div>`;
+
+    if (!current) {
+      container.innerHTML = `${toolbarHTML}<div class="empty-state">이 카테고리에 아직 에피소드가 없습니다.</div>`;
+      return;
+    }
+
+    const isRead = readSet.has(current.id);
+    const isToday = current.date === latestDate;
+    const selectedAns = state.studyState?.quizAnswers?.[current.id];
+    const hasAnswered = selectedAns !== undefined && selectedAns !== null;
+    const isCorrect = hasAnswered && Number(selectedAns) === Number(current.quiz?.answer_index);
+
+    const shareText = formatBriefingText(
+      `[5분 독학] ${current.title}`,
+      [current.analogy_summary, current.takeaway],
+      ""
+    );
+
+    const cardHTML = `
+      <article class="card">
+        <div class="card-kicker-row">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="kicker-pill">${escapeHTML(STUDY_CAT_META[current.category] || current.category)}</span>
+            ${isToday ? `<span class="study-today-badge">TODAY</span>` : ""}
+          </div>
+          <span class="card-num">약 ${Number(current.read_time_min || 4)}분 · ${escapeHTML(current.date)}</span>
+        </div>
+
+        <h2 class="card-title">${escapeHTML(current.title)}</h2>
+        <p class="study-hook">${highlightSummary(current.hook)}</p>
+
+        <div class="study-analogy-box">
+          <span class="study-analogy-label">💡 1줄 비유</span>
+          <p class="study-analogy-text">${escapeHTML(current.analogy_summary)}</p>
+        </div>
+
+        <div class="study-sections">
+          ${(current.sections || [])
+            .map(
+              (sec) => `
+            <div>
+              <h3 class="study-sec-heading">${escapeHTML(sec.heading)}</h3>
+              <p class="study-sec-body">${highlightSummary(sec.body)}</p>
+            </div>`
+            )
+            .join("")}
+        </div>
+
+        <div class="takeaway-box">
+          <span class="takeaway-label">그래서 기억할 1줄</span>
+          <p class="takeaway-text">${escapeHTML(current.takeaway)}</p>
+        </div>
+
+        ${
+          current.quiz
+            ? `
+          <div class="study-quiz-card">
+            <span class="study-quiz-kicker">📝 1분 확인 퀴즈</span>
+            <p class="study-quiz-q">${escapeHTML(current.quiz.question)}</p>
+            <div class="study-quiz-options">
+              ${(current.quiz.options || [])
+                .map((opt, idx) => {
+                  let cls = "";
+                  if (hasAnswered) {
+                    if (idx === current.quiz.answer_index) cls = "correct";
+                    else if (idx === Number(selectedAns)) cls = "wrong";
+                  }
+                  return `
+                    <button
+                      type="button"
+                      class="study-quiz-opt ${cls}"
+                      data-study-quiz-id="${escapeHTML(current.id)}"
+                      data-study-quiz-opt="${idx}"
+                    >
+                      <span>${idx + 1}.</span>
+                      <span>${escapeHTML(opt)}</span>
+                    </button>`;
+                })
+                .join("")}
+            </div>
+            ${
+              hasAnswered
+                ? `<div class="study-quiz-exp ${isCorrect ? "" : "wrong"}">
+                    <strong>${isCorrect ? "정답이에요! 🎉" : "아쉬워요! 정답 해설:"}</strong> ${escapeHTML(current.quiz.explanation)}
+                  </div>`
+                : ""
+            }
+          </div>`
+            : ""
+        }
+
+        <div class="study-action-bar">
+          <div class="card-actions">
+            <button type="button" class="pill-btn ${isRead ? "checked" : ""}" data-study-toggle-read="${escapeHTML(current.id)}">
+              ${isRead ? "완독 완료 ✓" : "✓ 완독 체크"}
+            </button>
+            ${renderBriefingCopyButton(shareText)}
+          </div>
+          <button type="button" class="pill-btn" data-study-shuffle="next">
+            🎲 다음 썰 뽑기
+          </button>
+        </div>
+      </article>`;
+
+    const listHTML = `
+      <button type="button" class="study-drawer-toggle" data-study-toggle-list="1" aria-expanded="${state.studyListOpen}">
+        <span>📚 전체 목록 보기 (${pool.length}편)</span>
+        <span>${state.studyListOpen ? "접기 ▴" : "펼치기 ▾"}</span>
+      </button>
+      ${
+        state.studyListOpen
+          ? `<div class="study-list-panel">
+              ${pool
+                .map((item) => {
+                  const done = readSet.has(item.id);
+                  const active = item.id === current.id;
+                  return `
+                    <button type="button" class="study-list-item ${active ? "active" : ""}" data-study-select="${escapeHTML(item.id)}">
+                      <div class="study-list-main">
+                        <div class="study-list-meta">
+                          <span>${escapeHTML(STUDY_CAT_META[item.category] || item.category)}</span>
+                          <span>· ${escapeHTML(item.date)}</span>
+                        </div>
+                        <p class="study-list-title">${escapeHTML(item.title)}</p>
+                      </div>
+                      ${done ? `<span class="study-done-mark">✓ 완독</span>` : ""}
+                    </button>`;
+                })
+                .join("")}
+            </div>`
+          : ""
+      }`;
+
+    container.innerHTML = `${toolbarHTML}${cardHTML}${listHTML}`;
+  }
+
   /* ---------------- 탭 전환 & 이벤트 연결 ---------------- */
 
   // 하단 4개 탭 중 선택한 탭만 화면에 표시하고 스크롤을 맨 위로 올립니다.
@@ -928,6 +1157,7 @@
     else if (state.activeTab === "buzz") renderBuzz();
     else if (state.activeTab === "picks") renderPicks();
     else if (state.activeTab === "radar") renderRadar();
+    else if (state.activeTab === "study") renderStudy();
   }
 
   // 오늘 탭 카드의 스크랩 데이터를 종류별로 깔끔하게 조립합니다.
@@ -1182,6 +1412,69 @@
         state.onpremFilter = onpremFilterBtn.getAttribute("data-onprem-filter");
         state.radarExpanded.onprem = false;
         renderRadar();
+        return;
+      }
+
+      // 5번 탭(독학): 카테고리 필터
+      const studyCatBtn = e.target.closest("[data-study-cat]");
+      if (studyCatBtn) {
+        state.studyCategory = studyCatBtn.getAttribute("data-study-cat");
+        state.studyCurrentId = null;
+        renderStudy();
+        return;
+      }
+
+      // 5번 탭(독학): 다른 썰 뽑기 / 다음 썰 뽑기
+      const studyShuffleBtn = e.target.closest("[data-study-shuffle]");
+      if (studyShuffleBtn) {
+        const mode = studyShuffleBtn.getAttribute("data-study-shuffle");
+        shuffleStudyEpisode(mode === "next");
+        return;
+      }
+
+      // 5번 탭(독학): 1분 확인 퀴즈 선택
+      const quizOptBtn = e.target.closest("[data-study-quiz-opt]");
+      if (quizOptBtn) {
+        const articleId = quizOptBtn.getAttribute("data-study-quiz-id");
+        const optIdx = Number(quizOptBtn.getAttribute("data-study-quiz-opt"));
+        state.studyState.quizAnswers = state.studyState.quizAnswers || {};
+        state.studyState.quizAnswers[articleId] = optIdx;
+        saveStudyState();
+        renderStudy();
+        return;
+      }
+
+      // 5번 탭(독학): 완독 체크 토글
+      const studyReadBtn = e.target.closest("[data-study-toggle-read]");
+      if (studyReadBtn) {
+        const articleId = studyReadBtn.getAttribute("data-study-toggle-read");
+        const readSet = getStudyReadSet();
+        if (readSet.has(articleId)) {
+          readSet.delete(articleId);
+        } else {
+          readSet.add(articleId);
+          showToast("독학 1편 완독 완료 ☕");
+        }
+        state.studyState.readIds = Array.from(readSet);
+        saveStudyState();
+        renderStudy();
+        return;
+      }
+
+      // 5번 탭(독학): 전체 목록 서랍 토글
+      if (e.target.closest("[data-study-toggle-list]")) {
+        state.studyListOpen = !state.studyListOpen;
+        renderStudy();
+        return;
+      }
+
+      // 5번 탭(독학): 전체 목록에서 특정 에피소드 선택
+      const studySelectBtn = e.target.closest("[data-study-select]");
+      if (studySelectBtn) {
+        state.studyCurrentId = studySelectBtn.getAttribute("data-study-select");
+        state.studyListOpen = false;
+        renderStudy();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     });
   }
@@ -1198,10 +1491,11 @@
     const feed = document.getElementById("today-feed");
     if (feed) feed.innerHTML = renderSkeleton(3);
 
-    const [datesRes, picksRes, radarRes] = await Promise.allSettled([
+    const [datesRes, picksRes, radarRes, studyRes] = await Promise.allSettled([
       fetchJSON("./data/index.json"),
       fetchJSON("./data/picks.json"),
       fetchJSON("./data/radar.json"),
+      fetchJSON("./data/study.json"),
     ]);
 
     if (picksRes.status === "fulfilled") {
@@ -1220,6 +1514,15 @@
       if (radarEl) {
         radarEl.innerHTML = `<div class="empty-state">주간 판도 데이터를 불러오지 못했어요.</div>`;
       }
+    }
+
+    if (studyRes.status === "fulfilled") {
+      const studyData = studyRes.value;
+      state.studyItems = Array.isArray(studyData) ? studyData : studyData.items || [];
+      renderStudy();
+    } else {
+      state.studyItems = [];
+      renderStudy();
     }
 
     if (datesRes.status === "fulfilled" && Array.isArray(datesRes.value) && datesRes.value.length > 0) {

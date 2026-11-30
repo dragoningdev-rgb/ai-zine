@@ -373,3 +373,50 @@ def test_gemini_404_discovers_available_flash_model(monkeypatch: pytest.MonkeyPa
     assert out == '{"ok": true}'
     assert any("gemini-3.8-flash" in u for u in called_urls)
     assert any("gemini-3.0-flash" in u for u in called_urls)
+
+
+def test_study_json_schema_and_seed_quality() -> None:
+    """Verify web/data/study.json schema integrity, 12+ seed episodes across 4 categories, and 60+ topic pool."""
+    from collections import Counter
+
+    from pipeline.schema import StudyArchive
+    from pipeline.study_topics import STUDY_CATEGORIES, STUDY_TOPICS
+
+    # 주제 풀 검증: 60개 이상, 중복 topic_id 0건, 4개 카테고리 모두 포함
+    assert len(STUDY_TOPICS) >= 60
+    topic_ids = [t["topic_id"] for t in STUDY_TOPICS]
+    assert len(topic_ids) == len(set(topic_ids))
+    assert set(t["category"] for t in STUDY_TOPICS) == set(STUDY_CATEGORIES)
+
+    study_path = DATA_DIR / "study.json"
+    assert study_path.exists(), "web/data/study.json is missing"
+
+    archive = StudyArchive.model_validate(json.loads(study_path.read_text(encoding="utf-8")))
+    assert len(archive.items) >= 12
+    assert len({it.id for it in archive.items}) == len(archive.items)
+    assert len({it.topic_id for it in archive.items}) == len(archive.items)
+
+    counts = Counter(it.category for it in archive.items)
+    for cat in STUDY_CATEGORIES:
+        assert counts[cat] >= 3, f"Expected at least 3 seed episodes for {cat}, got {counts[cat]}"
+
+
+def test_append_daily_study_article_skips_duplicate_and_protects_on_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify duplicate date is skipped and failed LLM generation never damages existing study.json."""
+    import shutil
+
+    import pipeline.build_data as bd
+
+    shutil.copy(DATA_DIR / "study.json", tmp_path / "study.json")
+    before = (tmp_path / "study.json").read_text(encoding="utf-8")
+
+    # 1) 이미 존재하는 날짜(2026-11-30)는 중복 생성 스킵
+    assert bd.append_daily_study_article("2026-11-30", data_dir=tmp_path) is None
+    assert (tmp_path / "study.json").read_text(encoding="utf-8") == before
+
+    # 2) 새 날짜에서 LLM 생성이 실패(None)해도 기존 study.json은 그대로 보존
+    monkeypatch.setattr(bd, "generate_study_article", lambda topic, date_str: None)
+    assert bd.append_daily_study_article("2026-12-01", data_dir=tmp_path) is None
+    assert (tmp_path / "study.json").read_text(encoding="utf-8") == before

@@ -1,0 +1,481 @@
+"""출근길 5분 IT·AI 교양 독학용 64개 주제 풀 (4개 카테고리 × 16개)."""
+
+from __future__ import annotations
+
+from typing import Dict, List, Optional, Set
+
+STUDY_CATEGORIES = ("장애실화", "AI원리", "바이브코딩", "CS잡학")
+
+# 각 주제는 (topic_id, category, title_hint, angle, source_hint) 구조의 dict입니다.
+STUDY_TOPICS: List[Dict[str, str]] = [
+    # ==================== 1. 장애실화 (16) ====================
+    {
+        "topic_id": "inc-cloudflare-regex",
+        "category": "장애실화",
+        "title_hint": "정규표현식 한 줄이 전 세계 인터넷 트래픽을 27분 멈춘 날 (Cloudflare 2019)",
+        "angle": "WAF 규칙의 중첩 수량자 정규식(ReDoS)이 백트래킹 폭탄을 일으켜 전 세계 엣지 CPU가 100%에 도달한 사건",
+        "source_hint": "Cloudflare Outage Postmortem (2019)",
+    },
+    {
+        "topic_id": "inc-gitlab-db-drop",
+        "category": "장애실화",
+        "title_hint": "운영 DB를 통째로 날리고 유튜브 생방송으로 복구한 GitLab 사건",
+        "angle": "피곤한 새벽 작업 중 pg_basebackup 대상 디렉터리를 잘못 삭제하고 5개 백업이 모두 실패한 와중에도 투명하게 생중계 복구한 전설적 일화",
+        "source_hint": "GitLab.com Database Incident Postmortem (2017)",
+    },
+    {
+        "topic_id": "inc-knight-capital",
+        "category": "장애실화",
+        "title_hint": "서버 8대 중 1대 배포 누락으로 45분 만에 6,000억 원을 날린 Knight Capital",
+        "angle": "수동 배포 누락과 죽은 코드(Power Peg) 플래그 재사용이 만나 분당 130억 원씩 손실이 난 금융 IT 역사상 최악의 배포 사고",
+        "source_hint": "SEC Report on Knight Capital (2012)",
+    },
+    {
+        "topic_id": "inc-npm-leftpad",
+        "category": "장애실화",
+        "title_hint": "코드 11줄짜리 패키지 삭제로 전 세계 빌드가 멈춘 npm left-pad 대란",
+        "angle": "상표권 분쟁으로 개발자가 11줄짜리 공백 패딩 라이브러리를 unpublish하자 React·Babel 빌드가 연쇄 붕괴한 오픈소스 의존성 교훈",
+        "source_hint": "npm Blog & Azer Koçulu Incident (2016)",
+    },
+    {
+        "topic_id": "inc-crowdstrike-bsod",
+        "category": "장애실화",
+        "title_hint": "커널 드라이버 설정 파일 하나가 전 세계 공항·병원을 파랗게 물들인 CrowdStrike 대란",
+        "angle": "Ring 0 커널 모드에서 실행되는 보안 에이전트에 잘못된 채널 파일이 배포되어 Windows 850만 대가 블루스크린 무한 재부팅에 빠진 사건",
+        "source_hint": "CrowdStrike Falcon Content Update RCA (2024)",
+    },
+    {
+        "topic_id": "inc-aws-s3-typo",
+        "category": "장애실화",
+        "title_hint": "오타 한 글자로 미국 동부 인터넷을 마비시킨 AWS S3 장애",
+        "angle": "점검 중 소수의 서버만 내려야 할 명령어 인자 오타로 S3 핵심 서브시스템 전체가 내려가고, AWS 상태 대시보드조차 S3에 올라가 있어 갱신 못 한 아이러니",
+        "source_hint": "AWS S3 Service Disruption Summary (2017)",
+    },
+    {
+        "topic_id": "inc-log4shell",
+        "category": "장애실화",
+        "title_hint": "마인크래프트 채팅창 한 줄로 전 세계 Java 서버를 뚫은 Log4Shell",
+        "angle": "단순 로그 라이브러리(Log4j)의 JNDI Lookup 편의 기능이 원격 코드 실행(RCE) 최악의 제로데이 취약점으로 변한 사건",
+        "source_hint": "CVE-2021-44228 Log4Shell Advisory",
+    },
+    {
+        "topic_id": "inc-facebook-bgp",
+        "category": "장애실화",
+        "title_hint": "자기 집 열쇠를 집 안에 두고 문을 잠근 페이스북 6시간 증발 사건 (BGP)",
+        "angle": "백본 라우터 점검 명령이 BGP 경로를 철회해 DNS·사내 메신저·심지어 데이터센터 출입증 시스템까지 동시에 먹통이 된 사건",
+        "source_hint": "Meta Engineering BGP Outage Report (2021)",
+    },
+    {
+        "topic_id": "inc-ariane5-overflow",
+        "category": "장애실화",
+        "title_hint": "64비트 숫자를 16비트에 욱여넣다 37초 만에 폭발한 아리안 5호 로켓",
+        "angle": "이전 기종(아리안 4호) 코드를 검증 없이 재사용하다 정수 오버플로 예외가 처리되지 않아 5억 달러 로켓이 자폭한 전설적 소프트웨어 버그",
+        "source_hint": "ESA Ariane 5 Flight 501 Inquiry Report",
+    },
+    {
+        "topic_id": "inc-xz-backdoor",
+        "category": "장애실화",
+        "title_hint": "0.5초 느려진 SSH 로그인으로 전 세계 리눅스 백도어를 막아낸 개발자 (XZ Utils)",
+        "angle": "2년간 신뢰를 쌓은 공격자가 오픈소스 압축 라이브러리에 정교한 SSH 백도어를 심었지만, PostgreSQL 개발자의 500ms 이상 감지로 출시 직전 발각된 사건",
+        "source_hint": "Andres Freund oss-security Disclosure (2024)",
+    },
+    {
+        "topic_id": "inc-github-24h-mysql",
+        "category": "장애실화",
+        "title_hint": "43초 네트워크 끊김이 24시간 데이터 정합성 대수술로 번진 GitHub 장애",
+        "angle": "미국 동·서부 데이터센터 간 43초 단절 동안 양쪽 MySQL이 각자 쓰기를 받아 스플릿 브레인(Split-Brain)이 발생한 분산 DB 교훈",
+        "source_hint": "GitHub Engineering Post-Incident Analysis (2018)",
+    },
+    {
+        "topic_id": "inc-fastly-vcl",
+        "category": "장애실화",
+        "title_hint": "고객 1명의 설정 변경이 전 세계 주요 언론사·아마존을 49분 멈춘 Fastly 장애",
+        "angle": "잠복해 있던 소프트웨어 버그가 특정 고객의 정상적인 VCL 설정 변경을 계기로 전 세계 CDN 85%에 503 에러를 일으킨 사건",
+        "source_hint": "Fastly Global Outage Summary (2021)",
+    },
+    {
+        "topic_id": "inc-therac25-race",
+        "category": "장애실화",
+        "title_hint": "하드웨어 안전장치를 소프트웨어로 대체했다 비극을 부른 Therac-25 경쟁 상태",
+        "angle": "숙련된 조작자의 빠른 타이핑 속도가 멀티스레드 Race Condition을 유발해 치명적 사고로 이어진 안전 필수 소프트웨어의 원점",
+        "source_hint": "Nancy Leveson Therac-25 Investigation",
+    },
+    {
+        "topic_id": "inc-mars-metric",
+        "category": "장애실화",
+        "title_hint": "파운드와 뉴턴 단위 혼용으로 화성 궤도에서 증발한 1억 2,500만 달러 탐사선",
+        "angle": "록히드마틴(야드파운드법)과 NASA(미터법) 모듈 간 인터페이스 단위 불일치가 화성 기후 궤도선을 대기권으로 추락시킨 명세 불일치 교훈",
+        "source_hint": "NASA Mars Climate Orbiter Mishap Report",
+    },
+    {
+        "topic_id": "inc-leap-second-2012",
+        "category": "장애실화",
+        "title_hint": "23시 59분 60초, 단 1초의 윤초가 Reddit과 리눅스 커널을 얼린 밤",
+        "angle": "지구 자전 보정용 윤초(Leap Second)가 추가되자 시간 역전을 가정하지 않은 리눅스 futex와 Java 앱들이 CPU 100% 폭주에 빠진 사건",
+        "source_hint": "Linux Kernel Leap Second Bug (2012)",
+    },
+    {
+        "topic_id": "inc-kakao-pangyo",
+        "category": "장애실화",
+        "title_hint": "단일 데이터센터 화재가 국민 메신저와 결제망을 멈춘 판교 IDC 교훈",
+        "angle": "배터리실 화재로 전력 공급이 차단되며 멀티 리전 이중화(Active-Active)와 의존성 격리 부재가 수면 위로 드러난 국내 대표 장애 사례",
+        "source_hint": "Kakao Service Outage Report (2022)",
+    },
+    # ==================== 2. AI원리 (16) ====================
+    {
+        "topic_id": "ai-temp-topp",
+        "category": "AI원리",
+        "title_hint": "Temperature와 Top-P는 결국 '주사위 조작법'이다",
+        "angle": "LLM이 다음 단어를 고를 때 확률 분포를 뾰족하게(결정적) 혹은 평평하게(창의적) 바꾸는 원리와 실무 최적값 감각",
+        "source_hint": "LLM Decoding & Sampling Fundamentals",
+    },
+    {
+        "topic_id": "ai-korean-tokens",
+        "category": "AI원리",
+        "title_hint": "같은 뜻인데 왜 한글 프롬프트는 영어보다 API 요금이 2배 비쌀까?",
+        "angle": "BPE 토크나이저가 영어는 단어 단위, 한글은 음절·바이트 단위로 쪼개는 구조와 최신 모델에서 한글 토큰 효율이 개선되는 이유",
+        "source_hint": "Byte-Pair Encoding & Multilingual Tokenization",
+    },
+    {
+        "topic_id": "ai-attention-intuition",
+        "category": "AI원리",
+        "title_hint": "수식 없이 3분 만에 이해하는 Self-Attention의 핵심 직관",
+        "angle": "'그것(it)'이 문장 앞의 어떤 명사를 가리키는지 도서관 색인(Query·Key·Value) 비유로 이해하는 트랜스포머의 심장",
+        "source_hint": "Attention Is All You Need (2017)",
+    },
+    {
+        "topic_id": "ai-kv-cache-vram",
+        "category": "AI원리",
+        "title_hint": "대화가 길어질수록 GPU VRAM이 터지는 진짜 범인: KV Cache",
+        "angle": "모델 가중치 크기만 보고 GPU를 샀다가 동시 접속자 10명에 OOM이 나는 이유와 PagedAttention(vLLM)이 이를 해결한 방식",
+        "source_hint": "vLLM & PagedAttention Architecture",
+    },
+    {
+        "topic_id": "ai-hallucination-why",
+        "category": "AI원리",
+        "title_hint": "AI가 뻔뻔하게 거짓말(Hallucination)을 할 수밖에 없는 수학적 이유",
+        "angle": "LLM은 사실 데이터베이스가 아니라 '가장 그럴듯한 다음 토큰 예측기'이기 때문에 발생하는 구조적 필연성과 RAG·검증으로 막는 법",
+        "source_hint": "Statistical Nature of Autoregressive LLMs",
+    },
+    {
+        "topic_id": "ai-moe-vs-dense",
+        "category": "AI원리",
+        "title_hint": "671B 모델이 어떻게 37B 속도로 돌아갈까? MoE(전문가 혼합) 아키텍처",
+        "angle": "종합병원 안내 데스크(Router)가 질문마다 2~3명의 전문의(Expert)만 호출해 추론 속도와 VRAM을 절충하는 MoE 원리",
+        "source_hint": "Mixture of Experts (DeepSeek / Mixtral)",
+    },
+    {
+        "topic_id": "ai-quantization",
+        "category": "AI원리",
+        "title_hint": "FP16 · FP8 · INT4 양자화, 모델 다이어트인데 왜 똑똑함은 거의 그대로일까?",
+        "angle": "소수점 16자리 정밀도를 4비트 계단으로 반올림해도 신경망이 버티는 이유와 실무 VRAM 절감 계산법",
+        "source_hint": "LLM Quantization (AWQ / FP8 / GGUF)",
+    },
+    {
+        "topic_id": "ai-rag-vs-finetuning",
+        "category": "AI원리",
+        "title_hint": "오픈북 시험(RAG) vs 벼락치기 암기(Fine-tuning), 실무에선 뭘 써야 할까?",
+        "angle": "사내 최신 문서는 RAG로, 특정 출력 말투·형식은 Fine-tuning으로 해결하는 명확한 의사결정 기준",
+        "source_hint": "Enterprise LLM Architecture Patterns",
+    },
+    {
+        "topic_id": "ai-test-time-compute",
+        "category": "AI원리",
+        "title_hint": "모델을 크게 키우는 대신 '생각할 시간'을 줬더니 벌어진 일 (Test-Time Compute)",
+        "angle": "사전학습 스케일링 법칙의 한계를 넘어 추론 단계에서 Chain-of-Thought 탐색을 늘리는 최신 추론 모델의 패러다임 전환",
+        "source_hint": "Inference-Time Scaling Laws",
+    },
+    {
+        "topic_id": "ai-embeddings-vector",
+        "category": "AI원리",
+        "title_hint": "'왕 - 남자 + 여자 = 여왕'이 가능한 이유: 임베딩과 벡터 검색 직관",
+        "angle": "문장의 의미를 수천 차원 좌표(지도 위의 위치)로 찍어 키워드가 달라도 뜻이 비슷한 문서를 찾아내는 벡터 DB 원리",
+        "source_hint": "Dense Embeddings & Cosine Similarity",
+    },
+    {
+        "topic_id": "ai-prompt-caching",
+        "category": "AI원리",
+        "title_hint": "시스템 프롬프트 비용을 90% 깎아주는 Prompt Caching의 원리",
+        "angle": "반복되는 앞부분 문맥의 KV Cache를 서버 메모리에 재사용해 API 비용과 첫 토큰 지연(TTFT)을 동시에 줄이는 구조",
+        "source_hint": "Anthropic / OpenAI / Gemini Context Caching",
+    },
+    {
+        "topic_id": "ai-speculative-decoding",
+        "category": "AI원리",
+        "title_hint": "인턴 모델이 초안 쓰고 시니어 모델이 검수하면 속도가 2배? Speculative Decoding",
+        "angle": "작은 드래프트 모델이 여러 토큰을 빠르게 찍고 큰 모델이 한 번에 병렬 검증해 품질 손실 없이 추론을 가속하는 마법",
+        "source_hint": "Fast Inference via Speculative Decoding",
+    },
+    {
+        "topic_id": "ai-lora-adapter",
+        "category": "AI원리",
+        "title_hint": "거대 모델 본체는 얼려두고 포스트잇 1%만 학습시키는 LoRA의 직관",
+        "angle": "수십 GB 원본 가중치 대신 저랭크 행렬(A×B)만 학습해 GPU 1장으로 사내 특화 모델을 만드는 PEFT 핵심 개념",
+        "source_hint": "LoRA: Low-Rank Adaptation of LLMs",
+    },
+    {
+        "topic_id": "ai-context-rot",
+        "category": "AI원리",
+        "title_hint": "1M 컨텍스트인데 왜 중간 내용을 까먹을까? Lost in the Middle 현상",
+        "angle": "긴 문서의 맨 앞과 맨 끝은 잘 기억하지만 가운데 정보는 놓치는 어텐션 편향과 실무 프롬프트 배치 요령",
+        "source_hint": "Lost in the Middle (Stanford, 2023)",
+    },
+    {
+        "topic_id": "ai-mcp-protocol",
+        "category": "AI원리",
+        "title_hint": "AI 업계의 USB-C 표준이 된 MCP(Model Context Protocol) 한 방 정리",
+        "angle": "M개의 모델 × N개의 사내 도구를 일일이 연동하던 M×N 지옥을 M+N 표준 인터페이스로 바꾼 프로토콜 구조",
+        "source_hint": "Model Context Protocol Specification",
+    },
+    {
+        "topic_id": "ai-rlhf-grpo",
+        "category": "AI원리",
+        "title_hint": "사람 평가(RLHF)에서 규칙 검증(GRPO)으로: 추론 모델이 스스로 똑똑해지는 법",
+        "angle": "수학·코딩처럼 정답을 코드로 자동 채점할 수 있는 영역에서 보상 모델 없이 강화학습으로 추론 능력을 끌어올리는 원리",
+        "source_hint": "DeepSeek-R1 & GRPO Training",
+    },
+    # ==================== 3. 바이브코딩 (16) ====================
+    {
+        "topic_id": "vc-context-swamp",
+        "category": "바이브코딩",
+        "title_hint": "대화창이 길어질수록 AI 코딩이 멍청해지는 이유: '컨텍스트 늪' 탈출법",
+        "angle": "실패한 디버깅 로그가 쌓이면 모델이 오답에 갇히는 현상과, 작업 단위마다 새 세션을 열고 요약 파일만 넘기는 실전 습관",
+        "source_hint": "Context Engineering for Coding Agents",
+    },
+    {
+        "topic_id": "vc-sdd-spec-first",
+        "category": "바이브코딩",
+        "title_hint": "코드부터 짜지 말고 명세서부터 써라: Spec-Driven Development(SDD)",
+        "angle": "모호한 한 줄 지시 대신 목표·데이터 스키마·완료 기준(AC)을 먼저 합의하면 AI 코딩 재작업이 1/5로 줄어드는 이유",
+        "source_hint": "Spec-Driven AI Development Practice",
+    },
+    {
+        "topic_id": "vc-infinite-fix-loop",
+        "category": "바이브코딩",
+        "title_hint": "AI가 A를 고치면 B가 터지는 '무한 수정 루프' 3분 만에 끊는 법",
+        "angle": "증상 패치만 반복하는 에이전트를 멈추고 최소 재현 테스트 작성 → 원인 가설 3개 분리 → 체크포인트 롤백으로 전환하는 요령",
+        "source_hint": "Debugging Loops with Coding Agents",
+    },
+    {
+        "topic_id": "vc-mcp-security",
+        "category": "바이브코딩",
+        "title_hint": "편하다고 아무 MCP나 꽂았다가 사내 키가 털린다: 프롬프트 인젝션 주의보",
+        "angle": "외부 이슈·웹페이지에 숨겨진 악성 지시가 MCP 도구 호출로 이어지는 간접 프롬프트 인젝션과 최소 권한 원칙",
+        "source_hint": "MCP Tool Poisoning & Agent Security",
+    },
+    {
+        "topic_id": "vc-git-worktree",
+        "category": "바이브코딩",
+        "title_hint": "AI 에이전트 3명에게 동시에 일 시키는 숨은 치트키: Git Worktree",
+        "angle": "브랜치 전환 없이 하나의 레포를 여러 폴더로 동시 체크아웃해 기능 개발·리팩터링·테스트를 병렬로 돌리는 실전 워크플로",
+        "source_hint": "Git Worktree Parallel Agent Workflow",
+    },
+    {
+        "topic_id": "vc-tdd-with-ai",
+        "category": "바이브코딩",
+        "title_hint": "바이브코딩 시대에 TDD가 오히려 최고의 가성비 전략으로 부활한 이유",
+        "angle": "사람이 코드 한 줄씩 검수하는 대신 실패하는 테스트를 먼저 주고 AI가 통과할 때까지 스스로 검증하게 만드는 자동 루프",
+        "source_hint": "Test-Driven Agentic Coding",
+    },
+    {
+        "topic_id": "vc-small-diff-rule",
+        "category": "바이브코딩",
+        "title_hint": "한 번에 1,000줄 뽑아달라고 하면 망하는 이유: 작은 Diff의 마법",
+        "angle": "리뷰 불가능한 거대 PR을 피하고 '1기능 = 1커밋 = 200줄 이내'로 쪼개 지시할 때 정확도와 롤백 안정성이 극대화되는 원리",
+        "source_hint": "Incremental AI Code Generation",
+    },
+    {
+        "topic_id": "vc-rules-and-skills",
+        "category": "바이브코딩",
+        "title_hint": "매번 같은 잔소리 반복하지 마세요: AGENTS.md와 프로젝트 룰 파일 설계법",
+        "angle": "기술 스택·금지 패턴·테스트 명령어를 30줄 이내의 명문화된 룰 파일로 고정해 매 세션 일관된 코드를 뽑는 법",
+        "source_hint": "Repository-Level Agent Instructions",
+    },
+    {
+        "topic_id": "vc-read-only-plan",
+        "category": "바이브코딩",
+        "title_hint": "에이전트에게 바로 수정 권한을 주지 마라: Plan-First 2단계 워크플로",
+        "angle": "먼저 읽기 전용으로 영향 범위와 수정 계획을 합의한 뒤 구현을 승인하면 엉뚱한 파일 파괴를 원천 차단할 수 있는 이유",
+        "source_hint": "Two-Phase Planning in AI Coding",
+    },
+    {
+        "topic_id": "vc-ai-slop-review",
+        "category": "바이브코딩",
+        "title_hint": "겉보기엔 멀쩡한데 장애를 부르는 'AI 슬롭(Slop) 코드' 5초 감별법",
+        "angle": "불필요한 try/except 묵살, 존재하지 않는 패키지 환각, 과도한 추상화 등 AI 작성 코드의 전형적 결함 체크포인트",
+        "source_hint": "Code Review Checklist for AI PRs",
+    },
+    {
+        "topic_id": "vc-eval-driven-prompt",
+        "category": "바이브코딩",
+        "title_hint": "감으로 프롬프트 고치지 마세요: 엑셀 20줄로 만드는 나만의 미니 이밸(Eval)",
+        "angle": "프롬프트 한 줄 바꿀 때마다 엣지 케이스 20개를 자동 채점해 회귀(Regression)를 막는 실무 평가 파이프라인",
+        "source_hint": "Eval-Driven Prompt Engineering",
+    },
+    {
+        "topic_id": "vc-structured-output",
+        "category": "바이브코딩",
+        "title_hint": "정규식으로 AI 답변 뜯어내다 밤새지 마세요: JSON Schema & Pydantic 전략",
+        "angle": "responseMimeType과 스키마 검증을 결합해 비결정적 LLM 출력을 안전한 정적 데이터 계약으로 바꾸는 실전 패턴",
+        "source_hint": "Structured Outputs & Schema Validation",
+    },
+    {
+        "topic_id": "vc-model-routing",
+        "category": "바이브코딩",
+        "title_hint": "비싼 플래그십 모델만 쓰면 낭비: 작업 난이도별 모델 라우팅 전략",
+        "angle": "설계·아키텍처는 추론 모델로, 단순 변환·요약·보일러플레이트는 Flash/경량 모델로 나눠 비용을 1/5로 줄이는 실전 감각",
+        "source_hint": "LLM Cost Optimization & Routing",
+    },
+    {
+        "topic_id": "vc-rubber-duck-ai",
+        "category": "바이브코딩",
+        "title_hint": "코드 짜달라고 하기 전에 '내 설계의 허점을 공격해줘'라고 물어보세요",
+        "angle": "AI를 코더가 아니라 깐깐한 시니어 리뷰어·적대적 테스터로 활용할 때 숨은 엣지 케이스를 훨씬 빨리 찾는 법",
+        "source_hint": "Adversarial Design Review with LLMs",
+    },
+    {
+        "topic_id": "vc-sandbox-guardrails",
+        "category": "바이브코딩",
+        "title_hint": "에이전트가 운영 DB를 지우지 못하게 막는 3겹 안전장치",
+        "angle": "읽기 전용 토큰 기본값, 샌드박스 격리, 파괴적 CLI 명령 승인 게이트로 자율성과 안전성을 동시에 잡는 설계",
+        "source_hint": "Least-Privilege Sandboxing for Agents",
+    },
+    {
+        "topic_id": "vc-legacy-modernization",
+        "category": "바이브코딩",
+        "title_hint": "아무도 못 건드리던 10년 묵은 레거시 코드, AI로 안전하게 해부하는 순서",
+        "angle": "호출 그래프 요약 → 특성화 테스트(Characterization Test) 확보 → 모듈별 점진 교체의 3단계 안전 리팩터링",
+        "source_hint": "AI-Assisted Legacy Refactoring",
+    },
+    # ==================== 4. CS잡학 (16) ====================
+    {
+        "topic_id": "cs-url-to-page",
+        "category": "CS잡학",
+        "title_hint": "면접 단골 질문: 주소창에 URL 치고 엔터 치면 0.2초 동안 벌어지는 일",
+        "angle": "DNS 전화번호부 조회 → TCP 3-way 악수 → TLS 암호화 → HTTP 요청 → 브라우저 DOM/CSSOM 렌더링까지의 풀 스토리",
+        "source_hint": "Web Networking & Browser Rendering Pipeline",
+    },
+    {
+        "topic_id": "cs-json-yaml-toml",
+        "category": "CS잡학",
+        "title_hint": "JSON · YAML · TOML은 왜 이렇게 많아졌을까? 설정 파일 3대장 역사 썰",
+        "angle": "XML 피로에서 탄생한 JSON, 들여쓰기 한 칸에 터지는 YAML의 노르웨이 문제(NO→false), 그리고 단순함으로 돌아온 TOML",
+        "source_hint": "Configuration Formats History",
+    },
+    {
+        "topic_id": "cs-utf8-euckr",
+        "category": "CS잡학",
+        "title_hint": "'뷁'은 왜 옛날에 깨졌을까? EUC-KR에서 UTF-8로 통일된 한글 인코딩 썰",
+        "angle": "완성형 2,350자의 한계와 ASCII와 완벽히 호환되면서 전 세계 문자를 가변 길이로 품은 UTF-8의 천재적 설계",
+        "source_hint": "Unicode & UTF-8 Design by Ken Thompson",
+    },
+    {
+        "topic_id": "cs-docker-vs-vm",
+        "category": "CS잡학",
+        "title_hint": "컨테이너(Docker)는 왜 가상머신(VM)보다 10배 가볍고 빠를까?",
+        "angle": "집마다 수도·전기를 새로 까는 단독주택(VM) vs 커널을 공유하고 벽(Namespace·cgroups)만 세우는 아파트(Docker) 비유",
+        "source_hint": "Linux Namespaces & cgroups Architecture",
+    },
+    {
+        "topic_id": "cs-https-tls",
+        "category": "CS잡학",
+        "title_hint": "카페 공용 와이파이에서도 내 비밀번호가 안전한 이유: HTTPS·TLS 핸드셰이크",
+        "angle": "처음 만날 때만 비대칭키(자물쇠)로 안전하게 비밀 열쇠를 교환하고, 실제 통신은 빠른 대칭키로 달리는 하이브리드 암호화 직관",
+        "source_hint": "TLS 1.3 Handshake Protocol",
+    },
+    {
+        "topic_id": "cs-btree-index",
+        "category": "CS잡학",
+        "title_hint": "1억 건 테이블에서 0.003초 만에 내 주문을 찾는 비결: DB B-Tree 인덱스",
+        "angle": "책 전체를 첫 페이지부터 넘기는 Full Scan과, 정렬된 색인으로 3~4번만 점프하는 B+Tree의 구조 및 인덱스 남용 시 쓰기 저하",
+        "source_hint": "Database Internals: B+Tree Indexing",
+    },
+    {
+        "topic_id": "cs-git-internals",
+        "category": "CS잡학",
+        "title_hint": "Git은 파일의 변경분(diff)을 저장하지 않는다? 스냅샷과 해시의 비밀",
+        "angle": "매 커밋마다 파일 내용의 SHA 해시로 스냅샷 트리를 찍기 때문에 브랜치 생성과 전환이 0.01초 만에 끝나는 Git의 내부 원리",
+        "source_hint": "Pro Git: Git Internals",
+    },
+    {
+        "topic_id": "cs-http-cache",
+        "category": "CS잡학",
+        "title_hint": "왜 분명 배포했는데 사용자 폰에는 옛날 화면이 뜰까? HTTP 캐시 & ETag",
+        "angle": "Cache-Control, no-cache vs no-store 차이, ETag 304 응답, 그리고 파일명 해시/쿼리 캐시 버스팅의 실무 원리",
+        "source_hint": "RFC 9111 HTTP Caching",
+    },
+    {
+        "topic_id": "cs-floating-point",
+        "category": "CS잡학",
+        "title_hint": "왜 컴퓨터에서 0.1 + 0.2는 0.30000000000000004일까? (IEEE 754)",
+        "angle": "10진수 1/3이 무한소수이듯 2진수에서 0.1이 무한소수가 되는 원리와 결제·금융 코드에서 float 대신 정수(원/센트)·Decimal을 쓰는 이유",
+        "source_hint": "IEEE 754 Floating-Point Arithmetic",
+    },
+    {
+        "topic_id": "cs-oauth-jwt",
+        "category": "CS잡학",
+        "title_hint": "놀이공원 자유이용권(JWT) vs 사물함 열쇠(Session), 로그인 방식의 영원한 대결",
+        "angle": "서버 메모리 부담은 줄지만 즉시 강제 로그아웃이 어려운 JWT의 트레이드오프와 Access/Refresh 토큰 2중 구조",
+        "source_hint": "OAuth 2.0 & JWT Security Best Practices",
+    },
+    {
+        "topic_id": "cs-cap-theorem",
+        "category": "CS잡학",
+        "title_hint": "분산 시스템에서 세 마리 토끼를 다 잡을 수 없는 이유: CAP 정리 직관",
+        "angle": "네트워크 단절(P)이 반드시 일어나는 현실에서 은행(일관성 C)과 SNS 피드(가용성 A)가 서로 다른 선택을 하는 이유",
+        "source_hint": "Eric Brewer's CAP Theorem",
+    },
+    {
+        "topic_id": "cs-cors-mystery",
+        "category": "CS잡학",
+        "title_hint": "Postman에선 되는데 브라우저에서만 터지는 CORS, 도대체 왜 만든 걸까?",
+        "angle": "악성 웹사이트가 내 브라우저 쿠키로 은행 API를 몰래 호출하는 걸 막아주는 브라우저 보안 정책과 Preflight(OPTIONS) 동작",
+        "source_hint": "MDN Same-Origin Policy & CORS",
+    },
+    {
+        "topic_id": "cs-cpu-cache-locality",
+        "category": "CS잡학",
+        "title_hint": "같은 2중 반복문인데 행·열 순서만 바꿨더니 5배 빨라진 이유: CPU 캐시 지역성",
+        "angle": "L1 캐시(1ns)와 RAM(100ns)의 100배 속도 격차, 그리고 메모리를 연속으로 읽을 때 캐시 라인이 빛을 발하는 원리",
+        "source_hint": "CPU Cache Line & Spatial Locality",
+    },
+    {
+        "topic_id": "cs-unix-2038",
+        "category": "CS잡학",
+        "title_hint": "2038년 1월 19일 03시 14분 07초, 32비트 유닉스 시계가 멈추는 날",
+        "angle": "1970년 1월 1일부터 초를 세는 부호 있는 32비트 정수가 21억 4,748만 초에서 오버플로 나는 원리와 64비트 전환 이야기",
+        "source_hint": "Year 2038 Problem (Unix Epoch)",
+    },
+    {
+        "topic_id": "cs-dns-ttl",
+        "category": "CS잡학",
+        "title_hint": "도메인 IP를 바꿨는데 왜 내 폰은 아직 옛날 서버로 갈까? DNS와 TTL의 비밀",
+        "angle": "전 세계 계층형 DNS 캐시 구조와 장애 대응·서버 이전 전날 미리 TTL을 60초로 낮춰두는 SRE 실전 노하우",
+        "source_hint": "DNS Resolution & TTL Propagation",
+    },
+    {
+        "topic_id": "cs-zero-downtime-deploy",
+        "category": "CS잡학",
+        "title_hint": "사용자는 눈치도 못 채게 새 버전을 올리는 법: Blue-Green · Canary 배포",
+        "angle": "점검 페이지를 띄우지 않고 트래픽의 5%만 신버전으로 흘려보내 검증하거나 스위치 한 번에 전환하는 무중단 배포 전략",
+        "source_hint": "Modern Deployment Strategies",
+    },
+]
+
+
+def pick_next_unpublished_topic(
+    published_topic_ids: Set[str],
+    date_str: str = "",
+) -> Optional[Dict[str, str]]:
+    """아직 study.json에 발행되지 않은 주제 1개를 카테고리 순환 균형을 맞춰 선별합니다."""
+    remaining = [t for t in STUDY_TOPICS if t["topic_id"] not in published_topic_ids]
+    if not remaining:
+        return None
+
+    # 날짜 시드로 카테고리를 고르게 순환해 매일 비슷한 분야만 나오지 않게 합니다.
+    day_seed = sum(ord(ch) for ch in (date_str or "20261130"))
+    preferred_cat = STUDY_CATEGORIES[day_seed % len(STUDY_CATEGORIES)]
+    for topic in remaining:
+        if topic["category"] == preferred_cat:
+            return topic
+    return remaining[0]

@@ -28,6 +28,7 @@ from pipeline.schema import (
     HeroNews,
     HotIssue,
     LunchTalk,
+    StudyArticle,
     TermOfDay,
 )
 from pipeline.utils import truncate_text
@@ -662,3 +663,82 @@ def curate_edition(
         openai_api_key=openai_api_key,
     )
     return edition
+
+
+def generate_study_article(
+    topic: Dict[str, str],
+    date_str: str,
+    gemini_api_key: Optional[str] = None,
+    openai_api_key: Optional[str] = None,
+) -> Optional[StudyArticle]:
+    """기존 Gemini Failover 헬퍼를 재사용해 출근길 5분 IT·AI 교양 독학 에피소드 1편을 집필합니다(실패 시 None 반환)."""
+    g_key = GEMINI_API_KEY if gemini_api_key is None else gemini_api_key
+    o_key = OPENAI_API_KEY if openai_api_key is None else openai_api_key
+
+    if not g_key and not o_key:
+        logger.warning("Study generation skipped: no LLM API key configured.")
+        return None
+
+    topic_id = topic["topic_id"]
+    category = topic["category"]
+    compact = date_str.replace("-", "")
+    article_id = f"study-{compact}-{topic_id}"
+
+    prompt = f"""당신은 IT·AI 실무자가 출근길에 커피 마시며 4~5분 만에 즐겁게 읽을 수 있는 교양 칼럼 작가입니다.
+아래 주제를 바탕으로 100% 자연스러운 한국어 잡지 칼럼 1편을 작성해 반드시 유효한 JSON 객체 1개만 출력하세요(설명·마크다운 금지).
+
+[주제 정보]
+- topic_id: "{topic_id}"
+- category: "{category}"
+- 제목 힌트: {topic["title_hint"]}
+- 핵심 앵글: {topic["angle"]}
+- 참고 출처: {topic.get("source_hint", "")}
+
+[작성 규칙]
+1. 딱딱한 교과서 대신, 호기심을 자극하는 도입 훅(`hook`, 1~2문장)과 초등학생도 이해할 1줄 비유(`analogy_summary`)로 시작하세요.
+2. `sections`는 정확히 3개의 `{{ "heading": "소제목", "body": "3~4문장의 구체적이고 흥미로운 스토리/원리 설명" }}` 배열로 작성하세요.
+3. `takeaway`는 실무에서 기억할 교훈 한 줄, `quiz`는 본문을 읽으면 바로 맞힐 수 있는 재미있는 3지선다 퀴즈(`options` 정확히 3개, `answer_index` 0~2, `explanation` 1~2문장)로 작성하세요.
+4. `read_time_min`은 3~5 사이의 정수로 지정하세요.
+
+[출력 JSON 스키마]
+{{
+  "id": "{article_id}",
+  "topic_id": "{topic_id}",
+  "date": "{date_str}",
+  "category": "{category}",
+  "read_time_min": 4,
+  "title": "...",
+  "hook": "...",
+  "analogy_summary": "...",
+  "sections": [
+    {{"heading": "...", "body": "..."}},
+    {{"heading": "...", "body": "..."}},
+    {{"heading": "...", "body": "..."}}
+  ],
+  "takeaway": "...",
+  "quiz": {{
+    "question": "...",
+    "options": ["보기1", "보기2", "보기3"],
+    "answer_index": 0,
+    "explanation": "..."
+  }},
+  "source_hint": "{topic.get('source_hint', '')}"
+}}
+"""
+
+    try:
+        if g_key:
+            raw, used_model = _call_gemini_with_rotation(prompt, g_key, GEMINI_MODEL)
+            logger.info("Study article generated via %s for topic=%s", used_model, topic_id)
+        else:
+            raw = _call_openai_compat(prompt, o_key, OPENAI_BASE_URL, OPENAI_MODEL)
+
+        parsed = _extract_json_payload(raw)
+        parsed["id"] = article_id
+        parsed["topic_id"] = topic_id
+        parsed["date"] = date_str
+        parsed["category"] = category
+        return StudyArticle.model_validate(parsed)
+    except Exception as exc:
+        logger.warning("Study article generation failed for %s (keeping existing study.json intact): %s", topic_id, exc)
+        return None

@@ -14,7 +14,12 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from pipeline.build_data import compute_next_issue_no, publish_edition, update_radar
+from pipeline.build_data import (
+    append_daily_study_article,
+    compute_next_issue_no,
+    publish_edition,
+    update_radar,
+)
 from pipeline.collect import (
     collect_all,
     fetch_github_trending_ai,
@@ -59,6 +64,11 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         help="주간 GitHub AI 급상승 TOP 5도 함께 갱신합니다.",
     )
     parser.add_argument(
+        "--skip-study",
+        action="store_true",
+        help="매일 1편 자동 누적되는 독학(Study) 에피소드 생성을 건너뜁니다.",
+    )
+    parser.add_argument(
         "--output-dir",
         type=Path,
         default=ROOT_DIR / "pipeline" / ".dry_run",
@@ -89,10 +99,22 @@ def main(argv: Optional[list[str]] = None) -> int:
         out_path = args.output_dir / f"{date_str}.json"
         write_json(out_path, validated.model_dump())
         logger.info("[DRY-RUN] Validated edition written to %s (fallback=%s)", out_path, used_fallback)
+        if not args.skip_study and not args.offline:
+            try:
+                append_daily_study_article(date_str, data_dir=DATA_DIR, dry_run=True, output_dir=args.output_dir)
+            except Exception as exc:
+                logger.warning("[DRY-RUN] Study generation error ignored: %s", exc)
         return 0
 
     # 4단계: web/data/에 당일 에디션, 과월호 목록, 줍줍 아카이브를 발행합니다(폴백 시 기존 정상 한글본 보호).
     publish_edition(validated, data_dir=DATA_DIR, is_fallback=used_fallback)
+
+    # 5단계: 오늘의 독학 에피소드 1편 자동 누적 (실패해도 메인 파이프라인 중단 금지, 기존 study.json 보호)
+    if not args.skip_study and not args.offline:
+        try:
+            append_daily_study_article(date_str, data_dir=DATA_DIR, dry_run=False)
+        except Exception as exc:
+            logger.warning("Daily study generation failed safely (main pipeline unaffected): %s", exc)
 
     if args.update_radar and not args.offline:
         gh_items = fetch_github_trending_ai()

@@ -10,7 +10,7 @@ from typing import Any, Dict, List, Optional, Union
 
 from pipeline.collect import RawItem
 from pipeline.config import DATA_DIR
-from pipeline.curate import summarize_github_repos
+from pipeline.curate import generate_study_article, summarize_github_repos
 from pipeline.schema import (
     Edition,
     GithubTrendingRepo,
@@ -20,7 +20,10 @@ from pipeline.schema import (
     PicksArchive,
     RadarData,
     RepoDetailSummary,
+    StudyArchive,
+    StudyArticle,
 )
+from pipeline.study_topics import pick_next_unpublished_topic
 from pipeline.utils import read_json, write_json
 
 logger = logging.getLogger(__name__)
@@ -284,3 +287,54 @@ def update_radar(
     write_json(radar_path, existing.model_dump())
     logger.info("Updated radar.json for %s", today)
     return radar_path
+
+
+def load_study_archive(data_dir: Path = DATA_DIR) -> StudyArchive:
+    """기존 web/data/study.json을 검증하며 불러옵니다(없으면 빈 아카이브 반환)."""
+    study_path = data_dir / "study.json"
+    if not study_path.exists():
+        return StudyArchive(updated_at="2026-11-30", items=[])
+    return StudyArchive.model_validate(read_json(study_path))
+
+
+def append_daily_study_article(
+    date_str: str,
+    data_dir: Path = DATA_DIR,
+    dry_run: bool = False,
+    output_dir: Optional[Path] = None,
+) -> Optional[StudyArticle]:
+    """오늘 날짜의 독학 에피소드가 아직 없으면 미발행 주제 1편을 생성해 study.json 맨 앞에 안전하게 누적합니다."""
+    study_path = data_dir / "study.json"
+    try:
+        archive = load_study_archive(data_dir=data_dir)
+    except Exception as exc:
+        logger.warning("Existing study.json failed validation; skipping update to protect data: %s", exc)
+        return None
+
+    # 이미 오늘 날짜로 발행된 독학 에피소드가 있으면 중복 생성을 건너뜁니다.
+    if any(item.date == date_str for item in archive.items):
+        logger.info("Study article for %s already exists; skipping generation.", date_str)
+        return None
+
+    published_topic_ids = {item.topic_id for item in archive.items}
+    topic = pick_next_unpublished_topic(published_topic_ids, date_str=date_str)
+    if topic is None:
+        logger.info("All study topics in pool have been published; skipping.")
+        return None
+
+    article = generate_study_article(topic, date_str=date_str)
+    if article is None:
+        logger.warning("Study article generation returned None; existing study.json left untouched.")
+        return None
+
+    if dry_run:
+        if output_dir is not None:
+            write_json(output_dir / f"study-{date_str}.json", article.model_dump())
+        logger.info("[DRY-RUN] Validated study article preview for %s (%s)", date_str, article.topic_id)
+        return article
+
+    new_items = [article] + [it for it in archive.items if it.id != article.id and it.topic_id != article.topic_id]
+    updated = StudyArchive(updated_at=date_str, items=new_items)
+    write_json(study_path, updated.model_dump())
+    logger.info("Appended new study article '%s' (%s) to %s", article.title, article.category, study_path)
+    return article
