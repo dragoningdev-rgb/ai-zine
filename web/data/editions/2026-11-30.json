@@ -6,54 +6,54 @@
     "hero_news": {
       "id": "20261130-n1",
       "category": "BIG NEWS",
-      "title": "TrojanMaxxing: VLM 가중치 직접 수정 백도어 기법 등장",
+      "title": "Anthropic, 이론적 암호해독 분야 중대한 돌파구 달성",
       "summary": [
-        "LLM 에이전트가 비전 언어 모델(VLM) 가중치를 직접 검사하고 수정해 시각적 백도어를 단번에 주입하는 'TrojanMaxxing' 기법이 공개되었습니다.",
-        "텍스트 프롬프트 변경 없이 트리거 이미지만으로 콘텐츠 모더레이션 공격 성공률 93~100%, OCR 공격 성공률 78~100%를 기록했습니다.",
-        "비활성 뉴런을 재활용하여 정상 입력 성능을 유지하면서도 공격자가 원하는 출력을 몰래 유도할 수 있어 모델 보안에 큰 비상이 걸렸습니다."
+        "앤스로픽(Anthropic)이 최근 MIT CSAIL 비공개 워크숍에서 이론적 암호해독 분야의 중대한 진전 성과를 발표했습니다.",
+        "학계 전문가들에 따르면 클로드(Claude) 등을 활용한 AI 기반 암호 분석 연구가 실제 암호 체계의 허점을 파고드는 수준에 도달했습니다.",
+        "향후 포스트 퀀텀 암호 표준 및 보안 업계 전반에 걸쳐 암호화 설계 패러다임의 대전환이 불가피할 전망입니다."
       ],
-      "takeaway": "VLM 기반 서비스 운영 시 가중치 무결성 검증과 시각적 입력 필터링 대책이 시급합니다.",
+      "takeaway": "보안 아키텍처 점검 및 포스트 퀀텀 암호화 대비를 서둘러야 합니다.",
       "source": "GeekNews",
-      "url": "https://news.hada.io/topic?id=38078"
+      "url": "https://news.hada.io/topic?id=38088"
     },
     "hot_issue": {
       "id": "20261130-n2",
-      "title": "Google Gemini 커스텀 에이전트 4배 토큰 할당량 소모 논란",
+      "title": "클로드와 천문학 동호인의 놀라운 합작, 왜행성 후보 발견",
       "summary": [
-        "Google Antigravity CLI에서 명명된 커스텀 에이전트를 사용할 때 토큰이 4배로 과다 청구되는 현상이 보고되었습니다.",
-        "일부 시스템 프롬프트 트리거어 사용 시 HTTP 429 에러가 발생하며, 오탐으로 인한 계정 차단 우려까지 겹쳐 개발자들의 불만이 고조되고 있습니다."
+        "비전문가 천문학 동호인이 AI 챗봇 클로드와 함께 태양계 내 약 50번째로 큰 왜행성 후보를 발견했습니다.",
+        "베라 루빈 천문대의 공개 데이터와 궤도 계산 과정에서 클로드가 코드 오류를 잡아내고 분석을 도우며 연구 진입장벽을 대폭 낮췄습니다."
       ],
-      "takeaway": "커스텀 에이전트 연동 시 토큰 비용 폭탄과 과도한 ToS 제재 리스크를 철저히 모니터링해야 합니다.",
+      "takeaway": "도메인 지식이 부족한 영역에서도 AI를 정밀 분석 파트너로 활용할 수 있습니다.",
       "source": "Hacker News",
-      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+      "url": "https://joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate"
     },
     "term_of_day": {
       "id": "20261130-t1",
-      "term": "가중치 공간 프로그래밍 (Weight Space Programming)",
-      "analogy": "건물의 설계도를 말로 고치는 게 아니라, 인부 몰래 밤에 벽돌을 직접 빼서 구조를 바꾸는 것",
-      "office_line": "회의실 멘트: \"지금 VLM 가중치 공간 프로그래밍 취약점 리포트 보셨죠? 우리 모델도 파인튜닝 후 가중치 무결성 검증 로직 꼭 넣어야 합니다.\""
+      "term": "에이전틱 하네스 (Agentic Harness)",
+      "analogy": "인공지능 자율주행 차량에 강력한 브레이크, 네비게이션, 안전 센서 계기판을 장착해 주는 통제 장치",
+      "office_line": "회의실 멘트: \"요즘 에이전트 성능이 좋아졌지만, 우리 시스템에 맞추려면 별도의 하네스 프레임워크를 얹어서 메모리와 보안을 통제해야 합니다.\""
     },
     "daily_pick": {
       "id": "20261130-p1",
       "type": "tool",
-      "title": "Lancet (Rust CLI)",
-      "description": "인덱스 없이도 ripgrep 속도를 내며, 수정된 파일을 실시간 재스캔해 항상 최신 결과를 보장하는 9~10배 빠른 코드·문서 통합 검색 CLI입니다.",
-      "copy_text": "cargo install lancet-cli",
-      "url": "https://news.hada.io/topic?id=38075"
+      "title": "Hyper Elements (React 컴포넌트 콘텐츠 엔진)",
+      "description": "영수증, 인보이스, 랜딩페이지, 소셜 카드를 React 컴포넌트 하나로 작성하면 이메일용 HTML, 반응형 웹페이지, PDF, PNG로 동시 출력해 주는 개발자 도구입니다.",
+      "copy_text": "npx hyper-elements-cli init --template standard",
+      "url": "https://news.hada.io/topic?id=38091"
     },
     "lunch_talk": {
-      "quote": "언어 모델링은 결국 압축이라는 논문 결과가 나왔어요. Chinchilla 70B로 ImageNet을 압축해 보니 PNG보다 작게 나오더군요. LLM을 범용 압축기로 쓰는 시대가 오고 있습니다."
+      "quote": "소프트웨어를 구매하던 시대에서 개인이 직접 만들어 쓰는 시대로 빠르게 넘어가고 있습니다. 앞으로 개발자의 가치는 코드 양이 아니라 시스템 맥락을 짚어내는 판단력에서 갈릴 것입니다."
     }
   },
   "buzz": [
     {
       "id": "20261130-b1",
-      "tag": "보안·정책",
-      "title": "Google AI 서비스 이용 중 계정 차단 및 과다 과금 논란",
-      "context": "Google Antigravity CLI 및 Gemini 활용 과정에서 시스템 프롬프트 오탐으로 인한 HTTP 429 에러와 서비스 이용약관 위반에 따른 계정 차단 우려가 커뮤니티의 최대 화두로 떠올랐습니다.",
-      "pro_side": "구글 입장에서 악의적인 프롬프트 주입과 서비스 악용을 막기 위한 엄격한 이용약관(ToS) 집행과 방어 조치는 플랫폼 생태계 보호를 위해 불가피하다는 의견입니다.",
-      "con_side": "오탐 한 번으로 20년 쓴 Gmail과 클라우드 계정이 날아갈 수 있으며, 소명 절차나 복구 프로세스가 너무 불투명하고 커스텀 에이전트 4배 과금은 과도하다는 강한 비판입니다.",
-      "comment_count": 283,
+      "tag": "논쟁",
+      "title": "구글 Antigravity ACP, 커스텀 에이전트 사용 시 토큰 4배 소모 논란",
+      "context": "구글의 최신 CLI 도구에서 명명된 커스텀 서브 에이전트를 사용할 경우 일반 요청 대비 4배의 할당량이 차감되면서 개발자들 사이에서 과도한 비용 부과라는 불만이 폭주하고 있습니다.",
+      "pro_side": "API 악용을 막고 무분별한 자동화 트래픽을 제어하기 위한 플랫폼 운영 측의 불가피한 조치라는 의견이 존재합니다.",
+      "con_side": "사전 경고나 명확한 안내 없이 과도한 비용을 물리치는 것은 개발자 생태계를 무시하는 처사라는 거센 비판이 이어지고 있습니다.",
+      "comment_count": 296,
       "source": "Hacker News",
       "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
     }

@@ -6,21 +6,21 @@
       "date": "2026-11-30",
       "tag": "#툴",
       "type": "tool",
-      "title": "Lancet (Rust CLI)",
-      "description": "인덱스 없이도 ripgrep 속도를 내며, 수정된 파일을 실시간 재스캔해 항상 최신 결과를 보장하는 9~10배 빠른 코드·문서 통합 검색 CLI입니다.",
-      "copy_text": "cargo install lancet-cli",
+      "title": "Hyper Elements (React 컴포넌트 콘텐츠 엔진)",
+      "description": "영수증, 인보이스, 랜딩페이지, 소셜 카드를 React 컴포넌트 하나로 작성하면 이메일용 HTML, 반응형 웹페이지, PDF, PNG로 동시 출력해 주는 개발자 도구입니다.",
+      "copy_text": "npx hyper-elements-cli init --template standard",
       "office_line": null,
-      "url": "https://news.hada.io/topic?id=38075"
+      "url": "https://news.hada.io/topic?id=38091"
     },
     {
       "id": "20261130-t1",
       "date": "2026-11-30",
       "tag": "#신조어",
       "type": "term",
-      "title": "가중치 공간 프로그래밍 (Weight Space Programming)",
-      "description": "건물의 설계도를 말로 고치는 게 아니라, 인부 몰래 밤에 벽돌을 직접 빼서 구조를 바꾸는 것",
+      "title": "에이전틱 하네스 (Agentic Harness)",
+      "description": "인공지능 자율주행 차량에 강력한 브레이크, 네비게이션, 안전 센서 계기판을 장착해 주는 통제 장치",
       "copy_text": null,
-      "office_line": "회의실 멘트: \"지금 VLM 가중치 공간 프로그래밍 취약점 리포트 보셨죠? 우리 모델도 파인튜닝 후 가중치 무결성 검증 로직 꼭 넣어야 합니다.\"",
+      "office_line": "회의실 멘트: \"요즘 에이전트 성능이 좋아졌지만, 우리 시스템에 맞추려면 별도의 하네스 프레임워크를 얹어서 메모리와 보안을 통제해야 합니다.\"",
       "url": null
     },
     {
