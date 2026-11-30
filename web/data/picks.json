@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-01",
   "items": [
+    {
+      "id": "20261201-p1",
+      "date": "2026-12-01",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "n8n-io/n8n",
+      "description": "네이티브 AI 기능과 시각적 워크숍 빌더를 결합하여 400개 이상의 외부 서비스를 연동할 수 있는 오픈소스 자동화 플랫폼입니다.",
+      "copy_text": "npx n8n@latest",
+      "office_line": null,
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    {
+      "id": "20261201-t1",
+      "date": "2026-12-01",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "에이전트 하네스(Agent Harness)",
+      "description": "AI 모델이라는 강력한 엔진이 레이싱을 할 수 있도록 감싸주는 전문 레이싱 카섀시와 제어 장치",
+      "copy_text": null,
+      "office_line": "회의실 멘트: \"단순 모델 성능보다 우리 팀 업무에 맞는 에이전트 하네스 구조를 먼저 설계해야 합니다.\"",
+      "url": null
+    },
     {
       "id": "20261130-p1",
       "date": "2026-11-30",
