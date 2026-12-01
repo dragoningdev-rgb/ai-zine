@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-02",
+  "issue_no": 8,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261202-n1",
+      "category": "BIG NEWS",
+      "title": "Claude vs GPT 프롬프트 캐시 TTL 논란, 잠시 멈춤에 비용 폭탄?",
+      "summary": [
+        "코딩 에이전트 트래픽 분석 결과, Claude의 짧은 프롬프트 캐시 만료 시간으로 인해 전체 청구액의 15.2%가 낭비되는 것으로 나타났습니다.",
+        "Claude는 캐시 유효기간(TTL)이 5분에 불과한 반면, GPT는 30분을 유지해 5~30분 공백 발생 시 캐시 미스 비용이 최대 34배까지 벌어졌습니다.",
+        "실무에서 컴파일이나 테스트 실행 등으로 개발자가 잠시 자리를 비우는 사이 캐시가 만료되어 API 비용이 급증하므로 주의가 필요합니다."
+      ],
+      "takeaway": "코딩 에이전트 연동 시 5분 단위의 캐시 만료 대책과 킵알라이브 핑 처리가 필수입니다.",
+      "source": "Hacker News",
+      "url": "https://requesty.ai/blog/claude-5-minute-prompt-cache"
+    },
+    "hot_issue": {
+      "id": "20261202-n2",
+      "title": "앤스로픽에 증류(Distillation) 의심으로 정지당한 개발사, 연말 대목 직격탄",
+      "summary": [
+        "연말 가장 바쁜 시기에 고객 지원용 봇을 운영하던 개발사가 앤스로픽으로부터 모델 증류 혐의로 계정이 일시 정지당했습니다.",
+        "로그와 통화를 제안하며 몇 시간 내에 소명했으나 회신을 받지 못해 결국 OpenAI로 백업 트래픽을 전환하며 벤더 락인 위험의 실상을 보여주었습니다."
+      ],
+      "takeaway": "단일 LLM 공급자 의존도를 낮추고 멀티 모델 폴백 아키텍처를 반드시 구축해야 합니다.",
+      "source": "Hacker News",
+      "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year"
+    },
+    "term_of_day": {
+      "id": "20261202-t1",
+      "term": "프롬프트 캐시 (Prompt Cache)",
+      "analogy": "자주 쓰는 사전 페이지를 책상 위에 펼쳐두고 매번 새로 찾지 않고 바로 읽어와 시간과 비용을 아끼는 임시 기억 장치입니다.",
+      "office_line": "회의실 멘트: 에이전트 빌드할 때 캐시 TTL 고려 안 하면 유휴 시간 API 비용으로 예산 다 녹습니다."
+    },
+    "daily_pick": {
+      "id": "20261202-p1",
+      "type": "tool",
+      "title": "draftmux: 코딩 에이전트 텍스트 폴리싱 GUI",
+      "description": "Claude Code나 피(pi) 같은 코딩 에이전트가 작성한 PR 설명, 이슈, 슬랙 업데이트 등의 초안을 터미널 창을 벗어나 라이브 미리보기와 함께 매끄럽게 다듬고 다시 전달할 수 있는 독립형 에디터입니다.",
+      "copy_text": "npx draftmux@latest",
+      "url": "https://draftmux.raine.dev"
+    },
+    "lunch_talk": {
+      "quote": "아니 앤스로픽은 연말 성수기에 대형 고객사 계정을 그냥 날려버리더라고요? 멀티 LLM 폴백은 이제 선택이 아니라 생존 필수 조건입니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261202-b1",
+      "tag": "인프라 논쟁",
+      "title": "클라우드 벤더 리스크와 단일 LLM 의존의 위험성",
+      "context": "고객 지원 봇을 운영하던 개발사가 모델 증류 의심으로 사전 경고나 소명 기회 없이 계정이 차단되면서, LLM 서비스 업체의 불투명한 정책 집행과 벤더 락인 문제가 뜨거운 감자로 떠올랐습니다.",
+      "pro_side": "핵심 인프라를 독점한 플랫폼 입장에서 무단 증류와 지식 탈취를 막으려면 강력하고 즉각적인 계정 차단 조치가 불가피하다는 의견입니다.",
+      "con_side": "사전 소명 절차나 명확한 기준 없이 연말 성수기에 갑자기 서비스를 끊어버리는 것은 상용 파트너로서 신뢰를 완전히 저버리는 처사라는 비판입니다.",
+      "comment_count": 316,
+      "source": "Hacker News",
+      "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year"
+    }
+  ]
+}

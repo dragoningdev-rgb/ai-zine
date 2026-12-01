@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-02",
   "items": [
+    {
+      "id": "20261202-p1",
+      "date": "2026-12-02",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "draftmux: 코딩 에이전트 텍스트 폴리싱 GUI",
+      "description": "Claude Code나 피(pi) 같은 코딩 에이전트가 작성한 PR 설명, 이슈, 슬랙 업데이트 등의 초안을 터미널 창을 벗어나 라이브 미리보기와 함께 매끄럽게 다듬고 다시 전달할 수 있는 독립형 에디터입니다.",
+      "copy_text": "npx draftmux@latest",
+      "office_line": null,
+      "url": "https://draftmux.raine.dev"
+    },
+    {
+      "id": "20261202-t1",
+      "date": "2026-12-02",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "프롬프트 캐시 (Prompt Cache)",
+      "description": "자주 쓰는 사전 페이지를 책상 위에 펼쳐두고 매번 새로 찾지 않고 바로 읽어와 시간과 비용을 아끼는 임시 기억 장치입니다.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 에이전트 빌드할 때 캐시 TTL 고려 안 하면 유휴 시간 API 비용으로 예산 다 녹습니다.",
+      "url": null
+    },
     {
       "id": "20261201-p1",
       "date": "2026-12-01",
