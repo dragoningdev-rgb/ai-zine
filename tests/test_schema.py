@@ -420,3 +420,38 @@ def test_append_daily_study_article_skips_duplicate_and_protects_on_failure(
     monkeypatch.setattr(bd, "generate_study_article", lambda topic, date_str: None)
     assert bd.append_daily_study_article("2026-12-01", data_dir=tmp_path) is None
     assert (tmp_path / "study.json").read_text(encoding="utf-8") == before
+
+
+def test_mindset_json_schema_and_seed_quality() -> None:
+    """Verify web/data/mindset.json schema integrity and 7+ seed cards."""
+    from pipeline.schema import MindsetArchive
+
+    mindset_path = DATA_DIR / "mindset.json"
+    assert mindset_path.exists(), "web/data/mindset.json is missing"
+
+    archive = MindsetArchive.model_validate(json.loads(mindset_path.read_text(encoding="utf-8")))
+    assert len(archive.items) >= 7
+    assert len({it.id for it in archive.items}) == len(archive.items)
+    for card in archive.items:
+        assert len(card.tiki_taka.witty_replies) == 2
+
+
+def test_append_daily_mindset_card_skips_duplicate_and_protects_on_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify duplicate date is skipped and failed LLM generation never damages existing mindset.json."""
+    import shutil
+
+    import pipeline.build_data as bd
+
+    shutil.copy(DATA_DIR / "mindset.json", tmp_path / "mindset.json")
+    before = (tmp_path / "mindset.json").read_text(encoding="utf-8")
+
+    # 1) 이미 존재하는 날짜(2026-12-01)는 중복 생성 스킵
+    assert bd.append_daily_mindset_card("2026-12-01", data_dir=tmp_path) is None
+    assert (tmp_path / "mindset.json").read_text(encoding="utf-8") == before
+
+    # 2) 새 날짜에서 LLM 생성이 실패(None)해도 기존 mindset.json은 그대로 보존
+    monkeypatch.setattr(bd, "generate_mindset_card", lambda date_str, existing_situations=None: None)
+    assert bd.append_daily_mindset_card("2026-12-02", data_dir=tmp_path) is None
+    assert (tmp_path / "mindset.json").read_text(encoding="utf-8") == before

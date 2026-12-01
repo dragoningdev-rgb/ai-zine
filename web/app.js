@@ -20,7 +20,22 @@
     READ_CARDS: "ai_zine_read_cards_v1",
     COMPLETED_DATES: "ai_zine_completed_dates_v1",
     STUDY_STATE: "ai_zine_study_state_v1",
+    MINDSET_STATE: "ai_zine_mindset_state_v1",
   };
+
+  // 데일리 마인드셋 기본 문구 (개인 맞춤 수정은 전적으로 브라우저 localStorage에만 저장)
+  const DEFAULT_MINDSET_RULES = [
+    "사전 공유 필수: 사소한 물건·일정도 결정 전 5초 먼저 물어보기",
+    "침묵·방치 금지: 상대가 다운됐을 때 입 다물지 말고 3초 안에 먼저 말 걸기",
+    "동반 침울 금지: 목소리 반 톤 밝게 유지하고, 막히면 A/B 선택지로 챙기기",
+    "매일의 노력: 당장 티가 안 나도 오늘의 3분 연습 타이머 무조건 켜기",
+  ];
+
+  const DEFAULT_ROUTINE_LABELS = [
+    "매일 3분 집중 연습",
+    "사소한 결정 먼저 공유하고 물어보기",
+    "먼저 밝게 다정한 한 마디 건네기",
+  ];
 
   // 한 번 불러온 날짜별 에디션을 메모리에 저장해 과월호 전환 속도를 높입니다.
   const editionCache = new Map();
@@ -44,11 +59,27 @@
     studyCurrentId: null,
     studyListOpen: false,
     studyState: loadJSON(STORAGE_KEYS.STUDY_STATE, { readIds: [], quizAnswers: {} }),
+    mindsetCards: [],
+    mindsetCardIndex: 0,
+    mindsetSosTab: "replay",
+    mindsetEditingRules: false,
+    mindsetEditingRoutines: false,
+    mindsetTimerSec: 180,
+    mindsetTimerRunning: false,
+    mindsetState: loadJSON(STORAGE_KEYS.MINDSET_STATE, {
+      rules: DEFAULT_MINDSET_RULES,
+      routineLabels: DEFAULT_ROUTINE_LABELS,
+      checkedByDate: {},
+      completedDates: [],
+      customMemo: "",
+    }),
     scraps: loadJSON(STORAGE_KEYS.SCRAPS, []),
     readCardsByDate: loadJSON(STORAGE_KEYS.READ_CARDS, {}),
     completedDates: loadJSON(STORAGE_KEYS.COMPLETED_DATES, []),
     termFlipped: false,
   };
+
+  let mindsetTimerInterval = null;
 
   let toastTimer = null;
 
@@ -434,6 +465,8 @@
     const pickBrief = formatBriefingText(pick.title, [pick.description], pick.url);
 
     container.innerHTML = `
+      ${renderRoutineSlimBar()}
+
       <!-- 1번 카드: 히어로 빅뉴스 -->
       <article class="card card-hero ${readSet.has("c1") ? "is-read" : ""}" data-card-key="c1">
         <div class="card-kicker-row">
@@ -1131,6 +1164,375 @@
     container.innerHTML = `${toolbarHTML}${cardHTML}${listHTML}`;
   }
 
+  /* ---------------- 데일리 마인드셋 & 루틴 오버레이 ---------------- */
+
+  function getTodayLocalISO() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function getYesterdayLocalISO() {
+    const dt = new Date();
+    dt.setDate(dt.getDate() - 1);
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, "0");
+    const d = String(dt.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function saveMindsetState() {
+    saveJSON(STORAGE_KEYS.MINDSET_STATE, state.mindsetState);
+  }
+
+  function getTodayRoutineChecked() {
+    const today = getTodayLocalISO();
+    const arr = state.mindsetState?.checkedByDate?.[today];
+    return new Set(Array.isArray(arr) ? arr : []);
+  }
+
+  function isYesterdayRoutineMissed() {
+    const yest = getYesterdayLocalISO();
+    const completed = new Set(state.mindsetState?.completedDates || []);
+    return !completed.has(yest);
+  }
+
+  function computeMindsetStreak() {
+    const dates = Array.from(new Set(state.mindsetState?.completedDates || [])).sort().reverse();
+    if (dates.length === 0) return 0;
+    let streak = 1;
+    for (let i = 1; i < dates.length; i++) {
+      const prev = new Date(dates[i - 1] + "T00:00:00");
+      const curr = new Date(dates[i] + "T00:00:00");
+      if (Math.round((prev - curr) / 86400000) === 1) streak += 1;
+      else break;
+    }
+    return streak;
+  }
+
+  function setRoutineItemChecked(idx, checked) {
+    const today = getTodayLocalISO();
+    const set = getTodayRoutineChecked();
+    if (checked) set.add(idx);
+    else set.delete(idx);
+
+    state.mindsetState.checkedByDate = state.mindsetState.checkedByDate || {};
+    state.mindsetState.checkedByDate[today] = Array.from(set).sort();
+
+    const completedSet = new Set(state.mindsetState.completedDates || []);
+    if (set.size >= 3) completedSet.add(today);
+    else completedSet.delete(today);
+    state.mindsetState.completedDates = Array.from(completedSet).sort().reverse();
+
+    saveMindsetState();
+  }
+
+  function formatTimerMMSS(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function startMindsetTimer() {
+    if (state.mindsetTimerRunning) return;
+    if (state.mindsetTimerSec <= 0) state.mindsetTimerSec = 180;
+    state.mindsetTimerRunning = true;
+    clearInterval(mindsetTimerInterval);
+    mindsetTimerInterval = setInterval(() => {
+      state.mindsetTimerSec -= 1;
+      if (state.mindsetTimerSec <= 0) {
+        state.mindsetTimerSec = 0;
+        state.mindsetTimerRunning = false;
+        clearInterval(mindsetTimerInterval);
+        setRoutineItemChecked(0, true);
+        showToast("3분 집중 연습 완료! 오늘 루틴 1단계 달성 🎉");
+        renderMindsetOverlay();
+        if (state.activeTab === "today") renderToday();
+        return;
+      }
+      const disp = document.getElementById("mindset-timer-display");
+      if (disp) disp.textContent = formatTimerMMSS(state.mindsetTimerSec);
+    }, 1000);
+    renderMindsetOverlay();
+  }
+
+  function pauseMindsetTimer() {
+    state.mindsetTimerRunning = false;
+    clearInterval(mindsetTimerInterval);
+    renderMindsetOverlay();
+  }
+
+  function resetMindsetTimer() {
+    state.mindsetTimerRunning = false;
+    clearInterval(mindsetTimerInterval);
+    state.mindsetTimerSec = 180;
+    renderMindsetOverlay();
+  }
+
+  // 오늘 탭 최상단 슬림 리마인더 바 (평범한 투두 리마인더 톤)
+  function renderRoutineSlimBar() {
+    const doneCount = getTodayRoutineChecked().size;
+    const allDone = doneCount >= 3;
+    const missedYest = !allDone && isYesterdayRoutineMissed();
+    return `
+      <button type="button" class="routine-slim-bar ${allDone ? "done" : ""}" data-open-mindset="1">
+        <span class="routine-slim-left">
+          ${missedYest ? `<span class="routine-missed-dot" aria-label="어제 루틴 미완료"></span>` : ""}
+          <span>${allDone ? "✦ 오늘의 루틴 완료 ✓" : `✦ 오늘의 루틴 · ${doneCount}/3 완료`}</span>
+        </span>
+        <span>${allDone ? "보기 →" : "→"}</span>
+      </button>`;
+  }
+
+  function openMindsetOverlay() {
+    const overlay = document.getElementById("mindset-overlay");
+    if (!overlay) return;
+    renderMindsetOverlay();
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeMindsetOverlay() {
+    const overlay = document.getElementById("mindset-overlay");
+    if (!overlay) return;
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+    if (state.activeTab === "today") renderToday();
+  }
+
+  function renderMindsetOverlay() {
+    const body = document.getElementById("mindset-body");
+    if (!body) return;
+
+    const rules = Array.isArray(state.mindsetState.rules) && state.mindsetState.rules.length === 4
+      ? state.mindsetState.rules
+      : DEFAULT_MINDSET_RULES;
+    const routineLabels =
+      Array.isArray(state.mindsetState.routineLabels) && state.mindsetState.routineLabels.length === 3
+        ? state.mindsetState.routineLabels
+        : DEFAULT_ROUTINE_LABELS;
+
+    const checkedSet = getTodayRoutineChecked();
+    const streak = computeMindsetStreak();
+    const missedYest = isYesterdayRoutineMissed();
+
+    // 블록 1: 나의 절대 금지선
+    const block1HTML = `
+      <section class="card mindset-rules-card">
+        <div class="mindset-block-head">
+          <h3 class="mindset-block-title">🚧 나의 절대 금지선</h3>
+          <button type="button" class="pill-btn" data-mindset-edit-rules="1">
+            ${state.mindsetEditingRules ? "취소" : "편집"}
+          </button>
+        </div>
+        ${
+          state.mindsetEditingRules
+            ? `<div class="inline-edit-stack">
+                ${rules
+                  .map(
+                    (r, i) =>
+                      `<input type="text" class="inline-edit-input" data-rule-input="${i}" value="${escapeHTML(r)}" />`
+                  )
+                  .join("")}
+                <div class="inline-edit-actions">
+                  <button type="button" class="pill-btn" data-mindset-reset-rules="1">기본값</button>
+                  <button type="button" class="pill-btn saved" data-mindset-save-rules="1">저장</button>
+                </div>
+              </div>`
+            : `<ul class="mindset-rules-list">
+                ${rules
+                  .map((r, i) => `<li><span class="rule-num">${i + 1}</span><span>${escapeHTML(r)}</span></li>`)
+                  .join("")}
+              </ul>`
+        }
+      </section>`;
+
+    // 블록 2: 3분 신뢰 루틴 & 원터치 타이머
+    const block2HTML = `
+      <section class="card">
+        <div class="mindset-block-head">
+          <h3 class="mindset-block-title">⏱️ 3분 신뢰 루틴 (${checkedSet.size}/3)</h3>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="kicker-pill">🔥 연속 ${streak}일</span>
+            <button type="button" class="pill-btn" data-mindset-edit-routines="1">
+              ${state.mindsetEditingRoutines ? "취소" : "편집"}
+            </button>
+          </div>
+        </div>
+        ${
+          missedYest && checkedSet.size < 3
+            ? `<p class="routine-missed-banner">어제 루틴을 건너뛰었어요. 오늘 딱 3분만 다시 이어가요.</p>`
+            : ""
+        }
+        ${
+          state.mindsetEditingRoutines
+            ? `<div class="inline-edit-stack">
+                ${routineLabels
+                  .map(
+                    (lbl, i) =>
+                      `<input type="text" class="inline-edit-input" data-routine-input="${i}" value="${escapeHTML(lbl)}" />`
+                  )
+                  .join("")}
+                <div class="inline-edit-actions">
+                  <button type="button" class="pill-btn saved" data-mindset-save-routines="1">저장</button>
+                </div>
+              </div>`
+            : `<div class="routine-list">
+                ${routineLabels
+                  .map((lbl, idx) => {
+                    const isChecked = checkedSet.has(idx);
+                    const timerHTML =
+                      idx === 0
+                        ? `<div class="timer-bar">
+                            <span class="timer-display" id="mindset-timer-display">${formatTimerMMSS(state.mindsetTimerSec)}</span>
+                            <div class="timer-controls">
+                              ${
+                                state.mindsetTimerRunning
+                                  ? `<button type="button" class="pill-btn" data-timer-action="pause">일시정지</button>`
+                                  : `<button type="button" class="pill-btn saved" data-timer-action="start">${
+                                      state.mindsetTimerSec < 180 && state.mindsetTimerSec > 0 ? "▶ 재개" : "▶ 3분 타이머"
+                                    }</button>`
+                              }
+                              <button type="button" class="pill-btn" data-timer-action="reset">초기화</button>
+                            </div>
+                          </div>`
+                        : "";
+                    return `
+                      <div class="routine-row ${isChecked ? "checked" : ""}">
+                        <div class="routine-row-main" data-toggle-routine="${idx}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
+                          <span class="routine-check">${isChecked ? "✓" : ""}</span>
+                          <span class="routine-label">${escapeHTML(lbl)}</span>
+                        </div>
+                        ${timerHTML}
+                      </div>`;
+                  })
+                  .join("")}
+              </div>`
+        }
+      </section>`;
+
+    // 블록 3: 오늘의 매일 배달 카드 (mindset.json 연동)
+    const card = state.mindsetCards[state.mindsetCardIndex] || null;
+    const block3HTML = card
+      ? `
+      <section class="card">
+        <div class="mindset-block-head">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="kicker-pill">${escapeHTML(card.theme)}</span>
+            <span class="card-num">${escapeHTML(card.date)}</span>
+          </div>
+          ${
+            state.mindsetCards.length > 1
+              ? `<button type="button" class="pill-btn" data-mindset-next-card="1">🎲 다른 카드 보기</button>`
+              : ""
+          }
+        </div>
+        <h3 class="mindset-block-title" style="margin-bottom:8px;">💬 오늘의 진지충 탈출</h3>
+        <p class="tiki-situation">${escapeHTML(card.tiki_taka.situation)}</p>
+        <div class="tiki-box serious">
+          <span class="tiki-box-label">❌ 진지충 답변</span>
+          <p class="tiki-box-text">${escapeHTML(card.tiki_taka.serious_reply)}</p>
+        </div>
+        ${(card.tiki_taka.witty_replies || [])
+          .map(
+            (rep, i) => `
+          <div class="tiki-box witty" data-copy-raw="${escapeHTML(rep)}">
+            <span class="tiki-box-label">✅ 센스 받아치기 ${i + 1} (탭해서 복사)</span>
+            <p class="tiki-box-text">${escapeHTML(rep)}</p>
+          </div>`
+          )
+          .join("")}
+        <p class="tiki-principle">💡 ${escapeHTML(card.tiki_taka.principle)}</p>
+        <div class="warm-mission-box">
+          <span class="takeaway-label">🌿 오늘의 다정 한 스푼</span>
+          <p class="takeaway-text">${escapeHTML(card.warm_mission)}</p>
+        </div>
+        <p class="mindset-quote-line">✦ ${escapeHTML(card.mindset_quote)}</p>
+      </section>`
+      : `<section class="card"><div class="empty-state">오늘의 마인드셋 카드를 불러오는 중이에요.</div></section>`;
+
+    // 블록 4: 비상 대처 치트키 (오프라인 즉시 열람 3탭 + 나만의 추가 메모)
+    const sosReplayHTML = `
+      <div class="sos-card-list">
+        ${[
+          "어 잠깐, 방금 엄청 재밌는 거였지? 내 귀가 놓쳤다, 한 번만 리플레이!",
+          "표정 보니까 명대사 나온 것 같은데? 나도 웃고 싶으니까 천천히 한 번만 더 들려줘!",
+          "방금 드립이었지? 나 웃을 준비 됐어, 3초 전으로 되감기 부탁!",
+        ]
+          .map(
+            (line) =>
+              `<button type="button" class="sos-line-btn" data-copy-raw="${escapeHTML(line)}">💬 ${escapeHTML(line)}</button>`
+          )
+          .join("")}
+      </div>`;
+
+    const sosDownHTML = `
+      <div class="sos-card-list">
+        <div class="sos-step-box">
+          <span class="sos-step-title">1단계 · 침묵 0초 컷 (3초 안에 목소리 반 톤 올려 먼저 열기)</span>
+          <button type="button" class="sos-line-btn" data-copy-raw="오늘 많이 힘들었지? 나한테 다 털어놔, 내가 들을 준비 딱 돼 있어!">“오늘 많이 힘들었지? 나한테 다 털어놔, 내가 들을 준비 딱 돼 있어!”</button>
+          <button type="button" class="sos-line-btn" data-copy-raw="얼굴 보니까 오늘 배터리 완전 방전됐네. 편하게 앉아, 내가 마실 거 바로 챙겨올게.">“얼굴 보니까 오늘 배터리 완전 방전됐네. 편하게 앉아, 내가 마실 거 바로 챙겨올게.”</button>
+        </div>
+        <div class="sos-step-box">
+          <span class="sos-step-title">2단계 · 적극 내 편 리액션 (취조·한숨 금지, 에너지 올리기)</span>
+          <button type="button" class="sos-line-btn" data-copy-raw="헐, 그건 진짜 너무했다! 속상할 만하네. 내가 가서 대신 한마디 해주고 싶네 진짜.">“헐, 그건 진짜 너무했다! 속상할 만하네. 내가 가서 대신 한마디 해주고 싶네 진짜.”</button>
+          <button type="button" class="sos-line-btn" data-copy-raw="고생 진짜 많았어, 오늘 하루 버틴 것만으로도 완전 대단한 건데?">“고생 진짜 많았어, 오늘 하루 버틴 것만으로도 완전 대단한 건데?”</button>
+        </div>
+        <div class="sos-step-box">
+          <span class="sos-step-title">3단계 · 막히면 A/B 선택지 (침묵 대신 가벼운 행동 2개 제안)</span>
+          <button type="button" class="sos-line-btn" data-copy-raw="지금 기분 풀리는 거 1번 달달한 거 사 먹기, 2번 맛있는 거 시켜놓고 쉬기. 골라봐, 내가 바로 움직일게!">“지금 기분 풀리는 거 1번 달달한 거 사 먹기, 2번 맛있는 거 시켜놓고 쉬기. 골라봐, 내가 바로 움직일게!”</button>
+          <button type="button" class="sos-line-btn" data-copy-raw="잠깐 동네 한 바퀴 바람 쐬고 올까, 아니면 집에서 내가 어깨 좀 주물러줄까?">“잠깐 동네 한 바퀴 바람 쐬고 올까, 아니면 집에서 내가 어깨 좀 주물러줄까?”</button>
+        </div>
+      </div>`;
+
+    const sosBrakeHTML = `
+      <div>
+        <div class="sos-brake-quote">“지금 카톡 한 줄로 물어보면 10초 걸리는데, 안 물어보고 결정하면 며칠이 깨진다.”</div>
+        <ul class="mindset-rules-list">
+          <li><span class="rule-num">1</span><span>이걸 내가 혼자 정해도 상대가 서운하지 않을까?</span></li>
+          <li><span class="rule-num">2</span><span>10초만 먼저 물어보면 안 되는 일인가?</span></li>
+          <li><span class="rule-num">3</span><span>지금 바로 사진 찍거나 카톡 한 줄 보냈나?</span></li>
+        </ul>
+      </div>`;
+
+    const sosBody =
+      state.mindsetSosTab === "replay"
+        ? sosReplayHTML
+        : state.mindsetSosTab === "down"
+        ? sosDownHTML
+        : sosBrakeHTML;
+
+    const block4HTML = `
+      <section class="card">
+        <div class="mindset-block-head">
+          <h3 class="mindset-block-title">🚨 비상 대처 치트키</h3>
+          <span class="card-num">탭해서 바로 복사</span>
+        </div>
+        <div class="seg-tabs" role="tablist" aria-label="비상 대처 상황">
+          <button type="button" class="seg-btn ${state.mindsetSosTab === "replay" ? "active" : ""}" data-sos-tab="replay">놓쳤을 때</button>
+          <button type="button" class="seg-btn ${state.mindsetSosTab === "down" ? "active" : ""}" data-sos-tab="down">다운됐을 때</button>
+          <button type="button" class="seg-btn ${state.mindsetSosTab === "brake" ? "active" : ""}" data-sos-tab="brake">결정 전</button>
+        </div>
+        ${sosBody}
+        <div class="mindset-memo-wrap">
+          <label for="mindset-custom-memo" class="takeaway-label" style="margin:0;">🔒 나만의 추가 메모 (이 기기 브라우저에만 저장)</label>
+          <textarea
+            id="mindset-custom-memo"
+            class="mindset-memo-input"
+            rows="3"
+            placeholder="내 폰에서만 보고 싶은 개인 약속이나 나만의 멘트를 자유롭게 적어두세요."
+          >${escapeHTML(state.mindsetState.customMemo || "")}</textarea>
+          <div class="inline-edit-actions">
+            <button type="button" class="pill-btn saved" data-mindset-save-memo="1">메모 저장</button>
+          </div>
+        </div>
+      </section>`;
+
+    body.innerHTML = `${block1HTML}${block2HTML}${block3HTML}${block4HTML}`;
+  }
+
   /* ---------------- 탭 전환 & 이벤트 연결 ---------------- */
 
   // 하단 4개 탭 중 선택한 탭만 화면에 표시하고 스크롤을 맨 위로 올립니다.
@@ -1227,12 +1629,19 @@
       applyTheme(current === "dark" ? "light" : "dark");
     });
 
+    // 마인드셋 & 루틴 오버레이 열기/닫기
+    document.getElementById("btn-mindset-open").addEventListener("click", openMindsetOverlay);
+    document.getElementById("btn-close-mindset").addEventListener("click", closeMindsetOverlay);
+
     // 스크랩 서랍 열기 및 닫기 (버튼·배경·ESC 키)
     document.getElementById("btn-scrap-drawer").addEventListener("click", openScrapDrawer);
     document.getElementById("btn-close-drawer").addEventListener("click", closeScrapDrawer);
     document.getElementById("scrap-backdrop").addEventListener("click", closeScrapDrawer);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeScrapDrawer();
+      if (e.key === "Escape") {
+        closeScrapDrawer();
+        closeMindsetOverlay();
+      }
     });
 
     // 줍줍 검색 입력은 120ms 디바운스를 적용해 불필요한 반복 렌더링을 방지합니다.
@@ -1468,6 +1877,96 @@
         return;
       }
 
+      // 오늘 탭 슬림 바에서 마인드셋 오버레이 열기
+      if (e.target.closest("[data-open-mindset]")) {
+        openMindsetOverlay();
+        return;
+      }
+
+      // 마인드셋 블록 1: 절대 금지선 인라인 편집/저장/기본값
+      if (e.target.closest("[data-mindset-edit-rules]")) {
+        state.mindsetEditingRules = !state.mindsetEditingRules;
+        renderMindsetOverlay();
+        return;
+      }
+      if (e.target.closest("[data-mindset-reset-rules]")) {
+        state.mindsetState.rules = [...DEFAULT_MINDSET_RULES];
+        state.mindsetEditingRules = false;
+        saveMindsetState();
+        renderMindsetOverlay();
+        showToast("기본 문구로 복원했어요");
+        return;
+      }
+      if (e.target.closest("[data-mindset-save-rules]")) {
+        const inputs = Array.from(document.querySelectorAll("[data-rule-input]"));
+        const next = inputs.map((el, i) => el.value.trim() || DEFAULT_MINDSET_RULES[i]);
+        state.mindsetState.rules = next;
+        state.mindsetEditingRules = false;
+        saveMindsetState();
+        renderMindsetOverlay();
+        showToast("나의 금지선을 저장했어요");
+        return;
+      }
+
+      // 마인드셋 블록 2: 루틴 항목 편집/저장, 체크 토글, 3분 타이머
+      if (e.target.closest("[data-mindset-edit-routines]")) {
+        state.mindsetEditingRoutines = !state.mindsetEditingRoutines;
+        renderMindsetOverlay();
+        return;
+      }
+      if (e.target.closest("[data-mindset-save-routines]")) {
+        const inputs = Array.from(document.querySelectorAll("[data-routine-input]"));
+        state.mindsetState.routineLabels = inputs.map((el, i) => el.value.trim() || DEFAULT_ROUTINE_LABELS[i]);
+        state.mindsetEditingRoutines = false;
+        saveMindsetState();
+        renderMindsetOverlay();
+        showToast("루틴 항목을 저장했어요");
+        return;
+      }
+      const routineToggle = e.target.closest("[data-toggle-routine]");
+      if (routineToggle) {
+        const idx = Number(routineToggle.getAttribute("data-toggle-routine"));
+        const checked = getTodayRoutineChecked().has(idx);
+        setRoutineItemChecked(idx, !checked);
+        renderMindsetOverlay();
+        if (state.activeTab === "today") renderToday();
+        return;
+      }
+      const timerAction = e.target.closest("[data-timer-action]");
+      if (timerAction) {
+        const act = timerAction.getAttribute("data-timer-action");
+        if (act === "start") startMindsetTimer();
+        else if (act === "pause") pauseMindsetTimer();
+        else if (act === "reset") resetMindsetTimer();
+        return;
+      }
+
+      // 마인드셋 블록 3: 다른 배달 카드 순환
+      if (e.target.closest("[data-mindset-next-card]")) {
+        if (state.mindsetCards.length > 1) {
+          state.mindsetCardIndex = (state.mindsetCardIndex + 1) % state.mindsetCards.length;
+          renderMindsetOverlay();
+        }
+        return;
+      }
+
+      // 마인드셋 블록 4: 비상 치트키 3탭 전환 및 개인 메모 저장
+      const sosTabBtn = e.target.closest("[data-sos-tab]");
+      if (sosTabBtn) {
+        state.mindsetSosTab = sosTabBtn.getAttribute("data-sos-tab");
+        renderMindsetOverlay();
+        return;
+      }
+      if (e.target.closest("[data-mindset-save-memo]")) {
+        const ta = document.getElementById("mindset-custom-memo");
+        if (ta) {
+          state.mindsetState.customMemo = ta.value;
+          saveMindsetState();
+          showToast("나만의 메모를 이 기기에 저장했어요");
+        }
+        return;
+      }
+
       // 5번 탭(독학): 전체 목록에서 특정 에피소드 선택
       const studySelectBtn = e.target.closest("[data-study-select]");
       if (studySelectBtn) {
@@ -1491,12 +1990,20 @@
     const feed = document.getElementById("today-feed");
     if (feed) feed.innerHTML = renderSkeleton(3);
 
-    const [datesRes, picksRes, radarRes, studyRes] = await Promise.allSettled([
+    const [datesRes, picksRes, radarRes, studyRes, mindsetRes] = await Promise.allSettled([
       fetchJSON("./data/index.json"),
       fetchJSON("./data/picks.json"),
       fetchJSON("./data/radar.json"),
       fetchJSON("./data/study.json"),
+      fetchJSON("./data/mindset.json"),
     ]);
+
+    if (mindsetRes.status === "fulfilled") {
+      const mData = mindsetRes.value;
+      state.mindsetCards = Array.isArray(mData) ? mData : mData.items || [];
+    } else {
+      state.mindsetCards = [];
+    }
 
     if (picksRes.status === "fulfilled") {
       const picksData = picksRes.value;

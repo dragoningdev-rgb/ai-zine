@@ -28,6 +28,7 @@ from pipeline.schema import (
     HeroNews,
     HotIssue,
     LunchTalk,
+    MindsetCard,
     StudyArticle,
     TermOfDay,
 )
@@ -741,4 +742,76 @@ def generate_study_article(
         return StudyArticle.model_validate(parsed)
     except Exception as exc:
         logger.warning("Study article generation failed for %s (keeping existing study.json intact): %s", topic_id, exc)
+        return None
+
+
+MINDSET_THEMES = ("진지충탈출", "다정대화", "분위기전환", "신뢰습관")
+
+
+def generate_mindset_card(
+    date_str: str,
+    existing_situations: Optional[List[str]] = None,
+    gemini_api_key: Optional[str] = None,
+    openai_api_key: Optional[str] = None,
+) -> Optional[MindsetCard]:
+    """기존 Gemini Failover 헬퍼를 재사용해 매일 새로운 데일리 마인드셋·대화법 카드 1편을 생성합니다(실패 시 None)."""
+    g_key = GEMINI_API_KEY if gemini_api_key is None else gemini_api_key
+    o_key = OPENAI_API_KEY if openai_api_key is None else openai_api_key
+
+    if not g_key and not o_key:
+        logger.warning("Mindset generation skipped: no LLM API key configured.")
+        return None
+
+    compact = date_str.replace("-", "")
+    card_id = f"{compact}-m1"
+    day_seed = sum(ord(ch) for ch in compact)
+    theme = MINDSET_THEMES[day_seed % len(MINDSET_THEMES)]
+    recent_list = (existing_situations or [])[:20]
+
+    prompt = f"""당신은 품격 있고 따뜻한 일상 대화법·관계 소통 코치입니다.
+아래 조건을 100% 준수해 오늘의 '데일리 마인드셋 & 대화법' 카드 1편을 자연스러운 한국어 JSON 객체로만 출력하세요(설명·마크다운 금지).
+
+[절대 제약 조건]
+1. 억지 아재개그나 오글거리는 유행어 금지. 일상 대화에서 진지한 팩트 폭격 대신 따뜻하고 재치 있게 분위기를 풀어주는 자연스러운 한국어 티키타카로 작성하세요.
+2. "침묵을 지켜라", "말없이 기다려라", "거리를 두고 지켜봐라", "담담하게 옆에만 있어라" 같은 수동적·침묵형 조언은 절대 금지합니다. 항상 따뜻하고 능동적으로 먼저 말을 걸고, 편들어주고, 가벼운 A/B 선택지를 제안하는 적극적 소통 방향으로 작성하세요.
+3. 특정 실명이나 개인사를 넣지 말고, 누구나 공감할 수 있는 보편적인 일상 연인/파트너 대화 상황으로 작성하세요.
+4. 아래 최근 기존 상황들과 겹치지 않는 완전히 새로운 일상 상황을 만드세요.
+
+[최근 기존 상황 (중복 금지)]
+{json.dumps(recent_list, ensure_ascii=False)}
+
+[출력 JSON 스키마]
+{{
+  "id": "{card_id}",
+  "date": "{date_str}",
+  "theme": "{theme}",
+  "tiki_taka": {{
+    "situation": "일상 연인 대화 상황 1문장",
+    "serious_reply": "흔한 진지충/딱딱한 답변 1문장",
+    "witty_replies": [
+      "센스 있고 다정하게 받아치는 실전 멘트 1",
+      "센스 있고 다정하게 받아치는 실전 멘트 2"
+    ],
+    "principle": "핵심 대화 원리 1줄"
+  }},
+  "warm_mission": "오늘 하루 바로 실행할 초간단 다정 행동 미션 1문장",
+  "mindset_quote": "능동적 소통·사전 공유·흔들리지 않는 다정함에 관한 담백한 한 줄 리마인더"
+}}
+"""
+
+    try:
+        if g_key:
+            raw, used_model = _call_gemini_with_rotation(prompt, g_key, GEMINI_MODEL)
+            logger.info("Mindset card generated via %s for date=%s (theme=%s)", used_model, date_str, theme)
+        else:
+            raw = _call_openai_compat(prompt, o_key, OPENAI_BASE_URL, OPENAI_MODEL)
+
+        parsed = _extract_json_payload(raw)
+        parsed["id"] = card_id
+        parsed["date"] = date_str
+        if parsed.get("theme") not in MINDSET_THEMES:
+            parsed["theme"] = theme
+        return MindsetCard.model_validate(parsed)
+    except Exception as exc:
+        logger.warning("Mindset card generation failed for %s (keeping existing mindset.json intact): %s", date_str, exc)
         return None

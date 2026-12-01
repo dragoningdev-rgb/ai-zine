@@ -15,6 +15,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from pipeline.build_data import (
+    append_daily_mindset_card,
     append_daily_study_article,
     compute_next_issue_no,
     publish_edition,
@@ -69,6 +70,11 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         help="매일 1편 자동 누적되는 독학(Study) 에피소드 생성을 건너뜁니다.",
     )
     parser.add_argument(
+        "--skip-mindset",
+        action="store_true",
+        help="매일 1편 자동 누적되는 데일리 마인드셋 카드 생성을 건너뜁니다.",
+    )
+    parser.add_argument(
         "--output-dir",
         type=Path,
         default=ROOT_DIR / "pipeline" / ".dry_run",
@@ -104,6 +110,11 @@ def main(argv: Optional[list[str]] = None) -> int:
                 append_daily_study_article(date_str, data_dir=DATA_DIR, dry_run=True, output_dir=args.output_dir)
             except Exception as exc:
                 logger.warning("[DRY-RUN] Study generation error ignored: %s", exc)
+        if not args.skip_mindset and not args.offline:
+            try:
+                append_daily_mindset_card(date_str, data_dir=DATA_DIR, dry_run=True, output_dir=args.output_dir)
+            except Exception as exc:
+                logger.warning("[DRY-RUN] Mindset generation error ignored: %s", exc)
         return 0
 
     # 4단계: web/data/에 당일 에디션, 과월호 목록, 줍줍 아카이브를 발행합니다(폴백 시 기존 정상 한글본 보호).
@@ -115,6 +126,13 @@ def main(argv: Optional[list[str]] = None) -> int:
             append_daily_study_article(date_str, data_dir=DATA_DIR, dry_run=False)
         except Exception as exc:
             logger.warning("Daily study generation failed safely (main pipeline unaffected): %s", exc)
+
+    # 6단계: 오늘의 데일리 마인드셋 카드 1편 자동 누적 (실패해도 메인 파이프라인 중단 금지, 기존 mindset.json 보호)
+    if not args.skip_mindset and not args.offline:
+        try:
+            append_daily_mindset_card(date_str, data_dir=DATA_DIR, dry_run=False)
+        except Exception as exc:
+            logger.warning("Daily mindset generation failed safely (main pipeline unaffected): %s", exc)
 
     if args.update_radar and not args.offline:
         gh_items = fetch_github_trending_ai()

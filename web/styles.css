@@ -203,15 +203,15 @@ a {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
 .icon-btn {
   position: relative;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
   display: inline-flex;
@@ -219,6 +219,12 @@ a {
   justify-content: center;
   cursor: pointer;
   transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.mindset-trigger-btn {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent);
 }
 
 .icon-btn:active {
@@ -1733,6 +1739,410 @@ a {
   font-size: 12px;
   font-weight: 800;
   color: var(--pro-ink);
+}
+
+/* ---------------- Daily Mindset & Routine Overlay ---------------- */
+.routine-slim-bar {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.routine-slim-bar:active {
+  transform: scale(0.99);
+}
+
+.routine-slim-bar.done {
+  background: var(--pro-bg);
+  border-color: var(--pro-border);
+  color: var(--pro-ink);
+}
+
+.routine-slim-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.routine-missed-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--con-ink);
+  flex-shrink: 0;
+}
+
+.mindset-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mindset-overlay-inner {
+  width: 100%;
+  max-width: 560px;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.mindset-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.mindset-header-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mindset-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mindset-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mindset-block-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.mindset-rules-card {
+  border-color: var(--con-border);
+  background: linear-gradient(180deg, var(--con-bg) 0%, var(--surface) 48%);
+}
+
+.mindset-rules-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mindset-rules-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: calc(13.5px * var(--font-scale));
+  line-height: 1.52;
+  color: var(--ink);
+}
+
+.rule-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--con-ink);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.inline-edit-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inline-edit-input,
+.mindset-memo-input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.45;
+  outline: none;
+}
+
+.inline-edit-input:focus,
+.mindset-memo-input:focus {
+  border-color: var(--accent);
+}
+
+.inline-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.routine-missed-banner {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.routine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.routine-row {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.routine-row.checked {
+  border-color: var(--pro-border);
+  background: var(--pro-bg);
+}
+
+.routine-row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.routine-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.routine-row.checked .routine-check {
+  background: var(--pro-ink);
+  border-color: var(--pro-ink);
+}
+
+.routine-label {
+  flex: 1;
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.routine-row.checked .routine-label {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+.timer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.timer-display {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.timer-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tiki-situation {
+  margin: 0 0 10px;
+  font-size: calc(14.5px * var(--font-scale));
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.tiki-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+}
+
+.tiki-box.serious {
+  background: var(--con-bg);
+  border-color: var(--con-border);
+}
+
+.tiki-box.witty {
+  background: var(--pro-bg);
+  border-color: var(--pro-border);
+  cursor: pointer;
+}
+
+.tiki-box-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.tiki-box.serious .tiki-box-label {
+  color: var(--con-ink);
+}
+
+.tiki-box.witty .tiki-box-label {
+  color: var(--pro-ink);
+}
+
+.tiki-box-text {
+  margin: 0;
+  font-size: calc(13.5px * var(--font-scale));
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.tiki-principle {
+  margin: 8px 0 12px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--surface-alt);
+  font-size: calc(13px * var(--font-scale));
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.warm-mission-box {
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  margin-bottom: 10px;
+}
+
+.mindset-quote-line {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: calc(13.5px * var(--font-scale));
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.sos-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sos-line-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 700;
+  line-height: 1.52;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sos-step-box {
+  padding: 12px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sos-step-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.sos-brake-quote {
+  padding: 13px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--con-bg);
+  border: 1px solid var(--con-border);
+  color: var(--ink);
+  font-size: calc(14.5px * var(--font-scale));
+  font-weight: 800;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+.mindset-memo-wrap {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 /* ---------------- Toast ---------------- */

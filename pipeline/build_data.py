@@ -10,11 +10,13 @@ from typing import Any, Dict, List, Optional, Union
 
 from pipeline.collect import RawItem
 from pipeline.config import DATA_DIR
-from pipeline.curate import generate_study_article, summarize_github_repos
+from pipeline.curate import generate_mindset_card, generate_study_article, summarize_github_repos
 from pipeline.schema import (
     Edition,
     GithubTrendingRepo,
     MajorModelEntry,
+    MindsetArchive,
+    MindsetCard,
     OnPremModelEntry,
     PickArchiveItem,
     PicksArchive,
@@ -338,3 +340,51 @@ def append_daily_study_article(
     write_json(study_path, updated.model_dump())
     logger.info("Appended new study article '%s' (%s) to %s", article.title, article.category, study_path)
     return article
+
+
+MINDSET_MAX_ITEMS = 60
+
+
+def load_mindset_archive(data_dir: Path = DATA_DIR) -> MindsetArchive:
+    """기존 web/data/mindset.json을 검증하며 불러옵니다(없으면 빈 아카이브 반환)."""
+    mindset_path = data_dir / "mindset.json"
+    if not mindset_path.exists():
+        return MindsetArchive(updated_at="2026-12-01", items=[])
+    return MindsetArchive.model_validate(read_json(mindset_path))
+
+
+def append_daily_mindset_card(
+    date_str: str,
+    data_dir: Path = DATA_DIR,
+    dry_run: bool = False,
+    output_dir: Optional[Path] = None,
+) -> Optional[MindsetCard]:
+    """오늘 날짜의 마인드셋 카드가 아직 없으면 1편 생성해 mindset.json 맨 앞에 누적(최대 60개)합니다."""
+    mindset_path = data_dir / "mindset.json"
+    try:
+        archive = load_mindset_archive(data_dir=data_dir)
+    except Exception as exc:
+        logger.warning("Existing mindset.json failed validation; skipping update to protect data: %s", exc)
+        return None
+
+    if any(item.date == date_str for item in archive.items):
+        logger.info("Mindset card for %s already exists; skipping generation.", date_str)
+        return None
+
+    existing_situations = [item.tiki_taka.situation for item in archive.items]
+    card = generate_mindset_card(date_str=date_str, existing_situations=existing_situations)
+    if card is None:
+        logger.warning("Mindset card generation returned None; existing mindset.json left untouched.")
+        return None
+
+    if dry_run:
+        if output_dir is not None:
+            write_json(output_dir / f"mindset-{date_str}.json", card.model_dump())
+        logger.info("[DRY-RUN] Validated mindset card preview for %s (%s)", date_str, card.theme)
+        return card
+
+    new_items = ([card] + [it for it in archive.items if it.id != card.id and it.date != card.date])[:MINDSET_MAX_ITEMS]
+    updated = MindsetArchive(updated_at=date_str, items=new_items)
+    write_json(mindset_path, updated.model_dump())
+    logger.info("Appended new mindset card '%s' (%s) to %s", card.id, card.theme, mindset_path)
+    return card

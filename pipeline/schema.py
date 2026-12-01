@@ -217,3 +217,36 @@ class StudyArticle(BaseModel):
 class StudyArchive(BaseModel):
     updated_at: str
     items: List[StudyArticle] = Field(default_factory=list)
+
+
+# ==================== 데일리 마인드셋 & 루틴 스키마 ====================
+
+MindsetTheme = Literal["진지충탈출", "다정대화", "분위기전환", "신뢰습관"]
+
+
+class MindsetTikiTaka(BaseModel):
+    situation: str = Field(..., min_length=1)
+    serious_reply: str = Field(..., min_length=1)
+    witty_replies: List[str] = Field(..., min_length=2, max_length=2)
+    principle: str = Field(..., min_length=1)
+
+
+class MindsetCard(BaseModel):
+    id: str = Field(..., min_length=1)
+    date: str
+    theme: MindsetTheme
+    tiki_taka: MindsetTikiTaka
+    warm_mission: str = Field(..., min_length=1)
+    mindset_quote: str = Field(..., min_length=1)
+
+    @field_validator("date")
+    @classmethod
+    def validate_mindset_date(cls, value: str) -> str:
+        if not is_valid_date(value):
+            raise ValueError(f"date must match YYYY-MM-DD, got: {value}")
+        return value
+
+
+class MindsetArchive(BaseModel):
+    updated_at: str
+    items: List[MindsetCard] = Field(default_factory=list)

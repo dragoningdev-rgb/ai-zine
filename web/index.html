@@ -32,6 +32,14 @@
         <div class="header-actions">
           <button
             type="button"
+            id="btn-mindset-open"
+            class="icon-btn mindset-trigger-btn"
+            aria-label="데일리 루틴 및 마인드셋 열기"
+            title="데일리 루틴 & 마인드셋"
+          >✦</button>
+
+          <button
+            type="button"
             id="btn-font-toggle"
             class="icon-btn font-toggle-btn"
             aria-label="글자 크기 전환"
@@ -216,6 +224,29 @@
     </div>
     <div class="drawer-body" id="scrap-list"></div>
   </aside>
+
+  <!-- Daily Mindset & Routine Full-Screen Overlay -->
+  <section
+    class="mindset-overlay"
+    id="mindset-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="데일리 루틴 및 마인드셋"
+    hidden
+  >
+    <div class="mindset-overlay-inner">
+      <header class="mindset-header">
+        <h2 class="mindset-header-title">✦ 데일리 루틴 &amp; 마인드셋</h2>
+        <button type="button" class="icon-btn" id="btn-close-mindset" aria-label="마인드셋 닫기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <div class="mindset-body" id="mindset-body"></div>
+    </div>
+  </section>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
