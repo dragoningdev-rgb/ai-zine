@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-03",
   "items": [
+    {
+      "id": "20261203-p1",
+      "date": "2026-12-03",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "n8n (네이티브 AI 워크플로우 자동화)",
+      "description": "시각적 노코드 빌더와 커스텀 코드를 결합하여 400개 이상의 앱과 연동하고, 복잡한 LLM 체이닝을 자체 서버에서 안전하게 구동할 수 있는 플랫폼입니다.",
+      "copy_text": "npx n8n@latest",
+      "office_line": null,
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    {
+      "id": "20261203-t1",
+      "date": "2026-12-03",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "에이전트 하네스 (Agent Harness)",
+      "description": "자율주행차가 달릴 수 있도록 도로와 신호등, 안전 펜스를 미리 설치해 주는 인프라 장치",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 모델 성능에만 의존하지 말고, 우리 팀만의 단단한 에이전트 하네스부터 구축해야 합니다.",
+      "url": null
+    },
     {
       "id": "20261202-p1",
       "date": "2026-12-02",

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-03",
+  "issue_no": 9,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261203-n1",
+      "category": "BIG NEWS",
+      "title": "우리가 공들인 AI 워크플로우, 다음 모델이 삼킨다",
+      "summary": [
+        "개발자가 공들여 구축한 에이전트 조율 기법과 프롬프트 작업 흐름이 차세대 모델 업데이트로 무용지물이 되는 현상이 확산하고 있습니다.",
+        "기존에 수십 줄의 코드로 예외 처리를 하던 복잡한 워크플로우를 최신 프론티어 모델은 단일 컨텍스트 창 내에서 기본 내장 기능으로 해결합니다.",
+        "엔지니어의 고유한 노하우가 거대 AI 기업의 모델 학습 데이터로 흡수되면서, 래퍼 제품에 이어 개발자 개인의 경쟁 우위까지 잠식당하고 있습니다."
+      ],
+      "takeaway": "내 손으로 만든 꿀팁 워크플로우는 금방 구식이 됩니다. 모델의 본질적 역량 상승에 올라타세요.",
+      "source": "Hacker News",
+      "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory"
+    },
+    "hot_issue": {
+      "id": "20261203-n2",
+      "title": "구글 딥마인드, 암 치료제 연구 가속화하는 'CellGemma' 공개",
+      "summary": [
+        "다양한 세포 환경 내에서 화학적, 유전적 입력에 따른 유전자 발현 변화를 예측하여 신약 개발을 돕는 오픈 모델 CellGemma가 공개되었습니다.",
+        "기존의 단순 평균치 기준선(mean shift baseline)을 뛰어넘는 정확도로 복잡한 생물학적 경로를 검증할 수 있어 연구 현장의 기대를 모으고 있습니다."
+      ],
+      "takeaway": "바이오 도메인에서도 프론티어 모델 기반의 가설 검증 자동화가 실무 적용 단계에 접어들었습니다.",
+      "source": "Google DeepMind",
+      "url": "https://deepmind.google/models/gemma/cellgemma"
+    },
+    "term_of_day": {
+      "id": "20261203-t1",
+      "term": "에이전트 하네스 (Agent Harness)",
+      "analogy": "자율주행차가 달릴 수 있도록 도로와 신호등, 안전 펜스를 미리 설치해 주는 인프라 장치",
+      "office_line": "회의실 멘트: 모델 성능에만 의존하지 말고, 우리 팀만의 단단한 에이전트 하네스부터 구축해야 합니다."
+    },
+    "daily_pick": {
+      "id": "20261203-p1",
+      "type": "tool",
+      "title": "n8n (네이티브 AI 워크플로우 자동화)",
+      "description": "시각적 노코드 빌더와 커스텀 코드를 결합하여 400개 이상의 앱과 연동하고, 복잡한 LLM 체이닝을 자체 서버에서 안전하게 구동할 수 있는 플랫폼입니다.",
+      "copy_text": "npx n8n@latest",
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    "lunch_talk": {
+      "quote": "우리가 밤새워 짠 프롬프트 구조와 에이전트 워크플로우는 사실상 Anthropic과 OpenAI의 다음 모델 성능을 높여주는 무급 실험 아닐까요?"
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261203-b1",
+      "tag": "논쟁",
+      "title": "게임메이커(GameMaker)의 AI 코드 제한 정책, 과연 실효성이 있을까",
+      "context": "인기 게임 엔진 게임메이커가 고도(Godot)의 철학을 이어받아 AI가 생성한 대규모 코드 제출을 제한하는 가이드라인을 도입했습니다.",
+      "pro_side": "작성한 코드의 의도를 완벽히 이해하고 책임질 수 없는 코드가 커밋되면 유지보수 지옥이 펼쳐지므로 인간의 통제가 필수적입니다.",
+      "con_side": "AI는 이미 복잡한 버그를 순식간에 찾아내고 해결해 주는데 단순 줄 수 제한 같은 규제는 시대착오적이며 생산성만 떨어뜨립니다.",
+      "comment_count": 187,
+      "source": "Hacker News",
+      "url": "https://gamemaker.io/en/blog/gamemaker-ai-contributions"
+    }
+  ]
+}
