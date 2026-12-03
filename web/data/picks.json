@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "items": [
+    {
+      "id": "20261204-p1",
+      "date": "2026-12-04",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "Firecrawl: 에이전트를 위한 웹 지식 인프라",
+      "description": "AI 에이전트가 웹상의 방대한 데이터를 실시간으로 수집하고 구조화할 수 있도록 지원하는 지식 인프라 도구입니다.",
+      "copy_text": "npx firecrawl-mcp",
+      "office_line": null,
+      "url": "https://github.com/firecrawl/firecrawl"
+    },
+    {
+      "id": "20261204-t1",
+      "date": "2026-12-04",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "에이전트 하니스 (Agent Harness)",
+      "description": "AI 에이전트가 폭주하지 않도록 단단히 채워두는 '스마트 안전벨트이자 조종석 계기판'",
+      "copy_text": null,
+      "office_line": "회의실 멘트: \"에이전트가 마음대로 시스템을 휘젓지 못하게 하니스 레이어에서 명확한 샌드박스 정책과 권한 통부터 걸어두죠.\"",
+      "url": null
+    },
     {
       "id": "20261203-p1",
       "date": "2026-12-03",

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-04",
+  "issue_no": 10,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261204-n1",
+      "category": "BIG NEWS",
+      "title": "국산 칩으로 엔비디아 압도? MiniMax-M4 오픈웨이트 MoE 공개",
+      "summary": [
+        "중국 MiniMax가 국산 칩을 전면 활용한 네이티브 멀티모달 MoE 모델 'MiniMax-M4'를 깃허브에 공개했습니다.",
+        "화웨이 950DT 칩에서 초당 100 토큰(TPS) 출력 속도로 구동되며, 엔비디아 최신 GB300 대비 3배 높은 처리량을 기록했습니다.",
+        "저비용·고효율 서빙이 가능해짐에 따라 AI 인프라 시장의 칩 다변화와 비용 절감 경쟁이 더욱 거세질 전망입니다."
+      ],
+      "takeaway": "칩 비용 부담을 획기적으로 낮추는 오픈웨이트 모델의 서빙 다변화 전략을 검토하세요.",
+      "source": "Hacker News",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+    },
+    "hot_issue": {
+      "id": "20261204-n2",
+      "title": "뇌 신호로 Qwen에 생각 전달… 인간 내면의 언어 복원 실험 성공",
+      "summary": [
+        "공개된 뇌전도 기록을 소형 어댑터를 통해 Qwen 모델에 주입해, 참가자가 머릿속으로 떠올린 문장을 복원하는 데 성공했습니다.",
+        "사고 사슬(CoT) 추론 방식을 적용했을 때 문장 의미 이해 정확도가 62%까지 향상되는 결과를 보였습니다."
+      ],
+      "takeaway": "BCI(뇌-컴퓨터 인터페이스)와 LLM의 결합이 차세대 인터페이스의 가능성을 넓히고 있습니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=38327"
+    },
+    "term_of_day": {
+      "id": "20261204-t1",
+      "term": "에이전트 하니스 (Agent Harness)",
+      "analogy": "AI 에이전트가 폭주하지 않도록 단단히 채워두는 '스마트 안전벨트이자 조종석 계기판'",
+      "office_line": "회의실 멘트: \"에이전트가 마음대로 시스템을 휘젓지 못하게 하니스 레이어에서 명확한 샌드박스 정책과 권한 통부터 걸어두죠.\""
+    },
+    "daily_pick": {
+      "id": "20261204-p1",
+      "type": "tool",
+      "title": "Firecrawl: 에이전트를 위한 웹 지식 인프라",
+      "description": "AI 에이전트가 웹상의 방대한 데이터를 실시간으로 수집하고 구조화할 수 있도록 지원하는 지식 인프라 도구입니다.",
+      "copy_text": "npx firecrawl-mcp",
+      "url": "https://github.com/firecrawl/firecrawl"
+    },
+    "lunch_talk": {
+      "quote": "오픈소스 AI 연구소들이 비밀스러운 내부 모델을 풀지 않고 버티는 시대가 저물고 있습니다. 이제는 칩 효율성 싸움이 승패를 가르는 셈이죠."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261204-b1",
+      "tag": "인사이더 논쟁",
+      "title": "앤스로픽과 OpenAI는 최고 성능의 내부 모델을 왜 공개하지 않는가?",
+      "context": "최첨단 AI 모델을 개발하는 주요 연구소들이 안전성과 상업적 우위를 이유로 최고의 내부 모델을 감추고 있다는 비판이 제기되었습니다.",
+      "pro_side": "강력한 모델의 무분별한 공개는 오용 위험과 보안 취약성을 높이므로, 시장 주도권을 쥔 기업의 통제가 어느 정도 불가피하다.",
+      "con_side": "오픈웨이트 전환과 아키텍처 투명성 확보가 곧 생태계 전체의 성장과 공정한 경쟁을 위한 필수 조건이다.",
+      "comment_count": 552,
+      "source": "Hacker News",
+      "url": "https://dwarkesh.com/p/no-internal-external-gap"
+    }
+  ]
+}
