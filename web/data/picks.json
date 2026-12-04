@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "items": [
+    {
+      "id": "20261205-p1",
+      "date": "2026-12-05",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "n8n (네이티브 AI 워크플로우 자동화)",
+      "description": "시각적 노코드 빌더와 커스텀 코드를 결합하여 400개 이상의 서비스와 연동할 수 있는 AI 워크플로우 자동화 플랫폼입니다.",
+      "copy_text": "docker run -it --rm --name n8n -p 5678:5678 n8nio/n8n",
+      "office_line": null,
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    {
+      "id": "20261205-t1",
+      "date": "2026-12-05",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "지적 부채 (Intellectual Debt)",
+      "description": "계산기를 너무 믿다가 구구단 실력이 퇴화하는 것과 같습니다.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: AI가 코드를 다 짜주니 편하긴 한데, 우리 팀의 근본적인 도메인 전문성과 설계 감각이 위축되지 않도록 코드 리뷰를 더 촘촘히 합시다.",
+      "url": null
+    },
     {
       "id": "20261204-p1",
       "date": "2026-12-04",
