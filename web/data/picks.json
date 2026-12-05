@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "items": [
+    {
+      "id": "20261206-p1",
+      "date": "2026-12-06",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "thrift-mode (Claude Code 서브에이전트 최적화)",
+      "description": "파일 찾기나 목록 세기 같은 단순 잔일을 비싼 Sonnet/Opus 대신 Haiku 모델에 자동 분배하여 토큰 사용량을 획기적으로 줄여주는 플러그인입니다.",
+      "copy_text": "git clone https://github.com/example/thrift-mode && cd thrift-mode",
+      "office_line": null,
+      "url": "https://news.hada.io/topic?id=38428"
+    },
+    {
+      "id": "20261206-t1",
+      "date": "2026-12-06",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "지적 부채 (Intellectual Debt)",
+      "description": "계산기를 너무 오래 쓴 나머지 구구단조차 잊어버려, 결국 사칙연산의 원리마저 남에게 의존하게 되는 뇌의 근손실 상태.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: \"AI가 다 짜준 코드인데, 나중에 구조 변경 필요할 때 우리 팀이 유지보수할 수 있는 전문성은 남아있나요? 지적 부채 관리합시다.\"",
+      "url": null
+    },
     {
       "id": "20261205-p1",
       "date": "2026-12-05",

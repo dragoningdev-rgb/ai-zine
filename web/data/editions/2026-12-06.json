@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-06",
+  "issue_no": 12,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261206-n1",
+      "category": "BIG NEWS",
+      "title": "Anthropic·OpenAI, 암호학 취약점 공동 성명",
+      "summary": [
+        "양사 미공개 모델이 인터넷 보안 근간인 타원곡선암호(ECC)의 기반 수학 취약점을 각각 발견했습니다.",
+        "발견된 결함은 새로운 악성 코드가 아닌 기존 수학 체계의 약점으로, NIST PQC 표준에는 영향이 없습니다.",
+        "정부와 협력해 양자 내성 암호 전환 일정을 2027년 상반기로 앞당기며 보안 고도화에 착수했습니다."
+      ],
+      "takeaway": "핵심 인프라 암호 체계의 세대교체가 급물살을 탈 전망입니다.",
+      "source": "Hacker News",
+      "url": "https://anthropic.com/news/joint-statement-cryptography"
+    },
+    "hot_issue": {
+      "id": "20261206-n2",
+      "title": "모델이 직접 판단하는 에이전트 하네스 'FreeHand'",
+      "summary": [
+        "작업 방식과 도구 선택, 메모리 관리를 프롬프트 제어 대신 모델 스스로 결정하는 범용 에이전트입니다.",
+        "최상위 모델 평가에서 공식 하네스(Codex, Claude Code) 대비 평균 5.1점 향상 및 비용 49% 절감을 달성했습니다."
+      ],
+      "takeaway": "하네스 구조의 패러다임이 정적 스크립트에서 동적 자율 판단으로 이동합니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=38425"
+    },
+    "term_of_day": {
+      "id": "20261206-t1",
+      "term": "지적 부채 (Intellectual Debt)",
+      "analogy": "계산기를 너무 오래 쓴 나머지 구구단조차 잊어버려, 결국 사칙연산의 원리마저 남에게 의존하게 되는 뇌의 근손실 상태.",
+      "office_line": "회의실 멘트: \"AI가 다 짜준 코드인데, 나중에 구조 변경 필요할 때 우리 팀이 유지보수할 수 있는 전문성은 남아있나요? 지적 부채 관리합시다.\""
+    },
+    "daily_pick": {
+      "id": "20261206-p1",
+      "type": "tool",
+      "title": "thrift-mode (Claude Code 서브에이전트 최적화)",
+      "description": "파일 찾기나 목록 세기 같은 단순 잔일을 비싼 Sonnet/Opus 대신 Haiku 모델에 자동 분배하여 토큰 사용량을 획기적으로 줄여주는 플러그인입니다.",
+      "copy_text": "git clone https://github.com/example/thrift-mode && cd thrift-mode",
+      "url": "https://news.hada.io/topic?id=38428"
+    },
+    "lunch_talk": {
+      "quote": "AI 모델이 인간 수학자들도 몰랐던 암호학적 약점을 찾아내고 성명까지 내는 시대가 왔습니다. 이제 보안 업계의 적은 해커가 아니라 프론티어 AI 모델일지도 모릅니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261206-b1",
+      "tag": "보안·윤리",
+      "title": "AI가 발견한 암호학 취약점, 비밀리에 공유해도 되는가",
+      "context": "Anthropic과 OpenAI가 암호 체계 취약점을 발견하고 정부와만 공유한 채 세부 내용을 비공개로 부치면서 개발자 커뮤니티에서 거센 찬반 논쟁이 벌어졌습니다.",
+      "pro_side": "국가 안보와 사이버 공격 방어를 위해 악의적 공격자들이 악용하기 전까지는 상세 내용을 통제하는 것이 당연한 수순입니다.",
+      "con_side": "폐쇄적인 정보 독점은 오히려 방어 측의 대응을 늦추며, 오픈소스 생태계 전체의 투명한 검증을 가로막는 위험한 처사입니다.",
+      "comment_count": 535,
+      "source": "Hacker News",
+      "url": "https://anthropic.com/news/joint-statement-cryptography"
+    }
+  ]
+}
