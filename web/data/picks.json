@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "items": [
+    {
+      "id": "20261207-p1",
+      "date": "2026-12-07",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "n8n (네이티브 AI 내장 워크플로우 자동화)",
+      "description": "시각적 노코드 빌더와 커스텀 코드를 결합하고 네이티브 AI 기능을 탑재한 400개 이상 연동 지원 워크플로우 자동화 플랫폼입니다.",
+      "copy_text": "docker run -it --rm --name n8n -p 5678:5678 n8nio/n8n",
+      "office_line": null,
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    {
+      "id": "20261207-t1",
+      "date": "2026-12-07",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "LLM UI Smells (UI 안티패턴)",
+      "description": "AI가 찍어낸 양식처럼 뻔하고 불필요한 시각적 효과가 가득한 인터페이스.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: \"이 화면 디자인, 너무 AI가 그려준 냄새(UI Smells)가 나니까 유저 플로우에 맞춰 단순화합시다.\"",
+      "url": null
+    },
     {
       "id": "20261206-p1",
       "date": "2026-12-06",

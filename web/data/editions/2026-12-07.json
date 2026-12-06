@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-07",
+  "issue_no": 13,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261207-n1",
+      "category": "BIG NEWS",
+      "title": "Anthropic·OpenAI 암호화 기술 진전 공동 성명 발표",
+      "summary": [
+        "양대 AI 선두 주자인 Anthropic과 OpenAI가 최근 암호화(Cryptology) 분야의 치명적인 기술적 발견과 관련해 이례적인 공동 성명을 발표했습니다.",
+        "수학적 분석에 따르면 RSA 및 ECC(타원곡선암호) 등 현대 보안 근간이 되는 알고리즘을 겨냥한 새로운 공격 가능성이 대두되었습니다.",
+        "보안 위협 확산을 막기 위해 두 기업은 관련 모델의 접근을 엄격히 제한하고 있으며, 인프라 업그레이드 전까지 보안 리스크가 고조되고 있습니다."
+      ],
+      "takeaway": "사내 핵심 인증 및 암호화 모듈의 보안 취약점 사전 점검이 시급합니다.",
+      "source": "Hacker News",
+      "url": "https://anthropic.com/news/joint-statement-cryptography"
+    },
+    "hot_issue": {
+      "id": "20261207-n2",
+      "title": "에이전트 메모리의 쓴 교훈: 이벤트 로그 직접 쿼리가 SOTA 달성",
+      "summary": [
+        "복잡한 벡터 DB나 요약 파이프라인 대신 에이전트가 자신의 원본 이벤트 로그를 직접 쿼리하도록 설계한 구조가 주요 메모리 벤치마크에서 SOTA(최고 성능)를 기록했습니다.",
+        "미래의 불확실성을 줄이는 정보는 가공되지 않은 날것의 로그에 있다는 원칙이 입증되며, 에이전트 아키텍처 설계의 패러다임이 단순화되고 있습니다."
+      ],
+      "takeaway": "복잡한 RAG 구조보다 원본 로그 기반 검색 설계가 더 효과적입니다.",
+      "source": "Hacker News",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+    },
+    "term_of_day": {
+      "id": "20261207-t1",
+      "term": "LLM UI Smells (UI 안티패턴)",
+      "analogy": "AI가 찍어낸 양식처럼 뻔하고 불필요한 시각적 효과가 가득한 인터페이스.",
+      "office_line": "회의실 멘트: \"이 화면 디자인, 너무 AI가 그려준 냄새(UI Smells)가 나니까 유저 플로우에 맞춰 단순화합시다.\""
+    },
+    "daily_pick": {
+      "id": "20261207-p1",
+      "type": "tool",
+      "title": "n8n (네이티브 AI 내장 워크플로우 자동화)",
+      "description": "시각적 노코드 빌더와 커스텀 코드를 결합하고 네이티브 AI 기능을 탑재한 400개 이상 연동 지원 워크플로우 자동화 플랫폼입니다.",
+      "copy_text": "docker run -it --rm --name n8n -p 5678:5678 n8nio/n8n",
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    "lunch_talk": {
+      "quote": "OpenAI CFO가 밝힌 광고 매출 '연환산 30억 달러'는 사실상 단 하루(사이버 먼데이) 실적을 1년치로 뻥튀기한 수치였다고 합니다. 스타트업 지표 부풀리기가 날로 가담해지네요."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261207-b1",
+      "tag": "논쟁",
+      "title": "OpenAI CFO의 단 하루 실적 기반 연환산 매출 발표",
+      "context": "OpenAI CFO가 WSJ 인터뷰 과정에서 언급한 30억 달러 규모의 광고 매출 런레이트가 단 하루(사이버 먼데이)의 실적을 바탕으로 연간 환산된 것임이 밝혀져 업계의 질타를 받고 있습니다.",
+      "pro_side": "전체 인터뷰 맥락을 보면 CFO가 단 하루 기준임을 명시했고, 주간 활성 사용자 14억 명이라는 거대한 트래픽을 고려하면 향후 광고 시장 진입 시 충분히 달성 가능한 현실적 수치라는 의견입니다.",
+      "con_side": "일개 트래픽 폭증일의 매출을 1년 치 ARR(연간 반복 매출)인 것처럼 포장해 언론에 흘린 것은 명백한 스타트업 지표 왜곡이며, 일반적인 투자자와 대중을 기만하는 처사라는 비판입니다.",
+      "comment_count": 185,
+      "source": "Hacker News",
+      "url": "https://twitter.com/ns123abc/status/2128911006709457268"
+    }
+  ]
+}
