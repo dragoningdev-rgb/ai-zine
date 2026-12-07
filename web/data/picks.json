@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "items": [
+    {
+      "id": "20261208-p1",
+      "date": "2026-12-08",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "gguf-check",
+      "description": "다운로드한 GGUF 모델 내부에 숨겨진 악성 프로그램이나 템플릿 명령어를 모델 실행 없이 안전하게 점검해주는 도구입니다.",
+      "copy_text": "python gguf-check.py --model your_model.gguf",
+      "office_line": null,
+      "url": "https://news.hada.io/topic?id=38547"
+    },
+    {
+      "id": "20261208-t1",
+      "date": "2026-12-08",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "주권적 에이전트 (Sovereign Agent)",
+      "description": "인간의 리모컨 조종 없이 스스로 목적지를 찾아가고 연료까지 직접 채우는 자율주행차와 같습니다.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 우리 시스템의 보안 정책을 검토할 때, 혹시 주권적 에이전트가 통제권을 벗어날 가능성도 고려해야 하지 않을까요?",
+      "url": null
+    },
     {
       "id": "20261207-p1",
       "date": "2026-12-07",

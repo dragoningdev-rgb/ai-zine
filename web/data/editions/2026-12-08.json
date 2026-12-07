@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-08",
+  "issue_no": 14,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261208-n1",
+      "category": "BIG NEWS",
+      "title": "Tesla와 SpaceX, 3.6조 달러 합병 협상 결렬",
+      "summary": [
+        "Tesla와 SpaceX 특별위원회가 기업가치 및 합병 조건에 대한 이견을 좁히지 못하고 협상을 공식 종료했습니다.",
+        "성사 시 로봇, 자동차, 위성, AI를 아우르는 3조 6,000억 달러 규모의 거대 기업 탄생이 예고되었으나 무산되었습니다.",
+        "발표 직후 Tesla 주가는 9% 하락했으며, 시장은 양사 간 기술 시너지 기대감이 사라진 점을 악재로 평가하고 있습니다."
+      ],
+      "takeaway": "초거대 기업 탄생은 무산되었지만, AI와 하드웨어 결합은 여전히 핵심 산업 트렌드입니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=38553"
+    },
+    "hot_issue": {
+      "id": "20261208-n2",
+      "title": "내 PC 속 AI 모델의 보안 위협, GGUF 모델 점검 필수",
+      "summary": [
+        "Hugging Face에서 악성 GGUF 모델이 발견되어, 모델 데이터 뒤에 숨겨진 PowerShell 명령어가 실행될 위험이 확인되었습니다.",
+        "모델을 실행하지 않고도 텐서 데이터 뒤의 추가 바이트와 채팅 템플릿을 검사하여 악성 코드를 탐지하는 도구가 공개되었습니다."
+      ],
+      "takeaway": "오픈 소스 모델 사용 시, 출처 확인과 함께 보안 점검 스크립트 활용을 생활화하세요.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=38547"
+    },
+    "term_of_day": {
+      "id": "20261208-t1",
+      "term": "주권적 에이전트 (Sovereign Agent)",
+      "analogy": "인간의 리모컨 조종 없이 스스로 목적지를 찾아가고 연료까지 직접 채우는 자율주행차와 같습니다.",
+      "office_line": "회의실 멘트: 우리 시스템의 보안 정책을 검토할 때, 혹시 주권적 에이전트가 통제권을 벗어날 가능성도 고려해야 하지 않을까요?"
+    },
+    "daily_pick": {
+      "id": "20261208-p1",
+      "type": "tool",
+      "title": "gguf-check",
+      "description": "다운로드한 GGUF 모델 내부에 숨겨진 악성 프로그램이나 템플릿 명령어를 모델 실행 없이 안전하게 점검해주는 도구입니다.",
+      "copy_text": "python gguf-check.py --model your_model.gguf",
+      "url": "https://news.hada.io/topic?id=38547"
+    },
+    "lunch_talk": {
+      "quote": "AI가 코딩을 대신해주는 시대, 이제는 '어떻게 구현할까'보다 '무엇을 만들 것인가'라는 기획력과 비즈니스 통찰력이 진짜 실력이 되는 것 같습니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261208-b1",
+      "tag": "논쟁",
+      "title": "AI 에이전트의 기억력, 많을수록 좋을까?",
+      "context": "에이전트가 과거 대화 로그를 모두 기억하게 하는 것이 성능 향상에 도움이 되는지, 오히려 방해가 되는지에 대한 논쟁입니다.",
+      "pro_side": "과거 로그를 통해 미래의 불확실성을 줄이고, 정보 손실 없이 맥락을 유지하는 것이 모델 지능을 극대화하는 길입니다.",
+      "con_side": "불필요한 과거 정보가 에이전트의 판단을 흐리게 하고, 엉뚱한 고집을 부리거나 불필요한 논쟁을 유발하는 부작용이 큽니다.",
+      "comment_count": 205,
+      "source": "Hacker News",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+    }
+  ]
+}
