@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-09",
+  "issue_no": 15,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261209-n1",
+      "category": "BIG NEWS",
+      "title": "깃허브 코파일럿 퓨전 공개, 3분의 1 비용으로 코딩 벤치마크 1위",
+      "summary": [
+        "깃허브가 모든 코파일럿 요금제에 매 턴 최적 모델을 자동 라우팅하는 신규 에이전트 '코파일럿 퓨전(Copilot Fusion)'을 정식 출시했습니다.",
+        "독립 평가기관 Artificial Analysis 코딩 에이전트 벤치마크에서 1위를 차지했으며, 작업당 비용은 4.13달러로 클로드 코드(Opus 5.5) 대비 67% 절감했습니다.",
+        "단일 모델 고정이 아닌 표준·고성능·최대 모드에 따라 소형 모델과 고비용 검토 모델을 동적으로 배분해 실무 API 예산 효율을 극대화합니다."
+      ],
+      "takeaway": "무조건 무거운 모델을 부르기보다 단계별 멀티 모델 라우팅이 비용을 3분의 1로 줄입니다.",
+      "source": "GitHub",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost"
+    },
+    "hot_issue": {
+      "id": "20261209-n2",
+      "title": "OpenRouter 3,130조 토큰 분석: 에이전트 트래픽 79% 돌파",
+      "summary": [
+        "OpenRouter 연간 분석 결과 전체 요청의 21%에 불과한 에이전트 API 키가 전체 토큰의 79%, 지출의 54%를 흡수했습니다.",
+        "오픈 웨이트 모델의 토큰 점유율은 78%까지 치솟았으나, 최종 추론 및 검증용 상위 비공개 모델이 전체 기업 지출의 75%를 여전히 차지합니다."
+      ],
+      "takeaway": "대량 작업은 오픈 모델로 처리하고 핵심 검증만 프론티어 API로 넘기는 이원화가 표준입니다.",
+      "source": "OpenRouter",
+      "url": "https://openrouter.ai/state-of-ai/2026"
+    },
+    "term_of_day": {
+      "id": "20261209-t1",
+      "term": "에이전트 하네스 (Agent Harness)",
+      "analogy": "고성능 F1 엔진(LLM)에 브레이크·연료 제어기·안전벨트를 달아 실제 트랙을 완주하게 만드는 차체 프레임",
+      "office_line": "회의실 멘트: \"단순 프롬프트 수정보다 모델 기억과 실행 권한을 통제하는 하네스 계층 최적화가 더 급선무입니다.\""
+    },
+    "daily_pick": {
+      "id": "20261209-p1",
+      "type": "tool",
+      "title": "Firecrawl — 에이전트를 위한 웹 지식 자동 크롤링 인프라",
+      "description": "복잡한 동적 웹페이지를 LLM 에이전트가 바로 읽을 수 있는 정돈된 마크다운 데이터로 즉시 변환해 주는 전용 크롤러입니다.",
+      "copy_text": "npm install @mendable/firecrawl-js && npx firecrawl scrape https://example.com --format markdown",
+      "url": "https://github.com/firecrawl/firecrawl"
+    },
+    "lunch_talk": {
+      "quote": "\"전산학의 거장 도널드 커누스 교수조차 클로드와 코딩 강연을 여는 시대입니다. 코드를 직접 치는 손기술보다 결과의 불변성을 검증하는 안목이 연봉을 결정합니다.\""
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261209-b1",
+      "tag": "논쟁",
+      "title": "도널드 커누스의 클로드 강연: 인간 프로그래머의 종말인가, 새로운 추상화인가?",
+      "context": "컴퓨터 프로그래밍의 대가 도널드 커누스 교수가 스탠퍼드 연례 크리스마스 특강에서 '클로드와 컴퓨터 프로그래밍의 예술'을 주제로 강연을 진행했습니다.",
+      "pro_side": "어셈블리에서 C 언어로, 데스크톱에서 웹으로 추상화 계층이 올라갔듯 인간은 AI 봇의 비서를 거쳐 거시적 정합성을 검증하는 더 높은 설계자 위치로 진화하는 자연스러운 과정입니다.",
+      "con_side": "문학이나 순수 예술 분야의 시장 쇠퇴처럼 지적 노력이 자동화되는 최종 국면에 도달했으며, 코드의 바이트 단위 정밀 제어 감각이 거세된 세대는 장기 유지보수에서 치명적 결함을 겪게 됩니다.",
+      "comment_count": 415,
+      "source": "Hacker News",
+      "url": "https://lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end"
+    },
+    {
+      "id": "20261209-b2",
+      "tag": "실무체감",
+      "title": "로컬 LLM 실무 코딩: 맥북 M1 Max로 충분한가, 월 20달러 유료 구독이 답인가?",
+      "context": "Qwen 3.X 및 최신 35B 4비트 양자화 모델 성능이 올라가며 64GB 램을 갖춘 맥북에서 로컬 코딩 모델을 돌려 클라우드 API를 대체하려는 시도가 늘었습니다.",
+      "pro_side": "기밀 사내 코드의 외부 유출 걱정 없이 데이터 주권을 확보할 수 있고, 초기 하드웨어 투자만 끝나면 토큰 비용 부담 없이 무제한 단위 테스트와 리팩터링 루프를 돌릴 수 있습니다.",
+      "con_side": "로컬 모델이 미묘한 실수를 1개라도 내면 운영 배포 후 이를 디버깅하는 인건비가 월 몇백 달러 API 비용보다 훨씬 크며, 최상위 프론티어 모델의 복합 추론과는 여전히 명확한 격차가 있습니다.",
+      "comment_count": 205,
+      "source": "Hacker News",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here"
+    }
+  ]
+}
