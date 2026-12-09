@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "items": [
+    {
+      "id": "20261210-p1",
+      "date": "2026-12-10",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "n8n (네이티브 AI 워크플로우 자동화 플랫폼)",
+      "description": "시각적 노드 빌딩과 커스텀 코드를 결합하여 400개 이상의 서비스와 연동 가능한 오픈소스 자동화 도구입니다.",
+      "copy_text": "npx n8n@latest",
+      "office_line": null,
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    {
+      "id": "20261210-t1",
+      "date": "2026-12-10",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "신경망 가중치 파운데이션 모델",
+      "description": "개별 건물의 설계도를 모아 도시 전체의 건축 법칙을 도출하는 AI 마스터키",
+      "copy_text": null,
+      "office_line": "회의실 멘트: \"이번에 나온 Theta 같은 가중치 기반 모델을 도입하면 모델 학습 속도를 100배까지 끌어올릴 수 있습니다.\"",
+      "url": null
+    },
     {
       "id": "20261209-p1",
       "date": "2026-12-09",
