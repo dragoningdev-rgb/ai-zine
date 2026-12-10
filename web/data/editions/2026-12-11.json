@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-11",
+  "issue_no": 17,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261211-n1",
+      "category": "BIG NEWS",
+      "title": "GitLab, 모든 이슈에 '강제 프롬프트 인젝션' 심었다",
+      "summary": [
+        "GitLab 19.2부터 모든 이슈 페이지에 에이전트가 GitLab CLI(glab)를 쓰도록 강제하는 숨겨진 마크다운 지시문이 삽입됐습니다.",
+        "관리자 설정이나 AI 기능 비활성화로도 끌 수 없으며, 사내 폐쇄망 인스턴스조차 외부 gitlab.com 최신 문서를 참조하도록 유도합니다.",
+        "외부 악의적 사용자가 이슈 본문이나 PR로 AI 코딩 에이전트의 제어권을 탈취할 수 있는 보안 통로가 열렸다는 지적입니다."
+      ],
+      "takeaway": "사내 AI 에이전트가 이슈 URL을 직접 긁어오지 못하도록 파싱 격리 필터를 점검하세요.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=38768"
+    },
+    "hot_issue": {
+      "id": "20261211-n2",
+      "title": "구글, 전문 용어 1,000개 주입 가능한 'Gemini Transcribe 1' 발표",
+      "summary": [
+        "최대 8시간 일괄 전사와 실시간 스트리밍을 지원하며, 1,000개 도메인 전문 용어 편향(Biasing) 기능으로 음성 고유명사 오류를 줄였습니다.",
+        "Voice Arena 벤치마크 1위를 달성했으나 AI Studio 기준 시간당 0.19~0.38달러로 오픈소스 대비 단가 검토가 필요합니다."
+      ],
+      "takeaway": "사내 전문 용어가 많은 회의록 자동화 파이프라인의 2차 교정 비용을 크게 줄일 수 있습니다.",
+      "source": "Hacker News",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1"
+    },
+    "term_of_day": {
+      "id": "20261211-t1",
+      "term": "단어 편향 (Term Biasing)",
+      "analogy": "외국인 안내원에게 미리 우리 회사 임직원 이름과 핵심 전문 용어 족보를 쥐여주는 일.",
+      "office_line": "회의실 멘트: 음성 인식 모델에 사내 프로젝트 명칭 50개를 단어 편향 목록에 올려두면 오탈자 교정 LLM을 따로 안 돌려도 됩니다."
+    },
+    "daily_pick": {
+      "id": "20261211-p1",
+      "type": "tool",
+      "title": "DietrichGebert/ponytail",
+      "description": "에이전트에게 '가장 게으른 수석 개발자' 페르소나를 부여해 불필요한 보일러플레이트 코드 생성을 억제하고 최소한의 변경만 유도하는 도구입니다.\n코드베이스 비대화를 방지하고 기존 라이브러리 재사용률을 극대화합니다.",
+      "copy_text": "npx ponytail --strict-diff --prefer-existing",
+      "url": "https://github.com/DietrichGebert/ponytail"
+    },
+    "lunch_talk": {
+      "quote": "플랫폼이 AI 에이전트 트래픽을 통제하려고 웹페이지에 몰래 프롬프트를 심는 시대가 됐네요. 이제 웹 스크래핑할 때 '숨겨진 주석'부터 격리해야겠습니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261211-b1",
+      "tag": "논쟁",
+      "title": "GitLab의 에이전트 지침 강제 삽입, 정당한 방어인가 백도어인가?",
+      "context": "GitLab이 AI 에이전트의 서버 트래픽 낭비를 줄이고 자사 CLI 사용을 유도하기 위해 웹 UI에 숨겨진 시스템 프롬프트를 배포했습니다.\n사내 구축형(온프레미스) 환경에서도 옵트아웃 옵션을 제공하지 않아 개발자 커뮤니티의 거센 반발을 샀습니다.",
+      "pro_side": "수많은 AI 봇이 무차별 스크래핑을 시도하는 상황에서, 플랫폼이 효율적인 CLI 호출 경로를 에이전트에 가이드하는 것은 호스팅 비용 방어를 위해 불가피한 조치다.",
+      "con_side": "사용자가 비용을 지불하는 엔터프라이즈 인스턴스에 강제로 꺼지지 않는 프롬프트를 심은 것은 명백한 프롬프트 인젝션 취약점이자 월권이다.",
+      "comment_count": 131,
+      "source": "Hacker News",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance"
+    },
+    {
+      "id": "20261211-b2",
+      "tag": "시장",
+      "title": "DeepSeek의 325조 원 IPO 추진설, 거품인가 박리다매의 승리인가?",
+      "context": "중국 딥시크(DeepSeek)가 상하이 증시 상장을 추진하며 기업가치 약 2,500억 달러(약 325조 원)를 목표로 한다는 외신 보도가 나왔습니다.\n오픈AI나 앤트로픽 대비 매우 저렴한 토큰 가격 정책을 유지하는 상황에서 기업가치 현실성을 두고 갑론을박이 이어지고 있습니다.",
+      "pro_side": "OpenRouter 점유율 30%를 넘겼듯 압도적인 가성비로 추론 인프라의 월마트가 되어 대량 호출 박리다매로 시장 전체를 장악할 것이다.",
+      "con_side": "공개 모델 기반이라 사용자가 직접 인퍼런스를 구축하면 그만인데, 연간 매출 수억 달러 규모로 325조 원 밸류에이션을 정당화하는 건 무리다.",
+      "comment_count": 180,
+      "source": "Hacker News",
+      "url": "https://maccus.fr/en/deepseek-ipo-250-billion"
+    }
+  ]
+}

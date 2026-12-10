@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-11",
   "items": [
+    {
+      "id": "20261211-p1",
+      "date": "2026-12-11",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "DietrichGebert/ponytail",
+      "description": "에이전트에게 '가장 게으른 수석 개발자' 페르소나를 부여해 불필요한 보일러플레이트 코드 생성을 억제하고 최소한의 변경만 유도하는 도구입니다.\n코드베이스 비대화를 방지하고 기존 라이브러리 재사용률을 극대화합니다.",
+      "copy_text": "npx ponytail --strict-diff --prefer-existing",
+      "office_line": null,
+      "url": "https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "id": "20261211-t1",
+      "date": "2026-12-11",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "단어 편향 (Term Biasing)",
+      "description": "외국인 안내원에게 미리 우리 회사 임직원 이름과 핵심 전문 용어 족보를 쥐여주는 일.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 음성 인식 모델에 사내 프로젝트 명칭 50개를 단어 편향 목록에 올려두면 오탈자 교정 LLM을 따로 안 돌려도 됩니다.",
+      "url": null
+    },
     {
       "id": "20261210-p1",
       "date": "2026-12-10",
