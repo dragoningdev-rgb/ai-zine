@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-13",
   "items": [
+    {
+      "id": "20261213-p1",
+      "date": "2026-12-13",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "33MB 초경량 한국어 LoRA 어댑터 (Qwen4-35B 전용)",
+      "description": "재양자화나 무거운 병합 작업 없이 vLLM이나 llama.cpp 베이스 모델에 옵션 한 줄로 바로 결합하는 한국어·영어 특화 rsLoRA 어댑터입니다. 33MB 용량으로 로컬 서버 인프라 비용을 늘리지 않고도 고품질 한국어 추론 환경을 즉시 세팅할 수 있습니다.",
+      "copy_text": "vllm serve Qwen/Qwen4-35B-A3B --enable-lora --lora-modules ko-adapter=./Qwen4-35B-A3B-KoCocoa-rsLoRA.gguf",
+      "office_line": null,
+      "url": "https://news.hada.io/topic?id=38863"
+    },
+    {
+      "id": "20261213-t1",
+      "date": "2026-12-13",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "검색 밀수 (Search Smuggling)",
+      "description": "보고서 결론을 미리 정해두고 상사 입맛에 맞는 기사만 골라 구글링해 끼워 맞추는 얌체 신입사원",
+      "copy_text": null,
+      "office_line": "회의실 멘트: \"지금 에이전트 분석 결과가 너무 낙관적인데, 검색 밀수(Search Smuggling)로 반대 근거를 걸러낸 건 아닌지 쿼리 로그부터 까봅시다.\"",
+      "url": null
+    },
     {
       "id": "20261212-p1",
       "date": "2026-12-12",
