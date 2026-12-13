@@ -6,21 +6,21 @@
       "date": "2026-12-14",
       "tag": "#툴",
       "type": "tool",
-      "title": "Canonical Packing Standard v1 인포해시 생성기",
-      "description": "오픈 웨이트 모델 폴더의 토렌트 인포해시를 결정론적으로 고정하여 스웜 분리를 방지하는 패키징 표준 도구입니다.",
-      "copy_text": "npx @canonical-packing/cli --v1-v2-hybrid --sort-utf8 --fix-piece-size ./model-weights",
+      "title": "ponytail: 가장 게으른 시니어 개발자처럼 생각하게 만드는 AI 지침서",
+      "description": "최고의 코드는 아예 작성하지 않은 코드라는 철학으로, AI 코딩 에이전트가 불필요한 클래스 생성을 멈추고 기존 코드 삭제와 최소 변경만 제안하도록 강제하는 프롬프트 도구입니다.",
+      "copy_text": "당신은 팀에서 가장 게으른 시니어 개발자입니다. 최고의 코드는 아예 작성하지 않은 코드입니다. 새로운 코드를 한 줄이라도 쓰기 전에 다음 세 가지를 먼저 따지세요: 1) 기존 코드를 삭제해서 해결할 수 있는가? 2) 표준 내장 라이브러리만으로 끝낼 수 있는가? 3) 변경 라인 수를 극단적으로 줄인 최소한의 수정안만 제안하세요.",
       "office_line": null,
-      "url": "https://news.hada.io/topic?id=38923"
+      "url": "https://github.com/DietrichGebert/ponytail"
     },
     {
       "id": "20261214-t1",
       "date": "2026-12-14",
       "tag": "#신조어",
       "type": "term",
-      "title": "에이전트 하네스 (Agent Harness)",
-      "description": "인공지능 조종사가 기민하게 움직일 수 있도록 주변 계기판과 비행복을 정비해 주는 지상 관제 시스템",
+      "title": "에이전틱 리버싱 (Agentic Reverse Engineering)",
+      "description": "수백 명이 몇 달간 바이너리 코드를 뜯어보던 보안 취약점 분석을, 24시간 쉬지 않고 기계어 패턴을 추적해 자율적으로 열쇠를 찾아내는 AI 보안 요원",
       "copy_text": null,
-      "office_line": "회의실 멘트: 이번 스프린트에서는 에이전트 하네스 최적화로 개발 생산성 병목을 먼저 걷어내죠.",
+      "office_line": "회의실 멘트: 우리 배포 바이너리와 펌웨어도 이제 에이전틱 리버싱 도구를 돌려서 모의 침투 점검을 선제적으로 마쳐야 합니다.",
       "url": null
     },
     {
