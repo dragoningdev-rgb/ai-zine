@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-14",
+  "issue_no": 20,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261214-n1",
+      "category": "BIG NEWS",
+      "title": "AI 에이전트가 Rust로 VS Code 재구현",
+      "summary": [
+        "AI 에이전트가 VS Code의 워크벤치와 편집기를 Rust 및 GPUI 기반 네이티브 앱인 RSCode로 완전히 재구현함.",
+        "파일 2만여 개가 포함된 소스 로드 시 CPU 안정화 1.9초·최대 메모리 199MiB를 기록해 기존 대비 6배 이상 속도가 향상됨.",
+        "기존 VS Code 확장 프로그램과 단축키를 그대로 지원해 실무 개발 환경에 즉시 적용 가능한 수준을 입증함."
+      ],
+      "takeaway": "네이티브 변환을 통한 툴링 경량화 속도가 실무 도입 단계에 진입했습니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=38917"
+    },
+    "hot_issue": {
+      "id": "20261214-n2",
+      "title": "LLM이 15일마다 공공 웹 전체 분량 생성",
+      "summary": [
+        "분석 결과 LLM이 2026년 기준 15일마다 인덱싱된 공공 웹사이트 전체 분량의 토큰을 출력하고 있는 것으로 나타남.",
+        "이는 인류가 디지털상에 기록한 모든 텍스트 총량의 약 1.7배에 달하는 수치로 엄청난 규모의 텍스트가 생성되고 있음을 시사함."
+      ],
+      "takeaway": "폭증하는 AI 생성 텍스트 속에서 신뢰성 있는 데이터 필터링 전략이 필수가 되었습니다.",
+      "source": "Hacker News",
+      "url": "https://sid.ai/research/llm-output-vs-human-text"
+    },
+    "term_of_day": {
+      "id": "20261214-t1",
+      "term": "에이전트 하네스 (Agent Harness)",
+      "analogy": "인공지능 조종사가 기민하게 움직일 수 있도록 주변 계기판과 비행복을 정비해 주는 지상 관제 시스템",
+      "office_line": "회의실 멘트: 이번 스프린트에서는 에이전트 하네스 최적화로 개발 생산성 병목을 먼저 걷어내죠."
+    },
+    "daily_pick": {
+      "id": "20261214-p1",
+      "type": "tool",
+      "title": "Canonical Packing Standard v1 인포해시 생성기",
+      "description": "오픈 웨이트 모델 폴더의 토렌트 인포해시를 결정론적으로 고정하여 스웜 분리를 방지하는 패키징 표준 도구입니다.",
+      "copy_text": "npx @canonical-packing/cli --v1-v2-hybrid --sort-utf8 --fix-piece-size ./model-weights",
+      "url": "https://news.hada.io/topic?id=38923"
+    },
+    "lunch_talk": {
+      "quote": "초지능 AI는 J.R.R. 톨킨의 '절대반지'와 같습니다. 실리콘밸리 창업자들은 스스로를 반지를 낀 영웅으로 여기지만, 결국 권력의 통제를 벗어나는 타락을 경계해야 합니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261214-b1",
+      "tag": "논쟁",
+      "title": "LLM의 막대한 텍스트 생성량, 과연 실효성이 있는가?",
+      "context": "LLM이 인류가 작성한 전체 텍스트보다 많은 양을 단기간에 찍어내고 있다는 분석 결과가 발표되자 커뮤니티에서 그 실효성을 두고 격론이 벌어짐.",
+      "pro_side": "프라이빗 에이전트 스웜들이 24시간 내내 수백억 개의 토큰을 처리하며 실제 복잡한 백그라운드 자동화를 수행하고 있으므로 단순 거품이 아니라는 주장",
+      "con_side": "대부분 읽히지 않고 버려지는 토큰을 카운트하는 것은 CCTV가 모든 영화 분량의 영상을 매일 찍는다고 영화 산업의 가치를 논하는 것과 다름없다는 비판",
+      "comment_count": 182,
+      "source": "Hacker News",
+      "url": "https://sid.ai/research/llm-output-vs-human-text"
+    }
+  ]
+}

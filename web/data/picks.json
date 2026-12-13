@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "items": [
+    {
+      "id": "20261214-p1",
+      "date": "2026-12-14",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "Canonical Packing Standard v1 인포해시 생성기",
+      "description": "오픈 웨이트 모델 폴더의 토렌트 인포해시를 결정론적으로 고정하여 스웜 분리를 방지하는 패키징 표준 도구입니다.",
+      "copy_text": "npx @canonical-packing/cli --v1-v2-hybrid --sort-utf8 --fix-piece-size ./model-weights",
+      "office_line": null,
+      "url": "https://news.hada.io/topic?id=38923"
+    },
+    {
+      "id": "20261214-t1",
+      "date": "2026-12-14",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "에이전트 하네스 (Agent Harness)",
+      "description": "인공지능 조종사가 기민하게 움직일 수 있도록 주변 계기판과 비행복을 정비해 주는 지상 관제 시스템",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 이번 스프린트에서는 에이전트 하네스 최적화로 개발 생산성 병목을 먼저 걷어내죠.",
+      "url": null
+    },
     {
       "id": "20261213-p1",
       "date": "2026-12-13",
