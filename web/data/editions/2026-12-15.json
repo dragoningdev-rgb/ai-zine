@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-15",
+  "issue_no": 21,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261215-n1",
+      "category": "BIG NEWS",
+      "title": "DeepSeek v4.1 Flash 출시, 코딩 에이전트 성능 혁신",
+      "summary": [
+        "DeepSeek이 코딩 에이전트와 컴퓨터 제어에 특화된 신규 모델 v4.1 Flash 1214를 전격 공개했습니다.",
+        "입력 토큰 백만 개당 0.018달러, 출력 토큰 백만 개당 0.45달러의 압도적인 가성비와 빠른 속도를 자랑합니다.",
+        "기존 모델 대비 병렬 작업 처리 능력이 대폭 향상되어 개발자들의 실무 API 전환이 급증하고 있습니다."
+      ],
+      "takeaway": "API 비용을 대폭 절감하고 병렬 에이전트 속도를 높일 기회입니다.",
+      "source": "Hacker News",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates"
+    },
+    "hot_issue": {
+      "id": "20261215-n2",
+      "title": "macOS 화면을 실시간 조작하는 OpenAI 'Skydive'",
+      "summary": [
+        "OpenAI가 데스크톱 앱에 실시간 화면 스트리밍과 음성 제어를 결합한 'Skydive' 기능을 도입했습니다.",
+        "작업당 소요 시간을 기존 11분에서 2분 안팎으로 단축하며 OS 자동화 정확도를 극적으로 끌어올렸습니다."
+      ],
+      "takeaway": "반복적인 데스크톱 업무 자동화의 실무 도입 시기가 앞당겨졌습니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=39001"
+    },
+    "term_of_day": {
+      "id": "20261215-t1",
+      "term": "에이전트 하네스 (Agent Harness)",
+      "analogy": "AI 모델이라는 강력한 엔진에 장착하는 최첨단 핸들과 내비게이션 시스템",
+      "office_line": "회의실 멘트: \"모델 성능도 중요하지만, 결국 에이전트 하네스를 어떻게 최적화하느냐가 실무 성공의 관건입니다.\""
+    },
+    "daily_pick": {
+      "id": "20261215-p1",
+      "type": "tool",
+      "title": "신중 - 커뮤니티 핫딜 및 중고 통합검색",
+      "description": "8개 커뮤니티 핫딜과 주요 중고 플랫폼의 시세·매물을 한 번에 검색해 주는 개발자 1인 개발 서비스입니다.",
+      "copy_text": "https://sinjoong.kr",
+      "url": "https://news.hada.io/topic?id=38988"
+    },
+    "lunch_talk": {
+      "quote": "DeepSeek 신형 모델이 Claude Code 연동에서 가성비와 속도로 엄청난 반응을 얻고 있는데, 다들 API 스위칭 고려해 보셨나요?"
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261215-b1",
+      "tag": "논쟁",
+      "title": "쏟아지는 AI 도구와 자동화 속에서 밀려오는 직업 불안감",
+      "context": "급격한 AI 발전 속도에 지친 개발자와 사무직 직장인들 사이에서 고용 불안과 무력감이 커지며 깊은 토론이 이어졌습니다.",
+      "pro_side": "AI는 단순 반복 업무를 덜어주고 아키텍처와 도메인 지식에 집중하게 만드는 강력한 무기이므로 오히려 가치를 높일 수 있습니다.",
+      "con_side": "투자 규모와 속도가 통제 불능이며, 경제적 불확실성과 자동화로 인한 일자리 소멸 공포를 단순히 긍정 회로로 극복하기엔 무리가 있습니다.",
+      "comment_count": 607,
+      "source": "Hacker News",
+      "url": "https://news.ycombinator.com/item?id=50890747"
+    }
+  ]
+}

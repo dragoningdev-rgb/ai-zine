@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "items": [
+    {
+      "id": "20261215-p1",
+      "date": "2026-12-15",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "신중 - 커뮤니티 핫딜 및 중고 통합검색",
+      "description": "8개 커뮤니티 핫딜과 주요 중고 플랫폼의 시세·매물을 한 번에 검색해 주는 개발자 1인 개발 서비스입니다.",
+      "copy_text": "https://sinjoong.kr",
+      "office_line": null,
+      "url": "https://news.hada.io/topic?id=38988"
+    },
+    {
+      "id": "20261215-t1",
+      "date": "2026-12-15",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "에이전트 하네스 (Agent Harness)",
+      "description": "AI 모델이라는 강력한 엔진에 장착하는 최첨단 핸들과 내비게이션 시스템",
+      "copy_text": null,
+      "office_line": "회의실 멘트: \"모델 성능도 중요하지만, 결국 에이전트 하네스를 어떻게 최적화하느냐가 실무 성공의 관건입니다.\"",
+      "url": null
+    },
     {
       "id": "20261214-p1",
       "date": "2026-12-14",
