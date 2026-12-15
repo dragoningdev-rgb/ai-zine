@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "items": [
+    {
+      "id": "20261216-p1",
+      "date": "2026-12-16",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "firecrawl: 웹페이지를 AI 에이전트 친화적 마크다운으로 긁어오는 인프라",
+      "description": "복잡한 웹 사이트의 DOM 구조를 에이전트가 즉시 컨텍스트로 읽을 수 있는 정갈한 LLM 맞춤형 마크다운으로 실시간 변환해 줍니다.",
+      "copy_text": "npm install @mendable/firecrawl-js",
+      "office_line": null,
+      "url": "https://github.com/firecrawl/firecrawl"
+    },
+    {
+      "id": "20261216-t1",
+      "date": "2026-12-16",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "접두사 캐싱 (Prefix Caching)",
+      "description": "식당에서 자주 들어오는 기본 주문 세트를 주방 앞단에 미리 조리해 두고 주문 즉시 바로 내놓는 전처리 시스템",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 이번 에이전트 반복 호출 비용 줄이려면 프롬프트 앞단 고정하고 접두사 캐싱 제대로 먹혀 있는지 확인해보죠.",
+      "url": null
+    },
     {
       "id": "20261215-p1",
       "date": "2026-12-15",
