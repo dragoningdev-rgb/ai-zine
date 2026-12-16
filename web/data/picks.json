@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "items": [
+    {
+      "id": "20261217-p1",
+      "date": "2026-12-17",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "n8n (네이티브 AI 역량을 갖춘 워크플로우 자동화 플랫폼)",
+      "description": "시각적 빌더와 커스텀 코드를 결합하여 400개 이상의 외부 서비스 연동과 AI 에이전트 작업을 손쉽게 자동화하는 페어코드 기반 플랫폼입니다.",
+      "copy_text": "npx n8n@latest",
+      "office_line": null,
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    {
+      "id": "20261217-t1",
+      "date": "2026-12-17",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "AI 공격 도구와 기술 부채 (AI Attack Tools & Tech Debt)",
+      "description": "방치된 낡은 목조 주택가에 AI 무기를 든 전문 방화범들이 24시간 불을 지르러 몰려오는 형국입니다.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: \"AI 공격 자동화 봇들이 우리 코드의 낡은 기술 부채를 실시간으로 후벼파고 있으니 시급히 보안 리팩토링을 당기죠.\"",
+      "url": null
+    },
     {
       "id": "20261216-p1",
       "date": "2026-12-16",

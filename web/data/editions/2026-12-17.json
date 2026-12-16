@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-17",
+  "issue_no": 23,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261217-n1",
+      "category": "BIG NEWS",
+      "title": "구글, 10억 달러 벌금 및 학교 AI 모드 거부권 수용",
+      "summary": [
+        "구글이 13세 미만 아동에게 부모 동의 없이 제미나이 챗봇을 무단 활성화하고 관련 아동 데이터 수집 법을 위반한 혐기로 FTC(연방거래위원회)와 10억 달러 규모의 정산에 합의했습니다.",
+        "이번 합의로 학교와 학부모는 교육 현장에서 구글의 AI 모드 기능을 명시적으로 거부하고 차단할 수 있는 선택권을 보장받게 되었습니다.",
+        "청소년 및 아동 대상 AI 서비스 도입 과정에서 프라이버시 동의 절차와 플랫폼 책임론이 더욱 거세질 전망입니다."
+      ],
+      "takeaway": "사내 에듀테크 및 아동 대상 서비스 기획 시, 가입 단계의 엄격한 법정 대리인 동의 프로세스 검토가 필수적입니다.",
+      "source": "Hacker News",
+      "url": "https://reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16"
+    },
+    "hot_issue": {
+      "id": "20261217-n2",
+      "title": "구글, 최첨단 사이버 방어 모델 'Gemini Titanium' 전격 공개",
+      "summary": [
+        "구글이 악성 스크립트와 실행 파일을 수 분 만에 디코딩하여 보안 취약점을 방어하는 최고 수준의 사이버 보안 프론티어 모델 'Gemini Titanium'을 발표했습니다.",
+        "다만 철저한 신원 검증과 게이트형 접근 제어를 적용하여 엄격히 승인된 대기업 및 기관 고객에게만 제한적으로 제공되고 있습니다."
+      ],
+      "takeaway": "보안 모델의 접근성이 제한된 만큼, 중소 스타트업은 자체 오픈소스 보안 자동화 파이프라인 구축을 병행해야 합니다.",
+      "source": "Hacker News",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense"
+    },
+    "term_of_day": {
+      "id": "20261217-t1",
+      "term": "AI 공격 도구와 기술 부채 (AI Attack Tools & Tech Debt)",
+      "analogy": "방치된 낡은 목조 주택가에 AI 무기를 든 전문 방화범들이 24시간 불을 지르러 몰려오는 형국입니다.",
+      "office_line": "회의실 멘트: \"AI 공격 자동화 봇들이 우리 코드의 낡은 기술 부채를 실시간으로 후벼파고 있으니 시급히 보안 리팩토링을 당기죠.\""
+    },
+    "daily_pick": {
+      "id": "20261217-p1",
+      "type": "tool",
+      "title": "n8n (네이티브 AI 역량을 갖춘 워크플로우 자동화 플랫폼)",
+      "description": "시각적 빌더와 커스텀 코드를 결합하여 400개 이상의 외부 서비스 연동과 AI 에이전트 작업을 손쉽게 자동화하는 페어코드 기반 플랫폼입니다.",
+      "copy_text": "npx n8n@latest",
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    "lunch_talk": {
+      "quote": "오픈AI가 분당 20달러짜리 최고급 AI 어시스턴트를 내놓은 걸 보면, AI 비용이 싸진 게 아니라 우리가 없으면 일 못 하는 몸이 된 '인공지능 마진콜' 시대가 온 겁니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261217-b1",
+      "tag": "비용 논쟁",
+      "title": "AI 비용은 앞으로 싸질까, 아니면 걷잡을 수 없이 비싸질까?",
+      "context": "챗탑 출시 4주년을 맞아 OpenAI가 분당 20달러에 달하는 고성능 에이전트 기능을 선보이면서 AI 서비스의 지속 가능성과 비용 구조를 두고 개발자 커뮤니티에서 치열한 공방이 벌어졌습니다.",
+      "pro_side": "토큰 당 연산 비용과 하드웨어 효율성이 급상승하고 있어, 결국 시장 경쟁을 통해 AI 유틸리티 비용은 전기세와 하드웨어 비용 수준으로 수렴하며 영원히 저렴할 것입니다.",
+      "con_side": "최첨단 프론티어 모델을 극한까지 밀어붙이는 비용은 기하급수적으로 오르고 있으며, 기업들이 필사적으로 의존하게 만드는 순간 벤더들은 가격 통제권을 쥐고 비용 폭탄을 던질 것입니다.",
+      "comment_count": 428,
+      "source": "Hacker News",
+      "url": "https://thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it"
+    },
+    {
+      "id": "20261217-b2",
+      "tag": "보안 논쟁",
+      "title": "보안 중심 AI 모델의 폐쇄적 접근 제어, 과연 실효성이 있는가?",
+      "context": "구글의 Gemini Titanium 등 최첨단 사이버 방어 모델들이 철저한 화이트리스트 검증과 게이트형 접근 방식을 채택하자, 일반 개발자와 스타트업들이 실무에서 소외된다는 비판이 제기되었습니다.",
+      "pro_side": "악성코드 리버스 엔지니어링이나 침투 테스트 능력이 악의적 해커 악용으로 이어질 위험이 너무 크기 때문에 철저한 신원 검증과 접근 통제는 불가피한 방어선입니다.",
+      "con_side": "실제 웹 애플리케이션을 방어해야 하는 중소기업과 일반 개발자는 접근조차 못 하는데, 정보기관과 대기업만 독점하는 모델이 과연 생태계 전체의 보안을 지킬 수 있는지 의문입니다.",
+      "comment_count": 278,
+      "source": "Hacker News",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense"
+    }
+  ]
+}
