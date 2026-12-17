@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-18",
+  "issue_no": 24,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261218-n1",
+      "category": "BIG NEWS",
+      "title": "미스트랄 5 발표: GPU 1대로 구동하는 95B 나노와 100만 토큰 플래시",
+      "summary": [
+        "미스트랄 AI가 엔비디아와 공동 개발한 차세대 오픈 가중치 모델 Mistral 5 Nano와 Flash를 공식 공개했습니다.",
+        "Nano는 전체 950억 개 파라미터 중 70억 개만 활성화하는 MoE 구조와 MXFP4 양자화로 Hopper GPU 단 1대에서 로컬 구동되며, Flash는 100만 토큰 컨텍스트를 지원합니다.",
+        "데이터 분석 평가에서 43문항 중 41문항을 적중(A등급)시키고 사이버 보안 벤치마크 64점을 기록해, 고가의 상용 API 없이도 사내 인프라에서 커밋 단위 보안 감사와 에이전트 배치가 가능해졌습니다."
+      ],
+      "takeaway": "고성능 온프레미스 에이전트 인프라 비용을 단일 GPU 수준으로 대폭 절감할 기회입니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=39191"
+    },
+    "hot_issue": {
+      "id": "20261218-n2",
+      "title": "앤트로픽, AI 발굴 생물학 가설 공개 및 1억 달러 연구비 지원",
+      "summary": [
+        "앤트로픽이 수천 개 클로드 에이전트로 공공 유전체 데이터를 자율 분석해 8개 염기 단위 유전 암호 등 유망 생물학 가설 수백 건을 선정해 공개했습니다.",
+        "가설 1건당 현금 12만 달러와 10만 달러 클로드 크레딧을 지원하며, 데이터센터 연산 추론을 실제 실험실 검증으로 연결하는 첫 대규모 펀딩 모델을 구축했습니다."
+      ],
+      "takeaway": "에이전트 군집 추론을 활용한 도메인 연구 가설 수립 파이프라인의 실무 유효성이 입증되었습니다.",
+      "source": "Hacker News",
+      "url": "https://anthropic.com/conjectures"
+    },
+    "term_of_day": {
+      "id": "20261218-t1",
+      "term": "MXFP4 (현미경적 4비트 부동소수점 양자화)",
+      "analogy": "대용량 고화질 원본 사진의 필수 윤곽선 정보만 압축해 화질 손상 없이 파일 크기를 1/4로 줄여 보급형 스마트폰 메모리에 담아내는 압축 기술입니다.",
+      "office_line": "회의실 멘트: 이번 사내 보안 에이전트는 MXFP4 양자화 모델로 올려서 단일 GPU 인스턴스에서 메모리 부족 없이 서빙합시다."
+    },
+    "daily_pick": {
+      "id": "20261218-p1",
+      "type": "tool",
+      "title": "Ponytail: 가장 게으른 시니어 개발자처럼 생각하는 에이전트 프롬프트 툴",
+      "description": "불필요한 새 코드를 양산하지 않고 기존 라이브러리와 가장 단순한 추상화를 재사용하도록 강제하는 지침 프롬프트 도구입니다. 에이전트가 만든 불필요한 보일러플레이트 코드를 줄여 유지보수 부하를 원천 차단합니다.",
+      "copy_text": "You are the laziest senior engineer in the room. The best code is the code you never wrote. Before writing any new logic, check if standard libraries or existing abstractions already solve it. Optimize for minimal diff.",
+      "url": "https://github.com/DietrichGebert/ponytail"
+    },
+    "lunch_talk": {
+      "quote": "AI 모델 약관 위반 의심 한 방에 회사 메인 DB와 인증 서버 전체가 닫힐 수 있다면, 단일 클라우드 올인은 기술적 자살 아닐까요?"
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261218-b1",
+      "tag": "논쟁",
+      "title": "제미나이 약관 위반 의심으로 스타트업 GCP 전체 계정 즉시 차단 사태",
+      "context": "스타트업 Canarics가 구글로부터 구체적 소명 절차 없이 제미나이 약관 위반 의심 통보와 함께 GCP 프로젝트 전체가 셧다운되어, 주차장 음성 에이전트와 핵심 DB 접근이 6시간 이상 마비되었습니다.",
+      "pro_side": "불법 악용이나 심각한 약관 위반을 즉각 차단하기 위한 클라우드 벤더의 방어적 자동화 조치는 플랫폼 안전상 불가피합니다.",
+      "con_side": "기업의 생사를 가르는 인프라를 단순 AI API 오남용 의심만으로 사람 검토 없이 정지시킨 것은 플랫폼의 독점적 횡포이며, AI 모델 벤더와 인프라 벤더는 반드시 분리해야 합니다.",
+      "comment_count": 173,
+      "source": "Hacker News",
+      "url": "https://canarics.com/blog/google-suspended-our-gcp-project"
+    },
+    {
+      "id": "20261218-b2",
+      "tag": "논쟁",
+      "title": "앤트로픽의 1억 달러 바이오 가설 펀딩, 과학 혁신인가 새로운 종속인가?",
+      "context": "클로드 에이전트가 도출한 생물학 가설 검증에 앤트로픽이 대규모 보조금을 지원한다고 발표하자, 학계와 오픈소스 커뮤니티에서 데이터센터 기반 과학의 한계를 두고 충돌이 벌어졌습니다.",
+      "pro_side": "AI가 단순 텍스트 생성을 넘어 독창적인 가설 생성 파트너로 진화했으며, 막대한 자본 지원을 통해 기초과학의 실험 검증 주기를 크게 단축할 혁신적 발판입니다.",
+      "con_side": "실제 실험실 연구에 건당 12만 달러 현금 지원은 턱없이 부족하며, 프론티어 AI 연구소들이 학계를 자사 모델의 정당성 입증용 도구로 종속시키는 행태라는 비판이 거셉니다.",
+      "comment_count": 222,
+      "source": "Hacker News",
+      "url": "https://anthropic.com/conjectures"
+    }
+  ]
+}
