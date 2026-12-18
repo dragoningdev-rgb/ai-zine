@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-19",
+  "issue_no": 25,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261219-n1",
+      "category": "BIG NEWS",
+      "title": "Mistral 5 Nano·Flash 출시, 로컬 구동 성능 혁신",
+      "summary": [
+        "미스트랄이 기업용 초고속 경량 모델인 Mistral 5 Nano와 Flash를 새롭게 공개했습니다.",
+        "Nano 모델은 사이버 보안 벤치마크에서 AA 사이버 지수 64점을 기록하며 상시 보안 스캔이 가능한 성능을 입증했습니다.",
+        "상시 커밋 검증과 로컬 실행이 가능해져 기업의 클라우드 API 비용 절감과 실시간 감사 도입이 급물살을 탈 전망입니다."
+      ],
+      "takeaway": "클라우드 API 비용을 아끼고 로컬 보안 검증을 도입할 타이밍입니다.",
+      "source": "Hacker News",
+      "url": "https://mistral.ai/news/mistral-5"
+    },
+    "hot_issue": {
+      "id": "20261219-n2",
+      "title": "GPT-Live-1.2 공개, 실시간 양방향 비디오 스트리밍 지원",
+      "summary": [
+        "오픈에이아이가 실시간 양방향 비디오와 오디오를 동시 처리하는 GPT-Live-1.2를 챗지피티와 API에 전격 도입했습니다.",
+        "사용자가 공유하는 화면과 영상을 실시간으로 보면서 음성으로 즉각 대화하고 미세한 발음 교정까지 완벽히 소화합니다."
+      ],
+      "takeaway": "실시간 비전 기반 음성 에이전트 서비스 개발이 한층 수월해집니다.",
+      "source": "Hacker News",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    },
+    "term_of_day": {
+      "id": "20261219-t1",
+      "term": "풀두펙스 비디오 (Full-Duplex Video)",
+      "analogy": "마치 운전면허 도로주행 시험 중 옆자리에 앉은 베테랑 교관이 내 시선과 조작을 동시에 실시간으로 보며 잔소리해 주는 것과 같습니다.",
+      "office_line": "회의실 멘트: \"이번에 나온 풀두펙스 비디오 모델 덕분에 우리도 실시간 화면 공유 기반 코칭 서비스를 지연 없이 붙일 수 있겠어요.\""
+    },
+    "daily_pick": {
+      "id": "20261219-p1",
+      "type": "tool",
+      "title": "n8n (Native AI Workflow Automation)",
+      "description": "복잡한 비주얼 빌더와 커스텀 코드를 결합해 400개 이상의 외부 앱과 연동하고 네이티브 AI 기능을 즉시 수행할 수 있는 워크플로우 자동화 플랫폼입니다.",
+      "copy_text": "npx n8n@latest",
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    "lunch_talk": {
+      "quote": "요즘 모델들이 너무 자주 바뀌고 벤치마크 점수도 제각각이라, 결국 직접 우리 서비스 레포에 넣고 돌려봐야만 진짜 성능을 알 수 있는 난세가 왔습니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261219-b1",
+      "tag": "논쟁",
+      "title": "외부 AI 벤치마크 점수, 과연 믿고 쓸 수 있는가?",
+      "context": "최신 프론티어 모델들의 성능 편차가 너무 심해져 기존 공개 벤치마크 지표가 실제 업무 환경을 반영하지 못한다는 비판이 제기되었습니다.",
+      "pro_side": "공개 벤치마크는 모델 간 객관적인 기초 체력과 전반적인 성능 추세를 가늠하는 최소한의 이중 안전장치 역할을 한다.",
+      "con_side": "모델들이 너무 뾰족하게 최적화되어 있어 실제 프로덕션 환경에 투입하면 엉뚱한 실수를 하므로 남의 점수는 쓸모가 없다.",
+      "comment_count": 165,
+      "source": "Hacker News",
+      "url": "https://hamel.dev/blog/posts/benchmarks"
+    }
+  ]
+}

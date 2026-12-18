@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "items": [
+    {
+      "id": "20261219-p1",
+      "date": "2026-12-19",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "n8n (Native AI Workflow Automation)",
+      "description": "복잡한 비주얼 빌더와 커스텀 코드를 결합해 400개 이상의 외부 앱과 연동하고 네이티브 AI 기능을 즉시 수행할 수 있는 워크플로우 자동화 플랫폼입니다.",
+      "copy_text": "npx n8n@latest",
+      "office_line": null,
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    {
+      "id": "20261219-t1",
+      "date": "2026-12-19",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "풀두펙스 비디오 (Full-Duplex Video)",
+      "description": "마치 운전면허 도로주행 시험 중 옆자리에 앉은 베테랑 교관이 내 시선과 조작을 동시에 실시간으로 보며 잔소리해 주는 것과 같습니다.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: \"이번에 나온 풀두펙스 비디오 모델 덕분에 우리도 실시간 화면 공유 기반 코칭 서비스를 지연 없이 붙일 수 있겠어요.\"",
+      "url": null
+    },
     {
       "id": "20261218-p1",
       "date": "2026-12-18",
