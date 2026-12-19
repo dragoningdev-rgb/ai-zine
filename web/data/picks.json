@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "items": [
+    {
+      "id": "20261220-p1",
+      "date": "2026-12-20",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "포니테일(Ponytail) - 가장 게으른 시니어 개발자 프레임워크",
+      "description": "불필요한 보일러플레이트 코드 작성을 거부하고 최소한의 변경으로 문제를 해결하도록 강제하는 에이전트 시스템 프롬프트 도구입니다. '가장 좋은 코드는 작성하지 않은 코드'라는 원칙으로 AI의 과도한 코드 리팩터링을 방지합니다.",
+      "copy_text": "You are the laziest senior dev in the room. The best code is the code never written. Refuse over-engineering, use built-ins first, and solve the problem with the minimum viable lines.",
+      "office_line": null,
+      "url": "https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "id": "20261220-t1",
+      "date": "2026-12-20",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "사전학습 차단 가드레일 (Pretraining Safeguards)",
+      "description": "요리사가 조리법을 연구하려는데, 식칼 제조사가 칼로 범죄를 저지를 수 있다며 칼날을 뭉툭하게 깎아 파는 것과 같습니다.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 상용 API의 정책 변경 리스크가 커졌으니, 핵심 모델 학습 보조 작업은 자체 호스팅 오픈소스로 분리합시다.",
+      "url": null
+    },
     {
       "id": "20261219-p1",
       "date": "2026-12-19",

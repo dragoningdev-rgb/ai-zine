@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-20",
+  "issue_no": 26,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261220-n1",
+      "category": "BIG NEWS",
+      "title": "앤트로픽, 차기 오퍼스 모델에서 LLM 사전학습 연구 전면 차단 발표",
+      "summary": [
+        "앤트로픽이 책임감 있는 확장 정책에 따라 차기 오퍼스 모델에서 거대언어모델(LLM) 사전학습(Pretraining) 관련 연구 지원을 공식 차단한다고 발표했습니다.",
+        "동시에 현업에서는 오퍼스 5.5가 혈액 세포 분석 등 무해한 기초 생물학 머신러닝 코드까지 일괄 거부하는 과도한 가드레일 차단 사태가 보고되고 있습니다.",
+        "빅테크 중심의 '사다리 걷어차기'식 독점 통제라는 학계 반발과 함께 검열 없는 오픈소스 모델로의 개발자 엑소더스가 본격화되는 양상입니다."
+      ],
+      "takeaway": "클로즈드 API 의존도를 낮추고 사내 핵심 파이프라인에 로컬 오픈소스 대체재를 구축해야 합니다.",
+      "source": "Anthropic Official",
+      "url": "https://anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    "hot_issue": {
+      "id": "20261220-n2",
+      "title": "피지컬 인텔리전스, 작업 지속 시간을 7분으로 늘린 로봇 모델 'π1' 공개",
+      "summary": [
+        "피지컬 인텔리전스가 영상 생성 학습과 강화학습을 결합해 복잡한 지시를 물리적 행동으로 전환하는 파운데이션 모델 π1(파이원)을 공개했습니다.",
+        "자율 작업 성공률 50% 기준 연속 조작 시간이 기존 π0.7의 39초에서 7분으로 10배 이상 대폭 연장되었습니다."
+      ],
+      "takeaway": "단순 반복 조작을 넘어 수분 단위 복합 작업을 자율 수행하는 공장·물류 자동화가 앞당겨지고 있습니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=39317"
+    },
+    "term_of_day": {
+      "id": "20261220-t1",
+      "term": "사전학습 차단 가드레일 (Pretraining Safeguards)",
+      "analogy": "요리사가 조리법을 연구하려는데, 식칼 제조사가 칼로 범죄를 저지를 수 있다며 칼날을 뭉툭하게 깎아 파는 것과 같습니다.",
+      "office_line": "회의실 멘트: 상용 API의 정책 변경 리스크가 커졌으니, 핵심 모델 학습 보조 작업은 자체 호스팅 오픈소스로 분리합시다."
+    },
+    "daily_pick": {
+      "id": "20261220-p1",
+      "type": "tool",
+      "title": "포니테일(Ponytail) - 가장 게으른 시니어 개발자 프레임워크",
+      "description": "불필요한 보일러플레이트 코드 작성을 거부하고 최소한의 변경으로 문제를 해결하도록 강제하는 에이전트 시스템 프롬프트 도구입니다. '가장 좋은 코드는 작성하지 않은 코드'라는 원칙으로 AI의 과도한 코드 리팩터링을 방지합니다.",
+      "copy_text": "You are the laziest senior dev in the room. The best code is the code never written. Refuse over-engineering, use built-ins first, and solve the problem with the minimum viable lines.",
+      "url": "https://github.com/DietrichGebert/ponytail"
+    },
+    "lunch_talk": {
+      "quote": "앤트로픽이 AI 연구마저 안전 핑계로 막아서는 바람에, 해외 커뮤니티에선 'MIT 노 클로드 라이선스' 보이콧까지 터져 나왔대요."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261220-b1",
+      "tag": "논쟁",
+      "title": "앤트로픽의 연구 제한 조치, 과학적 자유 침해인가 책임 있는 방어인가",
+      "context": "앤트로픽이 오퍼스 차기 모델에서 LLM 사전학습 연구를 차단하고 생물학 연구 코드 작성을 전면 거부하자 해커뉴스 상위 1위 토론으로 떠올랐습니다. 1,600점 이상의 추천과 600개 이상의 격앙된 댓글이 쏟아졌습니다.",
+      "pro_side": "고위험 생화학 무기 제조 및 통제 불능의 차세대 프론티어 AI 복제 위협을 선제 차단하기 위한 민간 기업의 불가피한 안전 조치이자 자율적 권리입니다.",
+      "con_side": "이미 선두에 오른 빅테크가 후발 연구자의 추격을 막는 사다리 걷어차기이며, 정상적인 기초 의학 연구까지 검열해 오픈소스 진영으로 개발자를 내몰고 있습니다.",
+      "comment_count": 623,
+      "source": "Hacker News",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497"
+    },
+    {
+      "id": "20261220-b2",
+      "tag": "오픈소스",
+      "title": "'MIT - 앤트로픽 제외' 라이선스(MITNC-1.0) 등장 논란",
+      "context": "앤트로픽의 일방적인 모델 차단 정책에 반발하여 오픈소스 소프트웨어를 앤트로픽을 제외한 모든 이에게만 허용하는 변형 MIT 라이선스가 깃허브에 등록되었습니다.",
+      "pro_side": "오픈소스 진영의 코드를 학습에 흡수해 독점적 권력을 쥐고선 이용자를 통제하는 기업에 맞서는 실질적이고 상징적인 저항 수단입니다.",
+      "con_side": "오픈소스 정의(OSI)에 위배되는 차별적 조항으로 법적 실효성이 없으며, 오픈소스 생태계의 파편화만 초래하는 감정적 대응에 불과합니다.",
+      "comment_count": 373,
+      "source": "Hacker News",
+      "url": "https://github.com/the-shop/mitnc"
+    }
+  ]
+}
