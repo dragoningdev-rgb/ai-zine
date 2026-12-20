@@ -6,21 +6,21 @@
       "date": "2026-12-21",
       "tag": "#툴",
       "type": "tool",
-      "title": "git-ai-lens (Git 분석 CLI)",
-      "description": "AI 에이전트가 작성한 코드의 14일 생존율과 무한 반복 수정 구간을 추적하는 로컬 분석 도구입니다. API 키 없이 즉시 실행 가능합니다.",
-      "copy_text": "pip install git-ai-lens && git-ai-lens report",
+      "title": "n8n (네이티브 AI 통합 워크플로우 플랫폼)",
+      "description": "400개 이상의 외부 서비스 연동과 커스텀 코드를 결합해 AI 기반 자동화 파이프라인을 구축할 수 있는 오픈 소스 기반 플랫폼입니다.",
+      "copy_text": "npx n8n@latest",
       "office_line": null,
-      "url": "https://news.hada.io/topic?id=39359"
+      "url": "https://github.com/n8n-io/n8n"
     },
     {
       "id": "20261221-t1",
       "date": "2026-12-21",
       "tag": "#신조어",
       "type": "term",
-      "title": "AI 코드 생존율 (Code Survival Rate)",
-      "description": "인턴이 잔뜩 써놓은 서류 중, 선임이 출근해서 다 지우지 않고 살아남은 비율",
+      "title": "에이전틱 하네스 (Agentic Harness)",
+      "description": "AI 에이전트라는 야생마에게 튼튼한 안장과 고삐를 채워 원하는 길로만 달리게 만드는 통제 장치",
       "copy_text": null,
-      "office_line": "회의실 멘트: 이번 스프린트에 AI가 코드를 1만 줄 짰다는데, git-ai-lens로 2주 생존율부터 확인해 보시죠.",
+      "office_line": "회의실 멘트: 모델 성능만 탓하지 말고, 프롬프트와 메모리 구조를 다듬을 에이전틱 하네스부터 정비합시다.",
       "url": null
     },
     {
