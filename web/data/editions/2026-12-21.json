@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-21",
+  "issue_no": 27,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261221-n1",
+      "category": "BIG NEWS",
+      "title": "AI가 짠 코드 2주 생존율 추적 도구 등장",
+      "summary": [
+        "AI 에이전트가 양산하는 코드의 실제 실무 기여도를 검증하는 로컬 Git 분석 CLI 'git-ai-lens'가 공개되었습니다.",
+        "Claude Code, Cursor 등 8개 도구의 코드를 트레일러로 자동 감지해 14일 생존율과 반복 수정 '삽질 핫스팟'을 추적합니다.",
+        "외부 패키지 없이 Python 표준 라이브러리만으로 동작하여 개발팀의 AI 코드 품질 관리 지표로 활용할 수 있습니다."
+      ],
+      "takeaway": "AI가 쏟아내는 코드의 거품을 걷어내고 실무 유지보수성을 객관적으로 측정하세요.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=39359"
+    },
+    "hot_issue": {
+      "id": "20261221-n2",
+      "title": "앤스로픽 모델 접근 제한 논란과 오픈소스 진영의 반발",
+      "summary": [
+        "앤스로픽이 보안과 리스크 관리를 이유로 고성능 모델의 접근을 제한하자, 과학적 자유를 침해한다는 비판과 함께 앤스로픽을 라이선스에서 배제하는 'MITNC-1.0' 운동이 확산되고 있습니다.",
+        "클라우드 API 과다 비용과 잦은 거부 반응에 지친 개발자들은 오픈소스 모델이나 대체 툴킷으로 이탈하는 추세입니다."
+      ],
+      "takeaway": "폐쇄형 프론티어 모델의 정책 리스크에 대비해 오픈소스 전환 카드를 검토해야 합니다.",
+      "source": "Hacker News",
+      "url": "https://github.com/the-shop/mitnc"
+    },
+    "term_of_day": {
+      "id": "20261221-t1",
+      "term": "AI 코드 생존율 (Code Survival Rate)",
+      "analogy": "인턴이 잔뜩 써놓은 서류 중, 선임이 출근해서 다 지우지 않고 살아남은 비율",
+      "office_line": "회의실 멘트: 이번 스프린트에 AI가 코드를 1만 줄 짰다는데, git-ai-lens로 2주 생존율부터 확인해 보시죠."
+    },
+    "daily_pick": {
+      "id": "20261221-p1",
+      "type": "tool",
+      "title": "git-ai-lens (Git 분석 CLI)",
+      "description": "AI 에이전트가 작성한 코드의 14일 생존율과 무한 반복 수정 구간을 추적하는 로컬 분석 도구입니다. API 키 없이 즉시 실행 가능합니다.",
+      "copy_text": "pip install git-ai-lens && git-ai-lens report",
+      "url": "https://news.hada.io/topic?id=39359"
+    },
+    "lunch_talk": {
+      "quote": "AI 덕분에 혼자서도 제품을 다 만드는 시대가 되었지만, 결국 2주 뒤에 살아남는 코드를 선별하는 안목이 진짜 개발자의 실력이 되겠네요."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261221-b1",
+      "tag": "라이선스 논쟁",
+      "title": "특정 기업만 배제하는 '반(反)앤스로픽' 오픈소스 라이선스",
+      "context": "앤스로픽의 엄격한 모델 검열과 사용 제한에 반발한 개발자들이 특정 기업(Anthropic, PBC)만 소스코드 사용을 금지하는 MITNC-1.0 라이선스를 공개했습니다.",
+      "pro_side": "오픈소스 정신을 검열과 폐쇄성으로 억압하는 거대 AI 기업에 맞서는 정당한 개발자들의 항의 표명입니다.",
+      "con_side": "OSI 오픈소스 정의에 정면으로 위배되며, 법적 구속력보다 감정적 성명에 불과해 혼란만 가중시킵니다.",
+      "comment_count": 497,
+      "source": "Hacker News",
+      "url": "https://github.com/the-shop/mitnc"
+    },
+    {
+      "id": "20261221-b2",
+      "tag": "비용 및 효율",
+      "title": "치솟는 프론티어 모델 API 비용, 과연 값어치를 하는가?",
+      "context": "최신 고성능 모델의 API 사용료와 월 구독 비용이 급증하면서, 일상적인 개발 업무에 프론티어 모델을 쓰는 것이 경제적 타당성이 있는지 갑론을박이 벌어졌습니다.",
+      "pro_side": "복잡한 아키텍처 설계와 디버깅 시간을 극적으로 줄여주므로, 개발자 인건비 대비 압도적인 비용 절감 효과가 있습니다.",
+      "con_side": "단순 코딩이나 결정론적 시스템 구축에 비싼 프론티어 모델을 쓰는 것은 예산 낭비이며, 오픈소스 모델로도 충분합니다.",
+      "comment_count": 429,
+      "source": "Hacker News",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html"
+    }
+  ]
+}

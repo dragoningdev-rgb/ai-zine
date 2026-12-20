@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-21",
   "items": [
+    {
+      "id": "20261221-p1",
+      "date": "2026-12-21",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "git-ai-lens (Git 분석 CLI)",
+      "description": "AI 에이전트가 작성한 코드의 14일 생존율과 무한 반복 수정 구간을 추적하는 로컬 분석 도구입니다. API 키 없이 즉시 실행 가능합니다.",
+      "copy_text": "pip install git-ai-lens && git-ai-lens report",
+      "office_line": null,
+      "url": "https://news.hada.io/topic?id=39359"
+    },
+    {
+      "id": "20261221-t1",
+      "date": "2026-12-21",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "AI 코드 생존율 (Code Survival Rate)",
+      "description": "인턴이 잔뜩 써놓은 서류 중, 선임이 출근해서 다 지우지 않고 살아남은 비율",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 이번 스프린트에 AI가 코드를 1만 줄 짰다는데, git-ai-lens로 2주 생존율부터 확인해 보시죠.",
+      "url": null
+    },
     {
       "id": "20261220-p1",
       "date": "2026-12-20",
