@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "items": [
+    {
+      "id": "20261222-p1",
+      "date": "2026-12-22",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "Google Antigravity 모바일 네이티브 앱",
+      "description": "스마트폰에서 원격 AI 에이전트의 코딩 및 워크플로우 작업을 실시간으로 모니터링하고 터미널 명령어 승인·거부를 처리할 수 있는 도구입니다.",
+      "copy_text": "npx antigravity-remote --connect-repo",
+      "office_line": null,
+      "url": "https://news.hada.io/topic?id=39456"
+    },
+    {
+      "id": "20261222-t1",
+      "date": "2026-12-22",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "에이전트 스킬 (Agent Skills)",
+      "description": "AI 비서에게 사내 특정 업무를 맡기려고 인터넷에서 아무나 만든 '매뉴얼 수첩'을 통째로 쥐여주는 것",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 외부 스킬 마켓에서 검증 안 된 패키지 가져다 쓰면 악성코드 심길 수 있으니 당분간 항상 승인(Always Ask) 옵션 켜둡시다.",
+      "url": null
+    },
     {
       "id": "20261221-p1",
       "date": "2026-12-21",

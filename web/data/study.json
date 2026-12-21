@@ -1,6 +1,42 @@
 {
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "items": [
+    {
+      "id": "study-20261222-cs-http-cache",
+      "topic_id": "cs-http-cache",
+      "date": "2026-12-22",
+      "category": "CS잡학",
+      "read_time_min": 4,
+      "title": "왜 분명 배포했는데 사용자 폰에는 옛날 화면이 뜰까? HTTP 캐시 & ETag",
+      "hook": "야심 차게 긴급 패치를 배포하고 퇴근했는데, 다음 날 오전 CS팀으로부터 \"고객님들 화면이 옛날 그대로인데요?\"라는 무시무시한 연락을 받아본 적 있으신가요?",
+      "analogy_summary": "HTTP 캐시는 매번 도서관에 책을 빌리러 가는 대신, 책상 위에 복사본을 복사해두고 보는 '나만의 개인 독서실 책상'입니다.",
+      "sections": [
+        {
+          "heading": "no-cache와 no-store, 이름에 속지 마라",
+          "body": "많은 개발자들이 'no-cache'라는 이름만 보고 캐시를 아예 저장하지 않는다고 오해하곤 합니다. 하지만 no-cache는 캐시를 저장하되, 사용할 때마다 서버에게 \"나 이거 써도 되니?\"라며 묻는 검문소 같은 녀석입니다. 반면 정말로 브라우저에 어떤 흔적도 남기지 않고 싶다면 로컬 디스크나 메모리 저장을 원천 차단하는 'no-store'를 사용해야 합니다."
+        },
+        {
+          "heading": "ETag와 304 Not Modified의 우아한 대화",
+          "body": "매번 서버에 전체 데이터를 요청하면 네트워크가 낭비되므로, 브라우저는 파일의 지문인 ETag(지문 해시값)를 기억해둡니다. 서버에 다시 요청할 때 \"내 ETag는 이거야\"라고 보내면, 서버는 데이터가 안 바뀐 경우 몸집 큰 본문 대신 \"304 Not Modified\" 상태 코드만 툭 던져줍니다. 덕분에 바이트 전송량을 아끼고 화면은 번개같이 렌더링될 수 있습니다."
+        },
+        {
+          "heading": "프론트엔드 배포의 구원투수, 캐시 버스팅",
+          "body": "브라우저나 CDN이 대문짝만하게 캐시를 걸어두면 서버에서 코드를 바꿔도 사용자는 구버전 자바스크립트를 붙들고 있게 됩니다. 이를 해결하기 위해 빌드 시점에 파일명에 해시값을 붙이거나(예: main.a1b2c3.js), 쿼리 스트링을 다르게 만드는 '캐시 버스팅' 기법을 씁니다. 파일명이 바뀌니 브라우저는 새로운 파일로 인식해 무조건 최신 버전을 다운로드하게 되는 것입니다."
+        }
+      ],
+      "takeaway": "캐시 설정을 짤 때는 브라우저와 CDN이 내 의도대로 파일을 갱신하도록 no-cache와 ETag, 그리고 빌드 해시의 역할을 명확히 구분하자.",
+      "quiz": {
+        "question": "브라우저가 캐시를 로컬에 저장하되, 사용할 때마다 반드시 서버에 변경 여부를 검증(Revalidation)하도록 지시하는 응답 헤더 값은 무엇인가요?",
+        "options": [
+          "Cache-Control: no-store",
+          "Cache-Control: no-cache",
+          "Cache-Control: immutable"
+        ],
+        "answer_index": 1,
+        "explanation": "no-cache는 캐시 저장을 허용하지만 사용 전 서버 검증을 강제하고, no-store는 저장 자체를 금지합니다."
+      },
+      "source_hint": "RFC 9111 HTTP Caching"
+    },
     {
       "id": "study-20261221-vc-rules-and-skills",
       "topic_id": "vc-rules-and-skills",

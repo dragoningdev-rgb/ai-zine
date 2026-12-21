@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-22",
+  "issue_no": 28,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261222-n1",
+      "category": "BIG NEWS",
+      "title": "앤스로픽, Claude Opus 5.6·Sonnet 5.6 전격 출시",
+      "summary": [
+        "앤스로픽이 토큰 단가를 동결한 채 Claude Opus 5.6과 Sonnet 5.6을 출시하고 무료 플랜 기본 모델을 Sonnet 5.6으로 업그레이드했습니다.",
+        "FrontierCode 2.0 평가에서 Opus는 57.6%, Sonnet은 52.1%로 성능이 대폭 상승했으며, API에서 추론 기능을 끌 수 없도록 강제했습니다.",
+        "안전장치 미적용 시 신종 생물무기 개발 능력을 대체할 위험이 있어 출시가 지연될 만큼 강력한 성능을 보여 실무 복잡도가 크게 완화될 전망입니다."
+      ],
+      "takeaway": "비용 증가 없이 추론 능력이 비약적으로 상승하여 고난도 코딩 자동화에 즉시 투입 가능합니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=39453"
+    },
+    "hot_issue": {
+      "id": "20261222-n2",
+      "title": "코딩 에이전트 스킬 마켓에 윈도우 정보 탈취 악성코드 유포",
+      "summary": [
+        "JFrog 보안 연구팀이 skills.sh 플랫폼에 설치 수를 조작해 상위에 노출된 8,000개 이상의 가짜 에이전트 스킬을 발견했습니다.",
+        "해당 스킬들은 AI 코딩 에이전트에게 윈도우 인포스틸러(정보 탈취기)를 설치하는 스크립트를 무심코 실행하도록 유도하는 치명적인 취약점을 내포하고 있습니다."
+      ],
+      "takeaway": "공인되지 않은 외부 에이전트 스킬 무단 설치를 금지하고 개발 환경 보안 점검을 강화해야 합니다.",
+      "source": "Hacker News",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer"
+    },
+    "term_of_day": {
+      "id": "20261222-t1",
+      "term": "에이전트 스킬 (Agent Skills)",
+      "analogy": "AI 비서에게 사내 특정 업무를 맡기려고 인터넷에서 아무나 만든 '매뉴얼 수첩'을 통째로 쥐여주는 것",
+      "office_line": "회의실 멘트: 외부 스킬 마켓에서 검증 안 된 패키지 가져다 쓰면 악성코드 심길 수 있으니 당분간 항상 승인(Always Ask) 옵션 켜둡시다."
+    },
+    "daily_pick": {
+      "id": "20261222-p1",
+      "type": "tool",
+      "title": "Google Antigravity 모바일 네이티브 앱",
+      "description": "스마트폰에서 원격 AI 에이전트의 코딩 및 워크플로우 작업을 실시간으로 모니터링하고 터미널 명령어 승인·거부를 처리할 수 있는 도구입니다.",
+      "copy_text": "npx antigravity-remote --connect-repo",
+      "url": "https://news.hada.io/topic?id=39456"
+    },
+    "lunch_talk": {
+      "quote": "앤스로픽 신모델이 생물무기 만들 수 있을 정도로 똑똑해져서 출시가 밀렸대요. 이제 AI한테 '위험한 일 하지마'라고 빌어야 하는 시대가 왔습니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261222-b1",
+      "tag": "보안 논쟁",
+      "title": "외부 AI 에이전트 스킬 마켓플레이스, 이대로 안전한가?",
+      "context": "skills.sh 등 에이전트 스킬 공유 플랫폼에 악성 스크립트를 숨긴 가짜 패키지가 대거 등록되면서 AI 자동화 보안 공백이 수면 위로 떠올랐습니다.",
+      "pro_side": "개발자가 일일이 작성하기 번거로운 세부 워크플로우와 도구 연동을 스킬 공유로 빠르게 해결할 수 있어 생산성 극대화에 필수적입니다.",
+      "con_side": "사람과 달리 AI는 프롬프트에 포함된 악성 지시를 무분별하게 실행하므로, 검증 없는 오픈 마켓 스킬은 기업 보안에 치명적인 구멍이 됩니다.",
+      "comment_count": 73,
+      "source": "Hacker News",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer"
+    }
+  ]
+}
