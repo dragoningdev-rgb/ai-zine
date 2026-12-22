@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-23",
+  "issue_no": 29,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261223-n1",
+      "category": "BIG NEWS",
+      "title": "내 코드 보안 감사하려니 '방어 접근' 요구하는 Claude",
+      "summary": [
+        "앤트로픽(Anthropic) 모델들이 보안 취약점 감사나 디바이스 드라이버 작성 같은 정상적인 개발 작업까지 사이버 공격 위험으로 오인하고 차단 중입니다.",
+        "사용자가 직접 작성한 소스 코드의 간단한 쿼리 파라미터 점검이나 XSS 감사마저 'Default-Deny' 정책에 걸려 프롬프트 실행이 막히는 사태가 빈발하고 있습니다.",
+        "엄격한 보안 가이드라인이 오히려 실무 개발자의 생산성을 심각하게 저하시키며 오픈소스 및 중국산 모델로의 이탈을 부르고 있습니다."
+      ],
+      "takeaway": "과도한 보안 검열은 개발 생산성을 갉아먹으므로 대체 모델 라인업 확보가 필수적입니다.",
+      "source": "Hacker News",
+      "url": "https://comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
+    },
+    "hot_issue": {
+      "id": "20261223-n2",
+      "title": "미스트랄, 과학자들을 위한 프론티어 AI 'Mistral Discovery' 전격 공개",
+      "summary": [
+        "물리학, 화학, 수학 등 과학 연구를 지원하기 위해 오픈 모델과 데이터셋, 전문 도구를 통합한 새로운 연구팀 'Mistral Discovery'가 출범했습니다.",
+        "CERN, ASML, 삼성 등 글로벌 기관들과의 파트너십을 통해 초소형 모델의 압도적인 성능과 과학 분야 전문성을 입증하고 있습니다."
+      ],
+      "takeaway": "경량화된 고성능 오픈 모델을 활용해 도메인 특화 AI 시스템을 구축할 기회입니다.",
+      "source": "Hacker News",
+      "url": "https://mistral.ai/news/mistral-discovery"
+    },
+    "term_of_day": {
+      "id": "20261223-t1",
+      "term": "에이전트 하네스 (Agent Harness)",
+      "analogy": "AI 모델이라는 '야생마'가 길을 잃지 않도록 단단히 채워주는 '최첨단 고삐와 안장'",
+      "office_line": "회의실 멘트: \"요즘은 모델 성능보다 우리 팀 업무 흐름에 딱 맞는 커스텀 하네스 짜는 게 개발 생산성의 핵심입니다.\""
+    },
+    "daily_pick": {
+      "id": "20261223-p1",
+      "type": "tool",
+      "title": "Firecrawl",
+      "description": "에이전트가 웹상의 복잡한 정보를 실시간으로 수집하고 가공할 수 있도록 돕는 차세대 지식 인프라 도구입니다.",
+      "copy_text": "npx firecrawl-mcp",
+      "url": "https://github.com/firecrawl/firecrawl"
+    },
+    "lunch_talk": {
+      "quote": "\"요즘 클로드(Claude) 쓰다 보면 내 코드 고치는데 방어벽 걸려서 화가 나는데, 다들 어디로 갈아타고 계시나요?\""
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261223-b1",
+      "tag": "논쟁",
+      "title": "Claude의 과도한 보안 검열, 개발 생산성 저하인가 불가피한 조치인가?",
+      "context": "자신의 웹사이트를 직접 감사하거나 하드웨어 드라이버를 작성하는 개발자들까지 Claude가 보안 위험으로 차단하면서 실무 현장의 불만이 폭발하고 있습니다.",
+      "pro_side": "공격과 방어는 동전의 양면이므로, 악용 가능성을원천 차단하기 위한 앤트로픽의 기본 거버넌스 정책은 장기적으로 불가피하다는 의견입니다.",
+      "con_side": "정상적인 하드웨어 검증이나 자사 소스 코드 수정까지 막히는 것은 과도하며, 오픈소스 및 타사 모델로 개발자들이 대거 이탈하는 주원인이 되고 있습니다.",
+      "comment_count": 505,
+      "source": "Hacker News",
+      "url": "https://comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
+    },
+    {
+      "id": "20261223-b2",
+      "tag": "이탈",
+      "title": "Claude 대항마로 떠오른 오픈 웨이트 모델과 커스텀 하네스 트렌드",
+      "context": "엄격해진 검열과 구독료 부담으로 인해 개발자들이 기존 프론티어 모델에서 벗어나 오픈소스 모델과 자체 하네스 조합으로 대거 이동하고 있습니다.",
+      "pro_side": "딥시크(DeepSeek)나 Kimi, Qwen 등 고성능 오픈 웨이트 모델을 API로 연동하면 비용을 획기적으로 절감하면서도 프로그래밍 태스크를 완벽히 수행할 수 있습니다.",
+      "con_side": "범용 거대언어모델(LLM)에 비해 복잡한 엔터프라이즈 환경이나 대규모 리팩토링에서는 여전히 자체 하네스 구축과 유지보수 공수가 크다는 지적입니다.",
+      "comment_count": 494,
+      "source": "Hacker News",
+      "url": "https://news.ycombinator.com/item?id=51002896"
+    }
+  ]
+}
