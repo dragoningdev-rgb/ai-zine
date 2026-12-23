@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-24",
   "items": [
+    {
+      "id": "20261224-p1",
+      "date": "2026-12-24",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "MesmerTools 브라우저 기반 초경량 TTS 생성기",
+      "description": "서버 통신 없이 브라우저 내에서 10가지 자연스러운 음성을 즉시 합성하는 0.74MB 크기의 초경량 오프라인 TTS 도구입니다.",
+      "copy_text": "npx @mesmertools/tts-cli --input=\"안녕하세요, 오늘 출근길 AI 매거진입니다.\" --output=audio.wav",
+      "office_line": null,
+      "url": "https://news.hada.io/topic?id=39579"
+    },
+    {
+      "id": "20261224-t1",
+      "date": "2026-12-24",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "MoE (Mixture-of-Experts)",
+      "description": "도서관에 분야별 전문가 10명을 대기시켜 놓고, 질문이 들어오면 가장 잘 아는 전문가 2명만 호출해서 답변을 완성하는 협업 시스템",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 이번에 도입할 모델은 MoE 구조라 전체 파라미터는 커도 실제 연산량은 적어서 추론 비용을 아낄 수 있습니다.",
+      "url": null
+    },
     {
       "id": "20261223-p1",
       "date": "2026-12-23",
