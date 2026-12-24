@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-25",
+  "issue_no": 31,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261225-n1",
+      "category": "BIG NEWS",
+      "title": "젠슨 황 \"NVIDIA, 이제 프런티어 AI 모델 기업으로 전환한다\"",
+      "summary": [
+        "NVIDIA CEO 젠슨 황이 복귀 후 첫 인터뷰에서 AI 모델 직접 개발 및 서비스 진출을 공식 선언했습니다.",
+        "단순 하드웨어 판매를 넘어 칩을 임대하는 구독 모델(HaaS)로 전환하고, 자체 프런티어 모델을 확보하겠다고 밝혔습니다.",
+        "기존 고객사인 오픈AI 및 앤스로픽과의 경쟁 구도가 본격화되면서 AI 인프라 시장 전반에 거대한 지각변동이 예고됩니다."
+      ],
+      "takeaway": "클라우드·AI 인프라 수급 전략 전면 재검토가 필요합니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=39635"
+    },
+    "hot_issue": {
+      "id": "20261225-n2",
+      "title": "26B 추론 모델을 4.8GB로 압축한 'Neutrino-2' 등장",
+      "summary": [
+        "대형 루프 추론 모델을 11배 압축해 4.8GB만으로 원본 정확도의 98.8%를 유지하는 Neutrino-2가 공개되었습니다.",
+        "팬리스 16GB 맥북 에어에서 초당 100토큰 이상의 속도를 내며 로컬 AI 구동의 효율성을 극적으로 끌어올렸습니다."
+      ],
+      "takeaway": "온디바이스 AI 서비스 구축 시 하드웨어 비용 부담이 대폭 줄어듭니다.",
+      "source": "Hacker News",
+      "url": "https://fermionresearch.com/research/neutrino-2"
+    },
+    "term_of_day": {
+      "id": "20261225-t1",
+      "term": "프런티어 AI 모델 (Frontier AI Model)",
+      "analogy": "기존 AI들이 중고등학교 참고서 수준이라면, 전인미답의 영역을 개척하는 최상위 서울대 연구실 소속 초지능.",
+      "office_line": "회의실 멘트: \"우리 이번 프로젝트에 쓸 LLM, 굳이 오픈AI 쓸 필요 없이 젠슨 황이 판 흔드는 프런티어 모델 동향도 주시해 보죠.\""
+    },
+    "daily_pick": {
+      "id": "20261225-p1",
+      "type": "tool",
+      "title": "SILLOG (실록) - Mac 작업 기록 업무 그래프 연결 앱",
+      "description": "맥에서 사용한 앱, 웹페이지, 화면 텍스트 및 AI 코딩 도구의 작업 기록을 자동으로 수집해 5분 단위 업무 그래프로 묶어주는 앱입니다. MCP(Model Context Protocol)를 통해 ChatGPT나 Claude 데스크톱에 바로 연결해 맥락을 공유할 수 있습니다.",
+      "copy_text": "npx @modelcontextprotocol/server-silog",
+      "url": "https://news.hada.io/topic?id=39633"
+    },
+    "lunch_talk": {
+      "quote": "NVIDIA가 칩 판매를 줄이고 임대와 직접 모델 개발로 방향을 틀었습니다. 고객이었던 빅테크들과의 전면전이 시작되겠네요."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261225-b1",
+      "tag": "논쟁",
+      "title": "NVIDIA의 하드웨어 임대 및 프런티어 모델 진출, 생태계 독인가 약인가",
+      "context": "젠슨 황이 향후 칩 판매 대신 구독(HaaS) 모델 도입과 프런티어 AI 모델 직접 개발을 선언하면서, 개발자 커뮤니티에서 빅테크와의 파트너십 균열 우려와 새로운 경쟁 구도에 대한 기대가 엇갈리고 있습니다.",
+      "pro_side": "오픈AI와 앤스로픽 중심의 폐쇄적인 생태계에 강력한 대항마가 생기며, 고성능 모델의 가격 경쟁력이 높아질 것이다.",
+      "con_side": "과거 3dfx 사례처럼 기존 고객사와 경쟁하게 되면서 결국 독점력 강화와 개발자 종속성만 심화될 위험이 크다.",
+      "comment_count": 615,
+      "source": "Hacker News",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+    },
+    {
+      "id": "20261225-b2",
+      "tag": "이슈",
+      "title": "코딩 AI 벤치마크 점수는 같지만 사용자 체감이 천차만별인 이유",
+      "context": "Gemini Neon과 Claude Opus가 코딩 벤치마크에서는 유사한 점수를 기록하지만, 실제 개발자들이 체감하는 사용성과 업무 피로도에서 큰 차이를 보이면서 LLM 평가 지표의 실효성 논란이 가중되고 있습니다.",
+      "pro_side": "단순 정답률보다 과도한 스코프 확장(Scope overreach)을 줄이고 개발자의 의도를 존중하는 에이전트 UX가 실무 생산성에 훨씬 중요하다.",
+      "con_side": "복잡하고 고도의 아키텍처 설계가 필요한 작업에서는 여전히 최고 벤치마크 모델의 미세한 지능 차이가 결과물을 가른다.",
+      "comment_count": 188,
+      "source": "Hacker News",
+      "url": "https://devin.ai/blog/neon-vs-opus"
+    }
+  ]
+}
