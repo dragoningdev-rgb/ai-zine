@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "items": [
+    {
+      "id": "20261226-p1",
+      "date": "2026-12-26",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "Inference Cooperative",
+      "description": "회원이 공유 인프라의 운영 방침을 함께 결정하고 비용을 분담하는 윤리적·탈중앙형 AI 추론 서비스 플랫폼입니다.",
+      "copy_text": "curl -s https://docs.inference.coop/api/v1/health",
+      "office_line": null,
+      "url": "https://docs.inference.coop"
+    },
+    {
+      "id": "20261226-t1",
+      "date": "2026-12-26",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "재귀적 자기 개선 (RSI, Recursive Self-Improvement)",
+      "description": "AI가 스스로 숙제 검사를 하고 오답 노트를 만들어 다음 날에는 더 완벽한 인간으로 진화하는 무한 루프",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 이번 에이전트 고도화 프로젝트에 RSI 구조를 도입하면 프롬프트 엔지니어링 공수가 절반으로 줄어들 것 같습니다.",
+      "url": null
+    },
     {
       "id": "20261225-p1",
       "date": "2026-12-25",
