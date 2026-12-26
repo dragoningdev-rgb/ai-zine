@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "items": [
+    {
+      "id": "20261227-p1",
+      "date": "2026-12-27",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "Firecrawl",
+      "description": "에이전트를 웹과 방대한 데이터베이스에 연결하여 실시간 정보 수집 능력을 극대화해 주는 지식 인프라 도구입니다.",
+      "copy_text": "npx firecrawl-mcp",
+      "office_line": null,
+      "url": "https://github.com/firecrawl/firecrawl"
+    },
+    {
+      "id": "20261227-t1",
+      "date": "2026-12-27",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "에이전트 하네스 (Agent Harness)",
+      "description": "AI 모델이라는 난폭한 야생마에게 튼튼한 안장과 고삐를 채워 원하는 길로 달리게 만드는 제어 장치",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 이번 스프린트에서는 에이전트 하네스 구조를 개선해서 할루시네이션 범위를 통제해 보시죠.",
+      "url": null
+    },
     {
       "id": "20261226-p1",
       "date": "2026-12-26",
