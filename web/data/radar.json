@@ -1,80 +1,80 @@
 {
-  "updated_at": "2026-12-21",
-  "week_label": "2026년 12월 3주차",
+  "updated_at": "2026-12-28",
+  "week_label": "2026년 12월 4주차",
   "source": "GitHub Search API · OpenRouter · HuggingFace Official Orgs",
   "github_trending_top5": [
     {
       "rank": 1,
       "name": "morluto/rea",
-      "description": "바이너리부터 앱 동작까지 AI로 완전 해부하는 리버스 엔지니어링 프레임워크",
+      "description": "앱과 바이너리까지 역공학해 코딩 에이전트에 지식을 주입하는 도구",
       "detail_summary": {
-        "what_how": "사용자가 보고 있는 앱이나 웹사이트의 기능을 코딩 에이전트가 바이너리 수준까지 내부를 들여다보고 분석해 동일한 코드로 재구현해주는 도구입니다.",
-        "reactions": "클로드 같은 LLM을 활용해 레거시 바이너리를 순식간에 포팅했다는 열광적인 후기가 있는 반면, 자극적인 네이밍에 비해 복잡한 대규모 시스템 분석에는 한계가 있을 것이라는 회의론도 존재합니다.",
-        "use_case": "오래된 레거시 바이너리의 소스코드가 없을 때, 분석 및 마이그레이션을 AI로 빠르게 해결하고 싶을 때 유용합니다.",
+        "what_how": "코딩 에이전트가 로컬 소프트웨어나 바이너리 구조를 직접 뜯어보고 동작 방식을 파악한 뒤 유사한 기능을 구현할 수 있게 돕는 역공학 에이전트 프레임워크입니다.",
+        "reactions": "복잡한 난독화 코드나 바이너리를 LLM이 능숙하게 분석해 낸다는 점에 열광하는 반면, 보안 무력화 및 서버사이드 우회의 한계에 대한 우려도 공존합니다.",
+        "use_case": "오래된 레거시 바이너리 마이그레이션이나 비공식 API 구조를 파악해야 할 때 유용합니다.",
         "what": null,
         "how": null
       },
-      "weekly_stars": 505587,
+      "weekly_stars": 512639,
       "language": "TypeScript",
       "url": "https://github.com/morluto/rea"
     },
     {
       "rank": 2,
       "name": "openclaw/openclaw",
-      "description": "내 기기와 채팅 채널에서 직접 동작하는 오픈소스 자율형 AI 어시스턴트",
+      "description": "내 기기와 채팅 채널을 연동해 스스로 일하는 오픈소스 AI 어시스턴트",
       "detail_summary": {
-        "what_how": "로컬 컴퓨터와 스마트폰, 그리고 Discord나 Slack 등 사용자가 이미 쓰는 채팅 채널을 연동해 멀티플랫폼 환경에서 동작하는 개인 맞춤형 AI 게이트웨이입니다.",
-        "reactions": "팀 단위로 도입해 보았으나 멀티테넌트 구조의 부재와 보안 이슈로 실망했다는 혹평이 지배적이며, 샌드박스 처리 시 효용성이 떨어진다는 지적도 나옵니다.",
-        "use_case": "개인 기기에서 사내 메신저와 연동해 반복적인 업무를 처리하는 로컬 전용 AI 비서를 구축할 때 활용할 수 있습니다.",
+        "what_how": "로컬 컴퓨터에서 실행되면서 Discord, Slack, iMessage 등 다양한 메신저 채널과 연동되어 사용자의 장치를 직접 제어하고 작업을 수행하는 오픈소스 AI 에이전트 게이트웨이입니다.",
+        "reactions": "에이전트가 내 기기 전체에 접근하는 무모함과 잠재적 보안 위험성에 경계심을 표하는 반응이 많으며, 멀티테넌트 환경 지원 부족이 아쉽다는 의견이 있습니다.",
+        "use_case": "개인 로컬 환경에서 여러 메신저를 오가며 반복적인 잡다한 자동화 업무를 처리할 때 적합합니다.",
         "what": null,
         "how": null
       },
-      "weekly_stars": 396530,
+      "weekly_stars": 396926,
       "language": "TypeScript",
       "url": "https://github.com/openclaw/openclaw"
     },
     {
       "rank": 3,
       "name": "mattpocock/skills",
-      "description": "실무 엔지니어가 매일 쓰는 작고 모듈화된 AI 에이전트 스킬 모음",
+      "description": "실제 엔지니어가 매일 쓰는 가볍고 조합 가능한 에이전트 스킬셋",
       "detail_summary": {
-        "what_how": "거대하고 복잡한 개발 프로세스 프레임워크 대신, 실제 실무에서 검증된 작고 독립적인 스킬 파일들을 프로젝트에 직접 복사해 어떤 모델과도 조합해 쓸 수 있도록 만든 플러그인입니다.",
-        "reactions": "비주얼 코딩이나 막무가내식 AI 활용에 지친 실무 개발자들로부터 '제대로 된 엔지니어링 접근법'이라며 큰 공감과 지지를 얻고 있습니다.",
-        "use_case": "Claude Code나 GitHub Copilot 등 기존 AI 에이전트의 코드 리뷰 및 구현 정확도를 실무 수준으로 끌어올리고 싶을 때 적합합니다.",
+        "what_how": "복잡한 워크플로 전체를 강제하는 대신, 실제 엔지니어링 환경에서 검증된 작고 유연한 에이전트 스킬 파일들을 프로젝트에 복사해 조합해서 사용하는 플러그인 모음입니다.",
+        "reactions": "비대하고 제어하기 힘든 기존 AI 프로세스 프레임워크와 달리 작고 실용적이라 커스텀하기 좋다는 호평이 주를 이룹니다.",
+        "use_case": "Claude Code나 GitHub Copilot 등 기존 코딩 에이전트의 실무 생산성을 세밀하게 끌어올리고 싶을 때 활용하기 좋습니다.",
         "what": null,
         "how": null
       },
-      "weekly_stars": 353772,
+      "weekly_stars": 358551,
       "language": "Shell",
       "url": "https://github.com/mattpocock/skills"
     },
     {
       "rank": 4,
       "name": "obra/superpowers",
-      "description": "에이전트가 코딩 전 스펙을 정의하고 TDD를 수행하게 만드는 개발 방법론",
+      "description": "엄격한 TDD와 설계 검증을 거치는 에이전트 소프트웨어 개발 방법론",
       "detail_summary": {
-        "what_how": "코딩 에이전트가 무작정 코드를 짜는 대신 먼저 사용자와 대화하며 스펙을 정의하고, 엄격한 레드/그린 TDD와 서브에이전트 협업 프로세스를 거쳐 구현하도록 강제하는 에이전트 방법론입니다.",
-        "reactions": "단순한 AI 거품이나 겉핥기식 도구가 아니라 실제로 체계적인 소프트웨어 개발을 돕는 실질적인 프레임워크라는 호평이 주를 이룹니다.",
-        "use_case": "AI 에이전트가 엉뚱한 코드를 난발하지 않고 철저한 설계와 테스트 기반으로 견고한 기능을 구현하게 만들고 싶을 때 사용합니다.",
+        "what_how": "코딩 에이전트가 무작정 코드를 작성하는 대신 철저한 설계 명세 작성, 구현 계획 수립, 서브에이전트 기반의 레드/그린 TDD 검증 과정을 거치도록 강제하는 에이전트 방법론 프레임워크입니다.",
+        "reactions": "단순한 'AI 장사치' 성 도구들과 달리 실질적인 소프트웨어 공학 원칙을 에이전트에 녹여내어 신뢰할 만하다는 찬사가 이어지고 있습니다.",
+        "use_case": "AI 코딩 에이전트가 엉뚱한 코드를 싸지르고 테스트를 누락하는 고질적인 문제를 잡고 싶을 때 도입하기 좋습니다.",
         "what": null,
         "how": null
       },
-      "weekly_stars": 341290,
+      "weekly_stars": 344503,
       "language": "Shell",
       "url": "https://github.com/obra/superpowers"
     },
     {
       "rank": 5,
       "name": "affaan-m/ECC",
-      "description": "계획·검증·리뷰 시스템으로 AI 에이전트 성능을 극대화하는 최적화 프레임워크",
+      "description": "계획·테스트·회고 루프를 통해 코딩 에이전트 성능을 극대화하는 시스템",
       "detail_summary": {
-        "what_how": "AI 에이전트가 코드를 작성하기 전 반드시 계획을 세우고, 테스트로 변경 사항을 검증하며, 스스로 코드를 리뷰하고 학습한 내용을 재사용 가능한 스킬로 축적하는 종합 엔지니어링 시스템입니다.",
-        "reactions": "다양한 AI 하네스(Claude Code, Cursor 등)와 연동하여 에이전트의 작업 성공률을 눈에 띄게 높여준다는 개발자들의 긍정적인 피드백이 이어지고 있습니다.",
-        "use_case": "AI 코딩 툴을 사용할 때 매번 맥락이 끊기거나 실수가 반복되는 문제를 체계적으로 보완하고 싶을 때 유용합니다.",
+        "what_how": "계획 수립, 테스트 검증, 자체 코드 리뷰, 반복 학습을 통한 스킬 축적 등 에이전트가 체계적인 엔지니어링 루프를 돌 수 있도록 지원하는 하네스 성능 최적화 시스템입니다.",
+        "reactions": "다양한 코딩 에이전트(Claude Code, Cursor 등) 환경에서 단일 개발자가 주도하면서도 강력한 훅(hook) 기반의 자동 검증 기능을 제공하여 큰 기대를 모으고 있습니다.",
+        "use_case": "에이전트가 실무에서 작성한 코드의 품질을 높이고 반복되는 작업 패턴을 재사용 가능한 스킬로 만들고 싶을 때 유용합니다.",
         "what": null,
         "how": null
       },
-      "weekly_stars": 325711,
+      "weekly_stars": 330367,
       "language": "JavaScript",
       "url": "https://github.com/affaan-m/ECC"
     }
@@ -82,39 +82,72 @@
   "major_models": [
     {
       "rank": 1,
+      "name": "GPT-6.2 Cyber",
+      "provider": "OpenAI",
+      "context_window": "1.1M",
+      "input_price": "$40.0",
+      "output_price": "$200.0",
+      "released_at": "2026-12-21",
+      "delta": "NEW",
+      "url": "https://openrouter.ai/openai/gpt-6.2-cyber"
+    },
+    {
+      "rank": 2,
+      "name": "Claude Opus 5.6",
+      "provider": "Anthropic",
+      "context_window": "1M",
+      "input_price": "$4.00",
+      "output_price": "$20.0",
+      "released_at": "2026-12-21",
+      "delta": "NEW",
+      "url": "https://openrouter.ai/anthropic/claude-opus-5.6"
+    },
+    {
+      "rank": 3,
+      "name": "Claude Sonnet 5.6",
+      "provider": "Anthropic",
+      "context_window": "1M",
+      "input_price": "$2.00",
+      "output_price": "$10.0",
+      "released_at": "2026-12-21",
+      "delta": "NEW",
+      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+    },
+    {
+      "rank": 4,
       "name": "Gemini Helium",
       "provider": "Google",
       "context_window": "1.0M",
       "input_price": "$1.50",
       "output_price": "$7.50",
       "released_at": "2026-12-18",
-      "delta": "NEW",
+      "delta": -3,
       "url": "https://openrouter.ai/google/gemini-helium"
     },
     {
-      "rank": 2,
+      "rank": 5,
       "name": "DeepSeek V4.1 Flash 1214 (TEE)",
       "provider": "DeepSeek",
       "context_window": "1.0M",
-      "input_price": "$0.55",
-      "output_price": "$1.40",
+      "input_price": "$0.21",
+      "output_price": "$1.10",
       "released_at": "2026-12-14",
-      "delta": "NEW",
+      "delta": -3,
       "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214:tee"
     },
     {
-      "rank": 3,
+      "rank": 6,
       "name": "DeepSeek V4.1 Flash 1214",
       "provider": "DeepSeek",
       "context_window": "1.0M",
-      "input_price": "$0.03",
-      "output_price": "$0.60",
+      "input_price": "$0.02",
+      "output_price": "$0.10",
       "released_at": "2026-12-14",
-      "delta": "NEW",
+      "delta": -3,
       "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
     },
     {
-      "rank": 4,
+      "rank": 7,
       "name": "GPT-6.3 Astra",
       "provider": "OpenAI",
       "context_window": "1.1M",
@@ -125,7 +158,7 @@
       "url": "https://openrouter.ai/openai/gpt-6.3-astra"
     },
     {
-      "rank": 5,
+      "rank": 8,
       "name": "Gemini 4 Neon",
       "provider": "Google",
       "context_window": "1.0M",
@@ -134,39 +167,6 @@
       "released_at": "2026-11-18",
       "delta": -3,
       "url": "https://openrouter.ai/google/gemini-4-neon"
-    },
-    {
-      "rank": 6,
-      "name": "GPT-6.2 Astra Pro",
-      "provider": "OpenAI",
-      "context_window": "1.1M",
-      "input_price": "$8.00",
-      "output_price": "$40.0",
-      "released_at": "2026-11-17",
-      "delta": -3,
-      "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro"
-    },
-    {
-      "rank": 7,
-      "name": "Claude Fable 5.2",
-      "provider": "Anthropic",
-      "context_window": "1M",
-      "input_price": "$8.00",
-      "output_price": "$40.0",
-      "released_at": "2026-11-09",
-      "delta": -2,
-      "url": "https://openrouter.ai/anthropic/claude-fable-5.2"
-    },
-    {
-      "rank": 8,
-      "name": "Claude Mythos 5.2",
-      "provider": "Anthropic",
-      "context_window": "1M",
-      "input_price": "$8.00",
-      "output_price": "$40.0",
-      "released_at": "2026-11-09",
-      "delta": -2,
-      "url": "https://openrouter.ai/anthropic/claude-mythos-5.2"
     },
     {
       "rank": 9,
@@ -194,39 +194,39 @@
   "onprem_models": [
     {
       "rank": 1,
-      "name": "DeepSeek-V4.1-Flash-1214",
-      "org": "deepseek-ai",
-      "license": "MIT",
-      "params_vram": "671B MoE · FP8 ~670GB",
-      "vllm_supported": true,
-      "trending_score": 3402.0,
-      "likes": 4272,
-      "delta": "NEW",
-      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
-    },
-    {
-      "rank": 2,
       "name": "NemoChonk-Nano-95B-A7B-Preview",
       "org": "mistralai",
       "license": "OTHER",
       "params_vram": "95B · VRAM ~190GB",
       "vllm_supported": true,
-      "trending_score": 1750.0,
-      "likes": 1950,
-      "delta": "NEW",
+      "trending_score": 710.0,
+      "likes": 2938,
+      "delta": 1,
       "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
     },
     {
-      "rank": 3,
+      "rank": 2,
       "name": "Qwen4-35B-A3B",
       "org": "Qwen",
       "license": "Apache 2.0",
       "params_vram": "35B · VRAM ~70GB",
       "vllm_supported": true,
-      "trending_score": 1057.0,
-      "likes": 10899,
-      "delta": -2,
+      "trending_score": 611.0,
+      "likes": 11947,
+      "delta": 1,
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "rank": 3,
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "org": "deepseek-ai",
+      "license": "MIT",
+      "params_vram": "671B MoE · FP8 ~670GB",
+      "vllm_supported": true,
+      "trending_score": 578.0,
+      "likes": 5298,
+      "delta": -2,
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
       "rank": 4,
@@ -235,22 +235,22 @@
       "license": "OTHER",
       "params_vram": "422B MoE · FP8 ~670GB",
       "vllm_supported": true,
-      "trending_score": 589.0,
-      "likes": 716,
-      "delta": "NEW",
+      "trending_score": 135.0,
+      "likes": 1051,
+      "delta": 0,
       "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
     },
     {
       "rank": 5,
-      "name": "DeepSeek-V4.1-Flash",
-      "org": "deepseek-ai",
-      "license": "MIT",
-      "params_vram": "671B MoE · FP8 ~670GB",
+      "name": "Qwen3.8-27B",
+      "org": "Qwen",
+      "license": "Apache 2.0",
+      "params_vram": "27B · VRAM ~54GB",
       "vllm_supported": true,
-      "trending_score": 72.0,
-      "likes": 5167,
+      "trending_score": 51.0,
+      "likes": 21651,
       "delta": "NEW",
-      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
     },
     {
       "rank": 6,
@@ -259,46 +259,46 @@
       "license": "OTHER",
       "params_vram": "26B · VRAM ~52GB",
       "vllm_supported": true,
-      "trending_score": 52.0,
-      "likes": 1033,
-      "delta": -3,
+      "trending_score": 24.0,
+      "likes": 1061,
+      "delta": 0,
       "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
     },
     {
       "rank": 7,
-      "name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "name": "NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
       "org": "nvidia",
       "license": "OTHER",
-      "params_vram": "30B · VRAM ~60GB",
+      "params_vram": "550B MoE · FP8 ~670GB",
       "vllm_supported": true,
-      "trending_score": 7.0,
-      "likes": 278,
+      "trending_score": 8.0,
+      "likes": 441,
       "delta": "NEW",
-      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
     },
     {
       "rank": 8,
+      "name": "phi-4",
+      "org": "microsoft",
+      "license": "MIT",
+      "params_vram": "오픈웨이트 · vLLM 권장",
+      "vllm_supported": true,
+      "trending_score": 6.0,
+      "likes": 2344,
+      "delta": "NEW",
+      "url": "https://huggingface.co/microsoft/phi-4"
+    },
+    {
+      "rank": 9,
       "name": "Llama-4-Scout-17B-16E-Instruct",
       "org": "meta-llama",
       "license": "OTHER",
       "params_vram": "17B · VRAM ~34GB",
       "vllm_supported": true,
-      "trending_score": 5.0,
-      "likes": 1416,
-      "delta": "NEW",
-      "url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct"
-    },
-    {
-      "rank": 9,
-      "name": "Fara1.5-27B",
-      "org": "microsoft",
-      "license": "MIT",
-      "params_vram": "27B · VRAM ~54GB",
-      "vllm_supported": true,
       "trending_score": 2.0,
-      "likes": 282,
-      "delta": "NEW",
-      "url": "https://huggingface.co/microsoft/Fara1.5-27B"
+      "likes": 1422,
+      "delta": -1,
+      "url": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct"
     },
     {
       "rank": 10,
@@ -307,8 +307,8 @@
       "license": "OTHER",
       "params_vram": "33B · VRAM ~66GB",
       "vllm_supported": true,
-      "trending_score": 1.0,
-      "likes": 197,
+      "trending_score": 2.0,
+      "likes": 200,
       "delta": 0,
       "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B"
     }
