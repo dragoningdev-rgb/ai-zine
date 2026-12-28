@@ -7,7 +7,7 @@
       "tag": "#툴",
       "type": "tool",
       "title": "firecrawl",
-      "description": "웹사이트 데이터를 에이전트가 이해하기 쉬운 구조화된 지식 인프라로 즉시 변환해 주는 웹 크롤링 툴킷입니다.",
+      "description": "웹사이트와 복잡한 문서 구조를 LLM과 에이전트가 가장 이해하기 쉬운 지식 인프라 형태로 실시간 크롤링·변환해 주는 오픈소스 도구입니다.",
       "copy_text": "npx firecrawl-mcp",
       "office_line": null,
       "url": "https://github.com/firecrawl/firecrawl"
@@ -17,10 +17,10 @@
       "date": "2026-12-28",
       "tag": "#신조어",
       "type": "term",
-      "title": "EUV 노광 (극자외선 노광 공정)",
-      "description": "머리카락 굵기의 수만 분의 일 크기인 미세 회로를 반도체 웨이퍼에 새겨 넣는 초정밀 레이저 프린터",
+      "title": "규라레루 (Gyurareru)",
+      "description": "고속도로 톨게이트가 전면 하이패스로 바뀌면서 요금소 직원 자리가 사라지듯, AI 발전으로 일자리를 추월당하는 상황을 뜻하는 신조어입니다.",
       "copy_text": null,
-      "office_line": "회의실 멘트: \"엔비디아가 EUV 캐파를 너무 많이 먹어서 칩 단가 변동성에 대비해야 합니다.\"",
+      "office_line": "회의실 멘트: \"우리 팀도 규라레루 당하기 전에 반복 업무 프로세스부터 AI로 자동화합시다.\"",
       "url": null
     },
     {
