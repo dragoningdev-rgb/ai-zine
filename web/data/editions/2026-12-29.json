@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-29",
+  "issue_no": 35,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261229-n1",
+      "category": "BIG NEWS",
+      "title": "FastAPI, FastMCP 기반 MCP 공식 지원 발표",
+      "summary": [
+        "FastAPI가 공식 튜토리얼을 통해 FastMCP 기반의 Model Context Protocol(MCP) 지원을 시작했습니다.",
+        "파이썬 웹 프레임워크 표준인 FastAPI에서 AI 모델과 외부 도구 간의 컨텍스트 연동을 표준화된 방식으로 구현할 수 있게 되었습니다.",
+        "백엔드 개발자가 AI 에이전트 연동 API를 별도의 복잡한 어댑터 없이 빠르고 안정적으로 구축 가능해집니다."
+      ],
+      "takeaway": "백엔드 API에 AI 에이전트를 붙일 때 표준화된 FastMCP 패턴 도입 검토 필요",
+      "source": "Hacker News",
+      "url": "https://fastapi.tiangolo.com/tutorial/mcp"
+    },
+    "hot_issue": {
+      "id": "20261229-n2",
+      "title": "Apple, 사진 1장으로 3D 물체를 단 1단계 만에 만드는 FLiTo 모델 공개",
+      "summary": [
+        "기존 LiTo 모델의 25단계 생성 과정을 지식 증류 기술로 압축하여 단 한 번의 생성 단계로 3D 물체를 구현합니다.",
+        "M5 Max 칩 기준 평균 3.2초 만에 GLB 형식의 3D 가우시안 및 메시를 생성하여 로컬 환경에서의 즉각적인 편집을 지원합니다."
+      ],
+      "takeaway": "모바일 및 로컬 기기에서의 온디바이스 3D 그래픽 생성 파이프라인 가속화",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=39903"
+    },
+    "term_of_day": {
+      "id": "20261229-t1",
+      "term": "Model Context Protocol (MCP)",
+      "analogy": "AI 모델이 외부 데이터나 DB에 접속할 수 있도록 꽂아 쓰는 '만능 USB 규격'",
+      "office_line": "회의실 멘트: 이번 사내 API 개편할 때 MCP 규격 맞춰두면 AI 에이전트 연동이 훨씬 수월해질 겁니다."
+    },
+    "daily_pick": {
+      "id": "20261229-p1",
+      "type": "tool",
+      "title": "tinykey - 서버 비용 0원, 모바일 로컬추론 음성인식 키보드",
+      "description": "구독료나 외부 서버 통신 없이 스마트폰 온디바이스 환경에서 완벽하게 구동되는 무료 음성인식 키보드 도구입니다.",
+      "copy_text": "https://news.hada.io/topic?id=39899",
+      "url": "https://news.hada.io/topic/id=39899"
+    },
+    "lunch_talk": {
+      "quote": "요즘 앤스로픽 사태 터진 거 보셨죠? LLM 생태계가 생각보다 락인(Lock-in)이 약해서 오픈소스 모델이나 멀티 클라우드 라우터로 갈타타는 개발자들이 급증하고 있답니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261229-b1",
+      "tag": "논쟁",
+      "title": "앤스로픽 계정 정지 및 숨겨진 디바이스 체크 논란",
+      "context": "클로드(Claude) 데스크톱 앱의 숨겨진 디바이스 검사 실행과 연구원 계정 무단 정지 의혹이 불거지면서 개발자 커뮤니티가 거세게 반발하고 있습니다.",
+      "pro_side": "기업 보안과 사내 지식 자산 보호, 그리고 약관 위반 및 부정 사용 방지를 위해 최소한의 시스템 감시는 불가피하다는 입장입니다.",
+      "con_side": "사용자 동의 없는 백그라운드 실행과 불투명한 계정 정지는 심각한 프라이버시 침해이며, 언제든 일방적으로 차단당할 수 있는 중앙화 LLM의 한계를 보여준다고 비판합니다.",
+      "comment_count": 551,
+      "source": "Hacker News",
+      "url": "https://twitter.com/centendwiz/status/2137249654743941211"
+    }
+  ]
+}

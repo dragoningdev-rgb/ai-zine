@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "items": [
+    {
+      "id": "20261229-p1",
+      "date": "2026-12-29",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "tinykey - 서버 비용 0원, 모바일 로컬추론 음성인식 키보드",
+      "description": "구독료나 외부 서버 통신 없이 스마트폰 온디바이스 환경에서 완벽하게 구동되는 무료 음성인식 키보드 도구입니다.",
+      "copy_text": "https://news.hada.io/topic?id=39899",
+      "office_line": null,
+      "url": "https://news.hada.io/topic/id=39899"
+    },
+    {
+      "id": "20261229-t1",
+      "date": "2026-12-29",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "Model Context Protocol (MCP)",
+      "description": "AI 모델이 외부 데이터나 DB에 접속할 수 있도록 꽂아 쓰는 '만능 USB 규격'",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 이번 사내 API 개편할 때 MCP 규격 맞춰두면 AI 에이전트 연동이 훨씬 수월해질 겁니다.",
+      "url": null
+    },
     {
       "id": "20261228-p1",
       "date": "2026-12-28",
