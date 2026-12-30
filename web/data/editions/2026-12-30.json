@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-30",
+  "issue_no": 36,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261230-n1",
+      "category": "BIG NEWS",
+      "title": "Marlin-4B, 2.6GB 초소형 모델로 대형 모델 추월",
+      "summary": [
+        "arXiv에 공개된 Marlin-4B 모델이 2.6GB의 가벼운 용량으로 대형 모델들을 압도했습니다.",
+        "파라미터 프리 리커런트 KV 메모리 구조를 적용해 115T/s의 압도적인 속도를 기록했습니다.",
+        "로컬 환경에서 저사양 하드웨어로도 고성능 코딩 및 검색 작업을 수행할 수 있습니다."
+      ],
+      "takeaway": "로컬 AI 인프라 구축 시 고비용 GPU 대신 초소형 고성능 모델 도입을 검토하세요.",
+      "source": "Hacker News",
+      "url": "https://github.com/simeronAI/marlin"
+    },
+    "hot_issue": {
+      "id": "20261230-n2",
+      "title": "소니 플레이스테이션, 이용자 동의 없는 AI 학습 정책 강행",
+      "summary": [
+        "소니가 개인정보를 AI 및 머신러닝 모델 학습에 활용할 수 있도록 개인정보 처리방침을 개정했습니다.",
+        "9월에 시행된 변경 사항이 3개월이 지나서야 이메일로 공지되었으며 별도의 거부(Opt-out) 옵션이 없어 반발을 사고 있습니다."
+      ],
+      "takeaway": "소비자 데이터의 무단 AI 학습 논란이 거세지며 게임 및 플랫폼 업계의 프라이버시 정책 점검이 필수적입니다.",
+      "source": "Hacker News",
+      "url": "https://notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
+    },
+    "term_of_day": {
+      "id": "20261230-t1",
+      "term": "KV 메모리(Key-Value Memory)",
+      "analogy": "LLM이 대화를 할 때 이전 내용을 매번 처음부터 읽지 않고, 요점만 포스트잇에 적어 모아두는 '초단기 기억장치'입니다.",
+      "office_line": "회의실 멘트: 이번에 나온 Marlin 모델은 KV 메모리 구조를 혁신해서 초소형인데도 속도가 미쳤네요."
+    },
+    "daily_pick": {
+      "id": "20261230-p1",
+      "type": "tool",
+      "title": "Kanti TTS",
+      "description": "브라우저나 소형 칩에서 별도 클라우드 연결 없이 254KB 용량만으로 자연스러운 음성을 생성하는 오픈소스 신경망 TTS 모델입니다.",
+      "copy_text": "git clone https://github.com/kantiai/kanti-tts",
+      "url": "https://kantiai.com"
+    },
+    "lunch_talk": {
+      "quote": "AI 코딩 도구로 코드는 눈 깜짝할 사이에 뽑아내는데, 막상 며칠 지나면 '이걸 왜 이렇게 짰지?' 하고 맥락을 잃어버리는 개발자가 폭증하고 있습니다."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261230-b1",
+      "tag": "논쟁",
+      "title": "Claude와 대화할 때 변호사가 필요한 수준이라는 개발자 불만",
+      "context": "최근 클로드 등 AI 코딩 에이전트가 저작권이나 보안 정책 위반을 이유로 답변을 강하게 거부하거나 이용자를 검열하는 사례가 급증하고 있습니다.",
+      "pro_side": "AI 서비스 제공사 입장에서는 법적 리스크와 악용을 막기 위해 엄격한 안전장치와 가드레일이 필수적이라는 의견입니다.",
+      "con_side": "한 번 거부가 발생하면 모델 전체의 성능이 급격히 떨어지고 생산성이 망가지므로, 과도한 검열은 개발자의 업무를 방해한다는 비판입니다.",
+      "comment_count": 401,
+      "source": "Hacker News",
+      "url": "https://twitter.com/dennisivy11/status/2137618379943084101"
+    }
+  ]
+}

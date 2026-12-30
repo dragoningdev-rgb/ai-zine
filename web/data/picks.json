@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "items": [
+    {
+      "id": "20261230-p1",
+      "date": "2026-12-30",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "Kanti TTS",
+      "description": "브라우저나 소형 칩에서 별도 클라우드 연결 없이 254KB 용량만으로 자연스러운 음성을 생성하는 오픈소스 신경망 TTS 모델입니다.",
+      "copy_text": "git clone https://github.com/kantiai/kanti-tts",
+      "office_line": null,
+      "url": "https://kantiai.com"
+    },
+    {
+      "id": "20261230-t1",
+      "date": "2026-12-30",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "KV 메모리(Key-Value Memory)",
+      "description": "LLM이 대화를 할 때 이전 내용을 매번 처음부터 읽지 않고, 요점만 포스트잇에 적어 모아두는 '초단기 기억장치'입니다.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: 이번에 나온 Marlin 모델은 KV 메모리 구조를 혁신해서 초소형인데도 속도가 미쳤네요.",
+      "url": null
+    },
     {
       "id": "20261229-p1",
       "date": "2026-12-29",
