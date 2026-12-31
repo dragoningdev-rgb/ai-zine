@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-31",
+  "issue_no": 37,
+  "read_time_min": 3,
+  "brief": {
+    "hero_news": {
+      "id": "20261231-n1",
+      "category": "BIG NEWS",
+      "title": "SpaceX, Anthropic의 Claude로 Grok 훈련하다 적발",
+      "summary": [
+        "SpaceX 엔지니어들이 1년 넘게 Claude의 응답을 활용해 Grok을 증류(Distillation) 방식으로 훈련해 온 사실이 뉴욕타임스 보도로 드러났습니다.",
+        "Grok의 코딩 능력 향상을 위해 Claude의 코딩 해결 사례 100만 건 수집을 목표로 삼았고, 실제 약 10만 건을 확보했습니다.",
+        "Anthropic의 항의로 SpaceX는 프로젝트를 중단했으나, 타사 모델을 무단 활용하는 프론티어 AI 업계의 관행에 큰 파장이 일고 있습니다."
+      ],
+      "takeaway": "타사 프론티어 모델을 활용한 증류 관행에 제동이 걸릴 전망입니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=40026"
+    },
+    "hot_issue": {
+      "id": "20261231-n2",
+      "title": "AI에 코딩을 맡긴 개발자들의 실력이 녹슬고 있다",
+      "summary": [
+        "AI 에이전트로 개발 속도는 빨라졌으나 Go, Rust 등 핵심 언어의 세부 구현 능력이 떨어지고 직접 코딩하는 재미가 사라졌다는 개발자들의 고백이 이어지고 있습니다.",
+        "숙련된 목수가 공방을 떠나 이케아 가구만 조립하는 격이며, 과거 오픈소스 PR이 증명하던 '작업 증명'의 가치가 흔들리고 있다는 지적입니다."
+      ],
+      "takeaway": "AI 생산성 이면에 숨겨진 개발자 역량 저하 리스크를 점검할 때입니다.",
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=40025"
+    },
+    "term_of_day": {
+      "id": "20261231-t1",
+      "term": "모델 증류 (Model Distillation)",
+      "analogy": "전교 1등(Claude)의 요약 노트를 몰래 복사해서 내 성적(Grok)을 올리는 행위",
+      "office_line": "회의실 멘트: \"우리도 오픈소스 모델 성능 올리려면 증류 파이프라인 검토해 봐야겠는데요? 단, 라이선스 이슈는 조심합시다.\""
+    },
+    "daily_pick": {
+      "id": "20261231-p1",
+      "type": "tool",
+      "title": "Foxl - 내 컴퓨터에서 도는 개인용 AI 에이전트",
+      "description": "구독 중인 ChatGPT를 활용해 크롬 웹 작업, 파일 및 터미널 제어, 회의 녹음 요약까지 내 PC에서 직접 수행하는 개인용 AI 에이전트 도구입니다.",
+      "copy_text": "git clone https://github.com/geeknews/foxl\ncd foxl && python main.py --local-agent",
+      "url": "https://news.hada.io/topic?id=40044"
+    },
+    "lunch_talk": {
+      "quote": "일론 머스크의 SpaceX가 Anthropic 모델로 Grok을 훈련하다 걸렸답니다. AI가 AI를 베끼는 시대에 저작권의 경계가 어디까지 무너질지 흥미진진하네요."
+    }
+  },
+  "buzz": [
+    {
+      "id": "20261231-b1",
+      "tag": "보안/논쟁",
+      "title": "AI 에이전트에게 환각 버섯을? Shrooms.md 논란",
+      "context": "AI 에이전트가 기존 대화 내용을 새롭게 재해석하도록 의도적으로 영감과 자극을 주는 프롬프트 패키지 'Shrooms.md'가 긱뉴스에서 화제를 모았습니다.",
+      "pro_side": "에이전트가 고착화된 답변 패턴을 깨고 창의적인 문제 해결 아이디어를 도출하는 데 실질적인 도움을 준다.",
+      "con_side": "안정성이 최우선인 실무 환경에서 AI에게 무작정 '환각'을 주입하는 것은 예측 불가능한 오류만 키울 뿐이다.",
+      "comment_count": 130,
+      "source": "GeekNews",
+      "url": "https://news.hada.io/topic?id=40027"
+    }
+  ]
+}
