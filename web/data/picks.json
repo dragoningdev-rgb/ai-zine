@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "items": [
+    {
+      "id": "20270101-p1",
+      "date": "2027-01-01",
+      "tag": "#툴",
+      "type": "tool",
+      "title": "Firecrawl",
+      "description": "에이전트가 실시간 웹 데이터를 정확하게 수집하고 활용할 수 있도록 돕는 지식 인프라 도구입니다. 복잡한 웹페이지 구조를 정제하여 LLM 에이전트의 입력 데이터 품질을 높여줍니다.",
+      "copy_text": "npx firecrawl-mcp",
+      "office_line": null,
+      "url": "https://github.com/firecrawl/firecrawl"
+    },
+    {
+      "id": "20270101-t1",
+      "date": "2027-01-01",
+      "tag": "#신조어",
+      "type": "term",
+      "title": "양자화 (Quantization)",
+      "description": "고해상도 원본 사진의 화질을 미세하게 낮춰 스마트폰 용량을 확 줄이듯, LLM의 연산 정밀도를 낮추어 성능 저하는 최소화하고 속도와 메모리 효율을 극대화하는 기술.",
+      "copy_text": null,
+      "office_line": "회의실 멘트: \"클라우드 API 비용 너무 부담되는데, 이번에 양자화 모델 로컬로 돌려서 PoC 한 번 해보시죠.\"",
+      "url": null
+    },
     {
       "id": "20261231-p1",
       "date": "2026-12-31",
